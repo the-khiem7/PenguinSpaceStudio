@@ -4,8 +4,11 @@ import (
 	"embed"
 	"log"
 	"os"
+	"slices"
+	"sync/atomic"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 //go:embed all:frontend/dist
@@ -36,13 +39,38 @@ func main() {
 		},
 	})
 
-	app.Window.NewWithOptions(application.WebviewWindowOptions{
+	preferences := service.Settings()
+	backgroundLaunch := slices.Contains(os.Args[1:], "--background") && preferences.KeepRunningInBackground
+	window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:            "PenguinSpace",
 		Width:            1440,
 		Height:           900,
+		MinWidth:         720,
+		MinHeight:        600,
+		Hidden:           backgroundLaunch,
 		BackgroundColour: application.NewRGB(18, 24, 36),
 		URL:              "/",
 	})
+
+	var quitting atomic.Bool
+	window.RegisterHook(events.Common.WindowClosing, func(event *application.WindowEvent) {
+		if !quitting.Load() && service.backgroundModeEnabled() {
+			window.Hide()
+			event.Cancel()
+		}
+	})
+
+	trayMenu := app.Menu.New()
+	trayMenu.Add("Show PenguinSpace").OnClick(func(_ *application.Context) { window.Show().Focus() })
+	trayMenu.Add("Hide window").OnClick(func(_ *application.Context) { window.Hide() })
+	trayMenu.AddSeparator()
+	trayMenu.Add("Quit PenguinSpace").OnClick(func(_ *application.Context) {
+		quitting.Store(true)
+		app.Quit()
+	})
+	tray := app.SystemTray.New().AttachWindow(window).SetMenu(trayMenu)
+	tray.SetTooltip("PenguinSpace · developer storage manager")
+	app.OnShutdown(tray.Destroy)
 
 	if err := app.Run(); err != nil {
 		log.Fatal(err)

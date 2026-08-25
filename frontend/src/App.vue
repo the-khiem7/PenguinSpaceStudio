@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { backend, ElevationProbeMode, type DockerAwareness, type DockerNetworkRemovalOutcome, type DockerNetworkRemovalPlan, type DockerScopedResource, type ElevationStatus, type Measurement, type MeasurementKind, type ProjectArtifactRemovalOutcome, type ProjectArtifactRemovalPlan, type ProjectDiscovery, type ProjectMeasurement, type ProjectSkipKind, type ProjectSkippedPath, type ProviderAvailability, type TimeObservation, type Scenario, type WSLAwareness } from "./backend";
+import { backend, ElevationProbeMode, type AppSettings, type DockerAwareness, type DockerNetworkRemovalOutcome, type DockerNetworkRemovalPlan, type DockerScopedResource, type ElevationStatus, type HistoryRecord, type Measurement, type MeasurementKind, type ProjectArtifactRemovalOutcome, type ProjectArtifactRemovalPlan, type ProjectDiscovery, type ProjectMeasurement, type ProjectSkipKind, type ProjectSkippedPath, type ProviderAvailability, type ProviderCleanupOutcome, type ProviderInspection, type TimeObservation, type Scenario, type WSLAwareness } from "./backend";
 import ProviderCard from "./components/ProviderCard.vue";
 
 type ProviderDefinition = {
@@ -11,6 +11,26 @@ type ProviderDefinition = {
   description: string;
   workspaceScoped?: boolean;
 };
+
+type PageID = "home" | "developer-tools" | "containers" | "projects" | "history" | "settings";
+type HomeStorageEntry = {
+  id: string;
+  label: string;
+  domain: string;
+  measurement: Measurement;
+  risk?: string;
+  recoveryCost?: string;
+  consequence?: string;
+};
+
+const navigation: Array<{ id: PageID; label: string; icon: string }> = [
+  { id: "home", label: "Home", icon: "⌂" },
+  { id: "developer-tools", label: "Developer Tools", icon: "◇" },
+  { id: "containers", label: "Containers & WSL", icon: "▣" },
+  { id: "projects", label: "Projects", icon: "▤" },
+  { id: "history", label: "History", icon: "↺" },
+  { id: "settings", label: "Settings", icon: "⚙" },
+];
 
 const providerDefinitions: ProviderDefinition[] = [
   { id: "bun.global-cache", label: "Bun", title: "Bun global module cache", inspectLabel: "Inspect Bun cache", description: "Version-aware inspection, reviewed cleanup, and post-operation logical measurement. Physical reclaim may be lower because Bun can use hardlinks." },
@@ -35,7 +55,6 @@ const elevation = ref<ElevationStatus | null>(null);
 const elevationStarting = ref(false);
 const workspaceRootInput = ref("");
 const workspaceRoot = ref("");
-const workspaceSaving = ref(false);
 const providerAvailability = ref<ProviderAvailability[]>([]);
 const discoveryLoading = ref(false);
 const discoveryError = ref("");
@@ -66,6 +85,17 @@ const removalOutcome = ref<ProjectArtifactRemovalOutcome | null>(null);
 const removalReviewingPath = ref("");
 const removalRemoving = ref(false);
 const removalError = ref("");
+const activePage = ref<PageID>("home");
+const globalQuery = ref("");
+const historyRecords = ref<HistoryRecord[]>([]);
+const historyLoading = ref(false);
+const historyError = ref("");
+const providerSnapshots = ref<Record<string, { inspection: ProviderInspection; inspectedAt: string }>>({});
+const settings = ref<AppSettings>({ theme: "system", projectExclusions: [], reducedMotion: false, keepRunningInBackground: false, startAtLogin: false });
+const settingsExclusionInput = ref("");
+const settingsSaving = ref(false);
+const settingsError = ref("");
+const settingsSaved = ref("");
 let elevationPoller: ReturnType<typeof setInterval> | undefined;
 
 const reclaimed = computed(() => scenario.value?.verification.reclaimedActual.bytes ?? 0);
@@ -76,15 +106,20 @@ const elevationBusy = computed(() =>
 );
 const availabilityByID = computed(() => new Map(providerAvailability.value.map((entry) => [entry.providerId, entry])));
 const availableProviders = computed(() => providerDefinitions.filter((provider) => availabilityByID.value.get(provider.id)?.status === "available"));
+const filteredAvailableProviders = computed(() => {
+  const query = globalQuery.value.trim().toLocaleLowerCase();
+  if (!query) return availableProviders.value;
+  return availableProviders.value.filter((provider) => `${provider.label} ${provider.title} ${provider.description}`.toLocaleLowerCase().includes(query));
+});
 const providersNeedingConfiguration = computed(() => providerDefinitions.filter((provider) => availabilityByID.value.get(provider.id)?.status === "needs-configuration"));
 const unavailableProviders = computed(() => providerAvailability.value.filter((entry) => entry.status === "unavailable"));
 const detectedProviderLabels = computed(() => providerAvailability.value
   .filter((entry) => entry.status === "available" || entry.status === "needs-configuration")
   .map((entry) => definitionFor(entry.providerId)?.label ?? entry.providerId));
-const detectedProviders = computed(() => 1 + detectedProviderLabels.value.length);
+const detectedProviders = computed(() => detectedProviderLabels.value.length);
 const detectedProviderSummary = computed(() => {
   if (discoveryLoading.value) return "Checking installed developer tools…";
-  return detectedProviderLabels.value.length > 0 ? `Fixture + ${detectedProviderLabels.value.join(" + ")}` : "Fixture; no supported host providers detected";
+  return detectedProviderLabels.value.length > 0 ? detectedProviderLabels.value.join(" + ") : "No supported host providers detected";
 });
 const workspaceDiscoverySummary = computed(() => {
   if (!workspaceRoot.value) return "Choose an approved workspace root to discover project providers."
@@ -92,6 +127,96 @@ const workspaceDiscoverySummary = computed(() => {
   const workspaceEntries = providerAvailability.value.filter((entry) => entry.workspaceScoped);
   if (workspaceEntries.some((entry) => entry.status === "available" || entry.status === "needs-configuration" || entry.status === "unavailable")) return "Matching project providers are shown with the other developer tools.";
   return "No supported host-based project provider matches this workspace root.";
+});
+
+const globalBusy = computed(() => discoveryLoading.value || dockerLoading.value || projectLoading.value || Boolean(projectMeasuringPath.value) || removalRemoving.value || dockerNetworkRemoving.value || settingsSaving.value);
+const filteredHistory = computed(() => {
+  const query = globalQuery.value.trim().toLocaleLowerCase();
+  if (!query) return historyRecords.value;
+  return historyRecords.value.filter((record) => `${record.providerId} ${record.planId}`.toLocaleLowerCase().includes(query));
+});
+
+const homeStorageEntries = computed<HomeStorageEntry[]>(() => {
+  const entries: HomeStorageEntry[] = [];
+  for (const [providerID, snapshot] of Object.entries(providerSnapshots.value)) {
+    const item = snapshot.inspection.scan.items[0];
+    if (!item) continue;
+    const action = snapshot.inspection.plan.actions[0];
+    entries.push({
+      id: `provider:${providerID}`,
+      label: definitionFor(providerID)?.label ?? providerID,
+      domain: "Developer tool",
+      measurement: item.measured,
+      risk: action?.risk,
+      recoveryCost: action?.recoveryCost,
+      consequence: action?.consequence,
+    });
+  }
+  for (const resource of dockerAwareness.value?.resources ?? []) {
+    entries.push({ id: `docker:${resource.kind}`, label: resource.name, domain: "Docker", measurement: resource.size });
+  }
+  for (const artifact of projectMeasurement.value?.artifacts ?? []) {
+    entries.push({
+      id: `project:${artifact.path}`,
+      label: `${projectMeasurement.value?.name ?? "Project"} / ${artifact.name}`,
+      domain: "Project artifact",
+      measurement: artifact.measured,
+      risk: artifact.risk,
+      recoveryCost: artifact.recoveryCost,
+      consequence: artifact.boundary,
+    });
+  }
+  return entries;
+});
+const homeLargestConsumers = computed(() => homeStorageEntries.value
+  .filter((entry) => entry.measurement.kind !== "unavailable")
+  .sort((left, right) => right.measurement.bytes - left.measurement.bytes)
+  .slice(0, 5));
+const homeReclaimOpportunities = computed<HomeStorageEntry[]>(() => Object.entries(providerSnapshots.value)
+  .flatMap(([providerID, snapshot]) => snapshot.inspection.plan.actions.map((action, index) => ({
+    id: `opportunity:${providerID}:${index}`,
+    label: definitionFor(providerID)?.label ?? providerID,
+    domain: "Developer tool",
+    measurement: action.estimated,
+    risk: action.risk,
+    recoveryCost: action.recoveryCost,
+    consequence: action.consequence,
+  })))
+  .filter((entry) => entry.measurement.kind !== "unavailable")
+  .sort((left, right) => right.measurement.bytes - left.measurement.bytes)
+  .slice(0, 5));
+const homeLogicalObserved = computed(() => homeStorageEntries.value
+  .filter((entry) => entry.measurement.kind === "measured-logical")
+  .reduce((sum, entry) => sum + entry.measurement.bytes, 0));
+const homeReviewableEstimate = computed(() => homeReclaimOpportunities.value.reduce((sum, entry) => sum + entry.measurement.bytes, 0));
+const homeSafeEstimate = computed(() => homeReclaimOpportunities.value.filter((entry) => entry.risk === "Safe").reduce((sum, entry) => sum + entry.measurement.bytes, 0));
+const homeNeedsReviewEstimate = computed(() => homeReclaimOpportunities.value.filter((entry) => entry.risk === "Review").reduce((sum, entry) => sum + entry.measurement.bytes, 0));
+const homeDomainBreakdown = computed(() => {
+  const totals = new Map<string, number>();
+  for (const entry of homeStorageEntries.value) {
+    if (entry.measurement.kind !== "measured-logical") continue;
+    totals.set(entry.domain, (totals.get(entry.domain) ?? 0) + entry.measurement.bytes);
+  }
+  return [...totals.entries()].map(([domain, bytes]) => ({ domain, bytes })).sort((left, right) => right.bytes - left.bytes);
+});
+const homeActualReclaimed = computed(() => historyRecords.value
+  .filter((record) => record.reclaimedKind === "measured-logical")
+  .reduce((sum, record) => sum + record.reclaimedBytes, 0));
+const homeUnknownObservationCount = computed(() => homeStorageEntries.value.filter((entry) => entry.measurement.kind === "unavailable").length + Math.max(0, availableProviders.value.length - Object.keys(providerSnapshots.value).length));
+const homeVirtualDisks = computed(() => (wslAwareness.value?.distributions ?? []).map((distribution) => ({
+  name: distribution.name,
+  measurement: distribution.vhdx.physicalSize,
+  message: distribution.vhdx.message,
+})));
+const lastObservationAt = computed(() => {
+  const timestamps = [
+    dockerAwareness.value?.inspectedAt,
+    wslAwareness.value?.inspectedAt,
+    projectDiscovery.value?.inspectedAt,
+    projectMeasurement.value?.measuredAt,
+    ...Object.values(providerSnapshots.value).map((snapshot) => snapshot.inspectedAt),
+  ].filter((value): value is string => Boolean(value));
+  return timestamps.sort().at(-1) ?? "";
 });
 
 onMounted(async () => {
@@ -102,6 +227,17 @@ onMounted(async () => {
   } catch (cause) {
     error.value = `Backend connection failed: ${String(cause)}`;
   }
+  try {
+    const loadedSettings = await backend.settings();
+    settings.value = { ...loadedSettings, projectExclusions: loadedSettings.projectExclusions ?? [] };
+    workspaceRoot.value = settings.value.workspaceRoot ?? "";
+    workspaceRootInput.value = workspaceRoot.value;
+    settingsExclusionInput.value = settings.value.projectExclusions.join("\n");
+    applyTheme();
+  } catch (cause) {
+    settingsError.value = `Settings could not be loaded: ${String(cause)}`;
+  }
+  await refreshHistory();
   await refreshDeveloperProviders();
   await refreshDockerAwareness();
   await refreshWSLAwareness();
@@ -114,6 +250,72 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   if (elevationPoller) clearInterval(elevationPoller);
 });
+
+async function navigate(page: PageID) {
+  activePage.value = page;
+  document.title = `${navigation.find((entry) => entry.id === page)?.label ?? "PenguinSpace"} · PenguinSpace`;
+  await nextTick();
+  document.querySelector<HTMLElement>(`[data-page="${page}"] h1, [data-page="${page}"] h2`)?.focus();
+}
+
+function applyTheme() {
+  const resolved = settings.value.theme === "system"
+    ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : settings.value.theme;
+  document.documentElement.dataset.theme = resolved;
+  document.documentElement.classList.toggle("reduced-motion", settings.value.reducedMotion);
+}
+
+async function saveApplicationSettings() {
+  settingsSaving.value = true;
+  settingsError.value = "";
+  settingsSaved.value = "";
+  try {
+    const saved = await backend.saveSettings({
+      ...settings.value,
+      workspaceRoot: workspaceRootInput.value.trim() || undefined,
+      projectExclusions: settingsExclusionInput.value.split("\n").map((entry) => entry.trim()).filter(Boolean),
+    });
+    settings.value = { ...saved, projectExclusions: saved.projectExclusions ?? [] };
+    workspaceRoot.value = saved.workspaceRoot ?? "";
+    workspaceRootInput.value = workspaceRoot.value;
+    settingsExclusionInput.value = settings.value.projectExclusions.join("\n");
+    settingsSaved.value = "Settings saved locally.";
+    applyTheme();
+    await refreshDeveloperProviders();
+    await refreshProjectDiscovery();
+  } catch (cause) {
+    settingsError.value = `Settings could not be saved: ${String(cause)}`;
+  } finally {
+    settingsSaving.value = false;
+  }
+}
+
+async function refreshHistory() {
+  historyLoading.value = true;
+  historyError.value = "";
+  try {
+    historyRecords.value = await backend.recentHistory() as HistoryRecord[];
+  } catch (cause) {
+    historyError.value = `History could not be loaded: ${String(cause)}`;
+  } finally {
+    historyLoading.value = false;
+  }
+}
+
+function rememberProviderInspection(providerID: string, inspection: ProviderInspection) {
+  providerSnapshots.value = { ...providerSnapshots.value, [providerID]: { inspection, inspectedAt: new Date().toISOString() } };
+}
+
+async function handleProviderInspection(providerID: string, inspection: ProviderInspection) {
+  rememberProviderInspection(providerID, inspection);
+  await refreshDeveloperProviders();
+}
+
+async function rememberProviderCleanup(providerID: string, inspection: ProviderInspection, _outcome: ProviderCleanupOutcome) {
+  rememberProviderInspection(providerID, inspection);
+  await refreshHistory();
+}
 
 async function refreshDeveloperProviders() {
   discoveryLoading.value = true;
@@ -248,6 +450,7 @@ async function executeArtifactRemoval() {
     projectMeasureError.value = "";
     projectMeasureErrorPath.value = "";
     await refreshProjectDiscoveryKeepingSelection();
+    await refreshHistory();
   } catch (cause) {
     removalError.value = `Removal failed: ${String(cause)}`;
     removalPlan.value = null;
@@ -269,12 +472,13 @@ function projectSkipLabel(kind: ProjectSkipKind) {
   return labels[kind] ?? kind;
 }
 
-const projectExclusions = computed(() =>
-  projectExclusionInput.value
-    .split("\n")
-    .map((entry) => entry.trim())
-    .filter((entry) => entry.length > 0),
-);
+const projectExclusions = computed(() => {
+  const rules = [
+    ...settings.value.projectExclusions,
+    ...projectExclusionInput.value.split("\n").map((entry) => entry.trim()).filter(Boolean),
+  ];
+  return [...new Map(rules.map((rule) => [rule.toLocaleLowerCase(), rule])).values()];
+});
 const projectMeasurementAuthoritative = computed(() =>
   projectMeasurement.value !== null && projectMeasurement.value.complete && !projectMeasurement.value.truncated,
 );
@@ -418,6 +622,7 @@ async function executeDockerNetworkRemoval() {
     dockerNetworkOutcome.value = outcome;
     dockerAwareness.value = outcome.awareness;
     dockerNetworkPlan.value = null;
+    await refreshHistory();
   } catch (cause) {
     dockerError.value = `Docker network removal failed: ${String(cause)}`;
     dockerNetworkPlan.value = null;
@@ -497,21 +702,6 @@ async function cancelElevationProbe() {
   }
 }
 
-async function saveWorkspaceRoot() {
-  workspaceSaving.value = true;
-  error.value = "";
-  try {
-    const root = await backend.setWorkspaceRoot(workspaceRootInput.value);
-    workspaceRoot.value = root.path;
-    await refreshDeveloperProviders();
-    await refreshProjectDiscovery();
-  } catch (cause) {
-    error.value = `Workspace root was not accepted: ${String(cause)}`;
-  } finally {
-    workspaceSaving.value = false;
-  }
-}
-
 function definitionFor(providerID: string) {
   return providerDefinitions.find((provider) => provider.id === providerID);
 }
@@ -527,82 +717,77 @@ function availabilityMessage(providerID: string) {
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">P</span> PenguinSpace</div>
       <nav aria-label="Primary navigation">
-        <a class="active" href="#home">Home</a>
-        <a href="#developer-tools">Developer Tools</a>
-        <a href="#containers">Containers &amp; WSL</a>
-        <a href="#projects">Projects</a>
-        <a href="#history">History</a>
-        <a href="#settings">Settings</a>
+        <button
+          v-for="item in navigation"
+          :key="item.id"
+          class="nav-item"
+          :class="{ active: activePage === item.id }"
+          :aria-current="activePage === item.id ? 'page' : undefined"
+          :title="item.label"
+          @click="navigate(item.id)"
+        ><span aria-hidden="true">{{ item.icon }}</span><b>{{ item.label }}</b></button>
       </nav>
+      <label class="sidebar-search">
+        <span>Filter current lists</span>
+        <input v-model="globalQuery" type="search" placeholder="Provider or history" />
+      </label>
       <p class="stage">{{ stage }}</p>
     </aside>
 
-    <section class="content" id="home">
-      <header class="topbar">
+    <section class="content">
+      <div v-if="globalBusy" class="activity-strip" role="status" aria-live="polite">PenguinSpace is updating local observations…</div>
+      <header v-show="activePage === 'home'" class="topbar" data-page="home">
         <div>
           <p class="eyebrow">Storage control center</p>
-          <h1>Review before reclaiming space.</h1>
+          <h1 tabindex="-1">Review before reclaiming space.</h1>
         </div>
         <span class="status"><i></i> Backend-owned execution</span>
       </header>
 
-      <section class="metrics" aria-label="Storage overview">
+      <section v-show="activePage === 'home'" class="metrics" aria-label="Storage overview">
         <article><span>Detected providers</span><strong>{{ detectedProviders }}</strong><small>{{ detectedProviderSummary }}</small></article>
-        <article><span>Reviewable estimate</span><strong>{{ scenario ? formattedReclaimed : "—" }}</strong><small>Exact bytes retained by backend</small></article>
-        <article><span>Actual reclaimed</span><strong>{{ scenario ? formattedReclaimed : "—" }}</strong><small>Shown only after verification</small></article>
+        <article><span>Observed logical storage</span><strong>{{ homeLogicalObserved ? formatBytes(homeLogicalObserved) : "Unavailable" }}</strong><small>{{ homeUnknownObservationCount }} source(s) remain unmeasured or unavailable</small></article>
+        <article><span>Reviewable estimate</span><strong>{{ homeReviewableEstimate ? formatBytes(homeReviewableEstimate) : "Unavailable" }}</strong><small>Only provider-issued non-unavailable estimates</small></article>
+        <article><span>Verified logical reclaimed</span><strong>{{ homeActualReclaimed ? formatBytes(homeActualReclaimed) : "0 B" }}</strong><small>Summed from local verified history</small></article>
       </section>
 
-      <section class="workspace">
-        <div class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">M1 vertical slice</p>
-              <h2>Fixture cache lifecycle</h2>
-            </div>
-            <button :disabled="running" @click="runFixture">{{ running ? "Running…" : "Run safe fixture" }}</button>
-          </div>
-          <p class="muted">{{ safetyMessage }}</p>
-          <ol class="lifecycle">
-            <li :class="{ complete: scenario }"><b>1</b><span>Scan</span><small>{{ scenario?.scan.items[0]?.name ?? "Waiting" }}</small></li>
-            <li :class="{ complete: scenario }"><b>2</b><span>Plan</span><small>{{ scenario?.plan.actions[0]?.risk ?? "Review required" }}</small></li>
-            <li :class="{ complete: scenario }"><b>3</b><span>Confirm</span><small>Backend gate</small></li>
-            <li :class="{ complete: scenario }"><b>4</b><span>Execute</span><small>{{ scenario?.execution.message ?? "No command" }}</small></li>
-            <li :class="{ complete: scenario }"><b>5</b><span>Verify</span><small>{{ scenario ? `${formattedReclaimed} measured` : "Pending" }}</small></li>
+      <section v-show="activePage === 'home'" class="home-insights" aria-label="Storage insights">
+        <article class="panel insight-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Observed size</p><h2>Largest consumers</h2></div><button class="secondary" @click="navigate('developer-tools')">Inspect more</button></div>
+          <p v-if="!homeLargestConsumers.length" class="empty-state">No measured storage observation yet. Inspect a provider or measure a project; PenguinSpace does not scan cleanup targets just to fill Home.</p>
+          <ol v-else class="ranked-list">
+            <li v-for="entry in homeLargestConsumers" :key="entry.id"><span><strong>{{ entry.label }}</strong><small>{{ entry.domain }} · {{ entry.measurement.kind }}</small></span><b>{{ formatBytes(entry.measurement.bytes) }}</b></li>
           </ol>
-          <p v-if="error" class="error" role="alert">{{ error }}</p>
-        </div>
-
-        <aside class="panel safety-panel">
-          <p class="eyebrow">Safety contract</p>
-          <h2>Only reviewed developer cache cleanup is wired.</h2>
-          <ul>
-            <li>Go owns provider semantics and execution.</li>
-            <li>Confirmation is mandatory before execution.</li>
-            <li>Every provider cache path is rechecked after review.</li>
-            <li>The M1 fixture mutates memory only.</li>
-            <li>SQLite records verified outcomes locally.</li>
+        </article>
+        <article class="panel insight-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Backend plans only</p><h2>Top reclaim opportunities</h2></div></div>
+          <p v-if="!homeReclaimOpportunities.length" class="empty-state">No provider currently exposes a numeric reclaim estimate. Unknown is not treated as zero or as reclaimable.</p>
+          <ol v-else class="ranked-list">
+            <li v-for="entry in homeReclaimOpportunities" :key="entry.id"><span><strong>{{ entry.label }}</strong><small>{{ entry.risk }} · {{ entry.recoveryCost }}</small></span><b>{{ formatBytes(entry.measurement.bytes) }}</b></li>
+          </ol>
+        </article>
+        <article class="panel insight-panel virtual-disk-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Separate physical boundary</p><h2>Virtual disks</h2></div><button class="secondary" @click="navigate('containers')">View WSL</button></div>
+          <p v-if="!homeVirtualDisks.length" class="empty-state">No WSL distribution observation is available.</p>
+          <ul v-else class="ranked-list">
+            <li v-for="disk in homeVirtualDisks" :key="disk.name"><span><strong>{{ disk.name }}</strong><small>{{ disk.message }}</small></span><b>{{ disk.measurement.kind === 'measured-physical' ? formatBytes(disk.measurement.bytes) : 'Unavailable' }}</b></li>
           </ul>
-          <div class="elevation-probe">
-            <p class="eyebrow">Windows UAC probe</p>
-            <p class="muted">This starts an elevated helper that only validates a fixed, no-op action. It cannot run a shell command or cleanup provider.</p>
-            <p class="muted">For cancellation, approve UAC and then select Cancel probe. The timeout test waits for its fixed deadline.</p>
-            <p class="probe-state">{{ elevation?.state ?? "not started" }}</p>
-            <p v-if="elevation" class="muted">{{ elevation.message }}</p>
-            <div class="probe-actions">
-              <button :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeConsent)">Test Windows consent</button>
-              <button class="secondary" :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeCancellation)">Test cancellation</button>
-              <button class="secondary" :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeTimeout)">Test timeout</button>
-              <button class="secondary" :disabled="!elevationBusy || elevationStarting" @click="cancelElevationProbe">Cancel probe</button>
-            </div>
-          </div>
-        </aside>
+          <p class="boundary-note">VHDX allocated host bytes are never added to logical cache totals. Compactability remains unavailable.</p>
+        </article>
+        <article class="panel observation-status">
+          <p class="eyebrow">Observation freshness</p>
+          <h2>{{ lastObservationAt ? new Date(lastObservationAt).toLocaleString() : "No observation yet" }}</h2>
+          <p class="muted">Home aggregates only observations already requested on their domain page. It never turns launch-time discovery into cleanup measurement.</p>
+          <dl class="risk-breakdown"><div><dt>Safe estimate</dt><dd>{{ homeSafeEstimate ? formatBytes(homeSafeEstimate) : "Unavailable" }}</dd></div><div><dt>Needs review</dt><dd>{{ homeNeedsReviewEstimate ? formatBytes(homeNeedsReviewEstimate) : "Unavailable" }}</dd></div></dl>
+          <div v-if="homeDomainBreakdown.length" class="domain-breakdown"><div v-for="domain in homeDomainBreakdown" :key="domain.domain"><span>{{ domain.domain }}</span><b>{{ formatBytes(domain.bytes) }}</b><i :style="{ width: `${Math.max(4, domain.bytes / homeLogicalObserved * 100)}%` }"></i></div></div>
+        </article>
       </section>
 
-      <section id="containers" class="provider-category docker-awareness" aria-labelledby="docker-awareness-title">
+      <section v-show="activePage === 'containers'" id="containers" class="provider-category docker-awareness" data-page="containers" aria-labelledby="docker-awareness-title">
         <div class="provider-category-heading">
           <div>
             <p class="eyebrow">M3.5 · Exact network lifecycle</p>
-            <h2 id="docker-awareness-title">Docker resource ownership and network review</h2>
+            <h1 id="docker-awareness-title" tabindex="-1">Docker resource ownership and network review</h1>
             <p class="muted">Daemon totals stay separate from exact Compose-label grouping. Only one canonically labeled, unattached custom network can proceed to an exact-ID Review plan; prune, force, and every other resource class remain unavailable.</p>
           </div>
           <button class="secondary" :disabled="dockerLoading || dockerNetworkRemoving || Boolean(dockerNetworkReviewingID)" @click="refreshDockerAwareness">{{ dockerLoading ? "Inspecting…" : "Refresh Docker" }}</button>
@@ -747,7 +932,7 @@ function availabilityMessage(providerID: string) {
         </div>
       </section>
 
-      <section id="wsl-discovery" class="provider-category wsl-awareness" aria-labelledby="wsl-awareness-title">
+      <section v-show="activePage === 'containers'" id="wsl-discovery" class="provider-category wsl-awareness" aria-labelledby="wsl-awareness-title">
         <div class="provider-category-heading">
           <div>
             <p class="eyebrow">M3.6 · Read-only discovery</p>
@@ -798,32 +983,87 @@ function availabilityMessage(providerID: string) {
         </div>
       </section>
 
-      <section id="workspace-scope" class="panel workspace-scope" aria-labelledby="workspace-scope-title">
+      <section v-show="activePage === 'settings'" id="settings" class="panel workspace-scope settings-page" data-page="settings" aria-labelledby="workspace-scope-title">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">Project-scoped cleanup prerequisite</p>
-            <h2 id="workspace-scope-title">Approved workspace root</h2>
+            <p class="eyebrow">Local application preferences</p>
+            <h1 id="workspace-scope-title" tabindex="-1">Settings</h1>
           </div>
+          <button :disabled="settingsSaving" @click="saveApplicationSettings">{{ settingsSaving ? "Saving…" : "Save settings" }}</button>
         </div>
-        <p class="muted">Project providers are discovered only when this backend-validated root has a matching project marker. Host-only providers do not inspect Docker-held toolchains or caches.</p>
-        <div class="probe-actions">
-          <input v-model="workspaceRootInput" aria-label="Approved workspace root path" placeholder="Absolute project path" type="text" />
-          <button :disabled="workspaceSaving || !workspaceRootInput.trim()" @click="saveWorkspaceRoot">{{ workspaceSaving ? "Validating…" : "Use workspace" }}</button>
+        <div class="settings-grid">
+          <label class="setting-field"><span>Theme</span><select v-model="settings.theme"><option value="system">Use Windows preference</option><option value="dark">Dark</option><option value="light">Light</option></select><small>Applied after Save; system follows the Windows preference observed when the app loads.</small></label>
+          <label class="setting-toggle"><input v-model="settings.reducedMotion" type="checkbox" /><span><strong>Reduce motion</strong><small>Disables smooth scrolling and non-essential transitions.</small></span></label>
+          <label class="setting-toggle"><input v-model="settings.keepRunningInBackground" type="checkbox" /><span><strong>Keep running in the notification area</strong><small>Closing the main window hides it; use the tray menu's explicit Quit action to end PenguinSpace.</small></span></label>
+          <label class="setting-toggle"><input v-model="settings.startAtLogin" type="checkbox" /><span><strong>Start at Windows sign-in</strong><small>Uses the current-user Wails autostart registration. When background mode is enabled, sign-in starts with the window hidden.</small></span></label>
+          <label class="setting-field setting-wide"><span>Approved workspace root</span><input v-model="workspaceRootInput" placeholder="Absolute project path" type="text" /><small>Project providers and discovery stay scoped to this backend-validated root. Clear the field to disable project scanning.</small></label>
+          <label class="setting-field setting-wide"><span>Default project measurement exclusions</span><textarea v-model="settingsExclusionInput" rows="5" placeholder="One path relative to the approved root per line"></textarea><small>Saved locally and merged into each explicit project measurement request. The backend still rejects patterns, escapes, the root itself, and reparse traversal.</small></label>
         </div>
+        <p class="safety-lock"><strong>Confirmation is always required.</strong> No setting can auto-select Danger data, bypass review, or provide frontend-owned cleanup commands.</p>
+        <p v-if="settingsSaved" class="provider-outcome" role="status">{{ settingsSaved }}</p>
+        <p v-if="settingsError" class="error" role="alert">{{ settingsError }}</p>
         <p class="muted">{{ workspaceRoot ? `Approved: ${workspaceRoot}` : "No workspace root approved." }}</p>
         <p class="muted">{{ workspaceDiscoverySummary }}</p>
+        <details class="advanced-diagnostics">
+          <summary>Advanced diagnostics</summary>
+          <div class="advanced-diagnostics-grid">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">M1 vertical slice</p>
+                  <h2>Fixture cache lifecycle</h2>
+                </div>
+                <button :disabled="running" @click="runFixture">{{ running ? "Running…" : "Run safe fixture" }}</button>
+              </div>
+              <p class="muted">{{ safetyMessage }}</p>
+              <ol class="lifecycle">
+                <li :class="{ complete: scenario }"><b>1</b><span>Scan</span><small>{{ scenario?.scan.items[0]?.name ?? "Waiting" }}</small></li>
+                <li :class="{ complete: scenario }"><b>2</b><span>Plan</span><small>{{ scenario?.plan.actions[0]?.risk ?? "Review required" }}</small></li>
+                <li :class="{ complete: scenario }"><b>3</b><span>Confirm</span><small>Backend gate</small></li>
+                <li :class="{ complete: scenario }"><b>4</b><span>Execute</span><small>{{ scenario?.execution.message ?? "No command" }}</small></li>
+                <li :class="{ complete: scenario }"><b>5</b><span>Verify</span><small>{{ scenario ? `${formattedReclaimed} measured` : "Pending" }}</small></li>
+              </ol>
+              <p v-if="error" class="error" role="alert">{{ error }}</p>
+            </div>
+
+            <aside class="panel safety-panel">
+              <p class="eyebrow">Safety contract</p>
+              <h2>Only reviewed developer cache cleanup is wired.</h2>
+              <ul>
+                <li>Go owns provider semantics and execution.</li>
+                <li>Confirmation is mandatory before execution.</li>
+                <li>Every provider cache path is rechecked after review.</li>
+                <li>The M1 fixture mutates memory only.</li>
+                <li>SQLite records verified outcomes locally.</li>
+              </ul>
+              <div class="elevation-probe">
+                <p class="eyebrow">Windows UAC probe</p>
+                <p class="muted">This starts an elevated helper that only validates a fixed, no-op action. It cannot run a shell command or cleanup provider.</p>
+                <p class="muted">For cancellation, approve UAC and then select Cancel probe. The timeout test waits for its fixed deadline.</p>
+                <p class="probe-state">{{ elevation?.state ?? "not started" }}</p>
+                <p v-if="elevation" class="muted">{{ elevation.message }}</p>
+                <div class="probe-actions">
+                  <button :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeConsent)">Test Windows consent</button>
+                  <button class="secondary" :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeCancellation)">Test cancellation</button>
+                  <button class="secondary" :disabled="elevationBusy" @click="startElevationProbe(ElevationProbeMode.ProbeModeTimeout)">Test timeout</button>
+                  <button class="secondary" :disabled="!elevationBusy || elevationStarting" @click="cancelElevationProbe">Cancel probe</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </details>
       </section>
 
-      <section id="projects" class="provider-category project-discovery" aria-labelledby="project-discovery-title">
+      <section v-show="activePage === 'projects'" id="projects" class="provider-category project-discovery" data-page="projects" aria-labelledby="project-discovery-title">
         <div class="provider-category-heading">
           <div>
             <p class="eyebrow">M4.1 discovery · M4.2 measurement</p>
-            <h2 id="project-discovery-title">Projects below the approved root</h2>
+            <h1 id="project-discovery-title" tabindex="-1">Projects below the approved root</h1>
             <p class="muted">Projects are listed only from exact marker files, and a generated directory is listed only when a marker in the same project claims it. Measuring reports exact logical bytes, never physical reclaim; reclaim estimates, plans, and deletion stay unavailable.</p>
           </div>
           <button class="secondary" :disabled="projectLoading || !workspaceRoot || Boolean(projectMeasuringPath)" @click="refreshProjectDiscovery">{{ projectLoading ? "Discovering…" : "Refresh projects" }}</button>
         </div>
-        <p v-if="!workspaceRoot" class="empty-state">Approve a workspace root above to discover projects. PenguinSpace never scans an implicit root or the user profile.</p>
+        <p v-if="!workspaceRoot" class="empty-state">Approve a workspace root in Settings to discover projects. PenguinSpace never scans an implicit root or the user profile. <button class="inline-button" @click="navigate('settings')">Open Settings</button></p>
         <p v-else-if="projectError" class="error" role="alert">{{ projectError }}</p>
         <p v-else-if="projectLoading" class="muted provider-loading">Reading project markers and claimed generated directories…</p>
         <div v-else-if="projectDiscovery" class="project-status">
@@ -1039,33 +1279,34 @@ function availabilityMessage(providerID: string) {
         </div>
       </section>
 
-      <section id="developer-tools" class="provider-category" aria-labelledby="developer-tools-title">
+      <section v-show="activePage === 'developer-tools'" id="developer-tools" class="provider-category" data-page="developer-tools" aria-labelledby="developer-tools-title">
         <div class="provider-category-heading">
           <div>
             <p class="eyebrow">Developer tools</p>
-            <h2 id="developer-tools-title">Available caches</h2>
+            <h1 id="developer-tools-title" tabindex="-1">Available caches</h1>
             <p class="muted">Discovery checks provider availability only. Storage is measured only after Inspect.</p>
           </div>
           <button class="secondary" :disabled="discoveryLoading" @click="refreshDeveloperProviders">{{ discoveryLoading ? "Checking…" : "Refresh detected tools" }}</button>
         </div>
         <p v-if="discoveryError" class="error" role="alert">{{ discoveryError }}</p>
         <p v-else-if="discoveryLoading" class="muted provider-loading">Checking installed developer tools…</p>
-        <p v-else-if="availableProviders.length === 0" class="empty-state">No supported provider is ready to inspect on this host.</p>
+        <p v-else-if="filteredAvailableProviders.length === 0" class="empty-state">{{ globalQuery ? "No available provider matches the current filter." : "No supported provider is ready to inspect on this host." }}</p>
         <div v-else class="provider-stack">
           <ProviderCard
-            v-for="provider in availableProviders"
+            v-for="provider in filteredAvailableProviders"
             :key="provider.id"
             :provider-id="provider.id"
             :provider-label="provider.label"
             :title="provider.title"
             :inspect-label="provider.inspectLabel"
             :description="provider.description"
-            @inspected="refreshDeveloperProviders"
+            @inspected="handleProviderInspection"
+            @cleaned="rememberProviderCleanup"
           />
         </div>
       </section>
 
-      <section v-if="providersNeedingConfiguration.length" class="provider-category" aria-labelledby="needs-configuration-title">
+      <section v-show="activePage === 'developer-tools'" v-if="providersNeedingConfiguration.length" class="provider-category" aria-labelledby="needs-configuration-title">
         <div class="provider-category-heading">
           <div>
             <p class="eyebrow">Detected, needs setup</p>
@@ -1080,7 +1321,7 @@ function availabilityMessage(providerID: string) {
         </div>
       </section>
 
-      <section v-if="unavailableProviders.length" class="provider-category unavailable-providers" aria-label="Unavailable developer tools">
+      <section v-show="activePage === 'developer-tools'" v-if="unavailableProviders.length" class="provider-category unavailable-providers" aria-label="Unavailable developer tools">
         <details>
           <summary>Unavailable on this machine ({{ unavailableProviders.length }})</summary>
           <p class="muted">These providers are not rendered as cleanup cards because their host tool or supported workspace prerequisite is unavailable.</p>
@@ -1091,6 +1332,22 @@ function availabilityMessage(providerID: string) {
             </li>
           </ul>
         </details>
+      </section>
+
+      <section v-show="activePage === 'history'" id="history" class="provider-category history-page" data-page="history" aria-labelledby="history-title">
+        <div class="provider-category-heading">
+          <div><p class="eyebrow">Local verified outcomes</p><h1 id="history-title" tabindex="-1">Cleanup history</h1><p class="muted">History reports backend-recorded outcomes only. Measurement kinds remain explicit; logical results are not relabelled as physical Windows reclaim.</p></div>
+          <button class="secondary" :disabled="historyLoading" @click="refreshHistory">{{ historyLoading ? "Refreshing…" : "Refresh history" }}</button>
+        </div>
+        <p v-if="historyError" class="error" role="alert">{{ historyError }}</p>
+        <p v-else-if="historyLoading" class="muted provider-loading">Reading local SQLite history…</p>
+        <p v-else-if="filteredHistory.length === 0" class="empty-state">{{ globalQuery ? "No history record matches the current filter." : "No verified cleanup outcome has been recorded yet." }}</p>
+        <div v-else class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>Completed</th><th>Provider</th><th>Verified reclaimed</th><th>Measurement</th><th>Plan</th></tr></thead>
+            <tbody><tr v-for="record in filteredHistory" :key="record.id"><td>{{ new Date(record.createdAt).toLocaleString() }}</td><td><strong>{{ definitionFor(record.providerId)?.label ?? record.providerId }}</strong></td><td>{{ record.reclaimedKind === 'unavailable' ? 'Unavailable' : formatBytes(record.reclaimedBytes) }}</td><td>{{ record.reclaimedKind }}</td><td><code>{{ record.planId }}</code></td></tr></tbody>
+          </table>
+        </div>
       </section>
     </section>
   </main>

@@ -478,6 +478,26 @@ type Dashboard struct {
 	SafetyMessage   string `json:"safetyMessage"`
 }
 
+type ThemePreference string
+
+const (
+	ThemeSystem ThemePreference = "system"
+	ThemeDark   ThemePreference = "dark"
+	ThemeLight  ThemePreference = "light"
+)
+
+// AppSettings contains only durable, user-controlled desktop preferences. Cleanup
+// confirmation is intentionally absent: no ordinary preference may weaken the
+// backend confirmation contract or make a destructive action automatic.
+type AppSettings struct {
+	Theme                   ThemePreference `json:"theme"`
+	WorkspaceRoot           string          `json:"workspaceRoot,omitempty"`
+	ProjectExclusions       []string        `json:"projectExclusions"`
+	ReducedMotion           bool            `json:"reducedMotion"`
+	KeepRunningInBackground bool            `json:"keepRunningInBackground"`
+	StartAtLogin            bool            `json:"startAtLogin"`
+}
+
 type HistoryRecord struct {
 	ID             string          `json:"id"`
 	ProviderID     string          `json:"providerId"`

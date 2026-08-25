@@ -8,6 +8,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/wailsapp/wails/v3/pkg/application"
+
 	"github.com/the-khiem7/PenguinSpaceStudio/internal/core"
 	dockerinventory "github.com/the-khiem7/PenguinSpaceStudio/internal/dockerinventory"
 	"github.com/the-khiem7/PenguinSpaceStudio/internal/elevation"
@@ -25,6 +27,7 @@ import (
 	pnpmprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/pnpm"
 	uvprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/uv"
 	yarnprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/yarn"
+	appsettings "github.com/the-khiem7/PenguinSpaceStudio/internal/settings"
 	wslinventory "github.com/the-khiem7/PenguinSpaceStudio/internal/wslinventory"
 )
 
@@ -36,6 +39,9 @@ type issuedProviderPlan struct {
 type AppService struct {
 	orchestrator    *core.Orchestrator
 	history         *history.Store
+	settings        *appsettings.Store
+	settingsMu      sync.RWMutex
+	currentSettings core.AppSettings
 	elevation       *elevation.Controller
 	dockerInspector *dockerinventory.Inspector
 	dockerMu        sync.Mutex
@@ -63,11 +69,26 @@ func NewAppService() (*AppService, error) {
 	if err != nil {
 		return nil, err
 	}
+	settingsStore := appsettings.NewStore(filepath.Join(dataDir, "PenguinSpace", "settings.json"))
+	preferences, err := settingsStore.Load()
+	if err != nil {
+		_ = store.Close()
+		return nil, err
+	}
+	activeWorkspaceRoot := ""
+	if preferences.WorkspaceRoot != "" {
+		if root, validateErr := common.ValidateWorkspaceRoot(preferences.WorkspaceRoot); validateErr == nil {
+			activeWorkspaceRoot = root
+			preferences.WorkspaceRoot = root
+		}
+	}
 
 	elevationStore := elevation.NewStore(filepath.Join(dataDir, "PenguinSpace", "elevation"))
 	return &AppService{
 		orchestrator:    core.NewOrchestrator(core.NewFixtureProvider(), store),
 		history:         store,
+		settings:        settingsStore,
+		currentSettings: preferences,
 		elevation:       elevation.NewController(elevationStore, newElevationLauncher(), 30*time.Second),
 		dockerInspector: dockerinventory.NewSystemInspector(),
 		wslInspector:    wslinventory.NewSystemInspector(),
@@ -99,6 +120,7 @@ func NewAppService() (*AppService, error) {
 			playwrightprovider.ProviderID,
 		},
 		providerPlans: make(map[string]issuedProviderPlan),
+		workspaceRoot: activeWorkspaceRoot,
 	}, nil
 }
 
@@ -109,8 +131,8 @@ func (s *AppService) Close() error {
 func (s *AppService) Dashboard() core.Dashboard {
 	return core.Dashboard{
 		ApplicationName: "PenguinSpace",
-		Stage:           "M4.4 reviewed exact project-artifact removal",
-		SafetyMessage:   "Removal targets exactly one already-claimed generated directory, revalidated immediately before deletion, using filesystem removal only; every other path and every physical-reclaim claim remain unavailable.",
+		Stage:           "M5 desktop experience slices in progress",
+		SafetyMessage:   "Home aggregates only requested observations, Settings cannot weaken confirmation, and every cleanup path remains backend-owned and revalidated before execution.",
 	}
 }
 
@@ -120,6 +142,84 @@ func (s *AppService) RunFixtureScenario() (core.Scenario, error) {
 
 func (s *AppService) RecentHistory() ([]core.HistoryRecord, error) {
 	return s.history.List(context.Background(), 20)
+}
+
+func (s *AppService) Settings() core.AppSettings {
+	s.settingsMu.RLock()
+	result := s.currentSettings
+	result.ProjectExclusions = append([]string{}, result.ProjectExclusions...)
+	s.settingsMu.RUnlock()
+	if app := application.Get(); app != nil {
+		if status, err := app.Autostart.Status(); err == nil {
+			result.StartAtLogin = status.Enabled
+		}
+	}
+	return result
+}
+
+func (s *AppService) SaveSettings(value core.AppSettings) (core.AppSettings, error) {
+	if value.WorkspaceRoot != "" {
+		root, err := common.ValidateWorkspaceRoot(value.WorkspaceRoot)
+		if err != nil {
+			return core.AppSettings{}, err
+		}
+		value.WorkspaceRoot = root
+	}
+	normalized, err := appsettings.Normalize(value)
+	if err != nil {
+		return core.AppSettings{}, err
+	}
+	s.settingsMu.RLock()
+	previous := s.currentSettings
+	s.settingsMu.RUnlock()
+	if err := applyAutostart(normalized); err != nil {
+		return core.AppSettings{}, err
+	}
+	normalized, err = s.settings.Save(normalized)
+	if err != nil {
+		_ = applyAutostart(previous)
+		return core.AppSettings{}, err
+	}
+
+	s.settingsMu.Lock()
+	s.currentSettings = normalized
+	s.currentSettings.ProjectExclusions = append([]string{}, normalized.ProjectExclusions...)
+	s.settingsMu.Unlock()
+	s.providerMu.Lock()
+	s.workspaceRoot = normalized.WorkspaceRoot
+	clear(s.providerPlans)
+	s.providerMu.Unlock()
+	return normalized, nil
+}
+
+func (s *AppService) backgroundModeEnabled() bool {
+	s.settingsMu.RLock()
+	defer s.settingsMu.RUnlock()
+	return s.currentSettings.KeepRunningInBackground
+}
+
+func applyAutostart(value core.AppSettings) error {
+	app := application.Get()
+	if app == nil {
+		if value.StartAtLogin {
+			return errors.New("application lifecycle is not ready to configure start at login")
+		}
+		return nil
+	}
+	if !value.StartAtLogin {
+		if err := app.Autostart.Disable(); err != nil {
+			return fmt.Errorf("disable start at login: %w", err)
+		}
+		return nil
+	}
+	arguments := []string(nil)
+	if value.KeepRunningInBackground {
+		arguments = []string{"--background"}
+	}
+	if err := app.Autostart.EnableWithOptions(application.AutostartOptions{Identifier: "PenguinSpace", Arguments: arguments}); err != nil {
+		return fmt.Errorf("enable start at login: %w", err)
+	}
+	return nil
 }
 
 func (s *AppService) InspectDockerAwareness() core.DockerAwareness {
@@ -136,8 +236,21 @@ func (s *AppService) SetWorkspaceRoot(path string) (core.WorkspaceRoot, error) {
 	if err != nil {
 		return core.WorkspaceRoot{}, err
 	}
+	s.settingsMu.RLock()
+	updated := s.currentSettings
+	updated.WorkspaceRoot = root
+	updated.ProjectExclusions = append([]string(nil), updated.ProjectExclusions...)
+	s.settingsMu.RUnlock()
+	normalized, err := s.settings.Save(updated)
+	if err != nil {
+		return core.WorkspaceRoot{}, err
+	}
+	s.settingsMu.Lock()
+	s.currentSettings = normalized
+	s.settingsMu.Unlock()
 	s.providerMu.Lock()
 	s.workspaceRoot = root
+	clear(s.providerPlans)
 	s.providerMu.Unlock()
 	return core.WorkspaceRoot{Path: root}, nil
 }

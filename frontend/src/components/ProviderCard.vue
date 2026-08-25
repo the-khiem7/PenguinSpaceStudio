@@ -11,7 +11,8 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  inspected: [];
+  inspected: [providerId: string, inspection: ProviderInspection];
+  cleaned: [providerId: string, inspection: ProviderInspection, outcome: ProviderCleanupOutcome];
 }>();
 
 const inspection = ref<ProviderInspection | null>(null);
@@ -32,7 +33,7 @@ async function inspectProvider() {
     inspection.value = await backend.inspectDeveloperProvider(props.providerId);
     reviewing.value = false;
     outcome.value = null;
-    emit("inspected");
+    emit("inspected", props.providerId, inspection.value);
   } catch (cause) {
     error.value = `${props.providerLabel} inspection failed: ${String(cause)}`;
   } finally {
@@ -49,6 +50,7 @@ async function executeCleanup() {
     outcome.value = await backend.executeDeveloperProvider(props.providerId);
     reviewing.value = false;
     inspection.value = await backend.inspectDeveloperProvider(props.providerId);
+    emit("cleaned", props.providerId, inspection.value, outcome.value);
   } catch (cause) {
     error.value = `${props.providerLabel} cleanup failed: ${String(cause)}`;
   } finally {

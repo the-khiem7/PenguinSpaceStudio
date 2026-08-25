@@ -3,8 +3,8 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "useguide"
 status: "draft"
-updated: "2026-08-14"
-code_ref: "33529ce (M4.4 reviewed exact artifact removal)"
+updated: "2026-08-25"
+code_ref: "uncommitted"
 ---
 
 # Intended product interaction contract
@@ -75,7 +75,7 @@ Each discovered project renders as a compact card: name, ecosystems, markers, **
 
 Inside the detail panel, a project with at least one claimed artifact exposes its artifact list plus **Measure logical bytes**. Measurement is a separate, explicit step: discovery alone never reads a byte.
 
-**Exclusions for the next measurement** takes one path per line, resolved against the approved root rather than the open project. The backend rejects a pattern, a path outside the root, the root itself, and any path that runs through a reparse point. Rules are not saved; they apply to the next measurement only, and each one is listed with the result as either applied or as having matched nothing.
+**Exclusions for the next measurement** takes one path per line, resolved against the approved root rather than the open project. The backend rejects a pattern, a path outside the root, the root itself, and any path that runs through a reparse point. Settings may persist default exclusions; the project detail may add request-specific entries. The two lists are trimmed, deduplicated, merged only when the user explicitly starts measurement, and each accepted rule is listed with the result as either applied or as having matched nothing. Persisting a rule does not bypass backend validation or trigger a scan.
 
 A result shows the project total and each artifact's logical bytes, file and directory counts, and **Reclaimable** as **Unavailable**. A count is labelled **Full count** only when nothing was excluded, skipped, or truncated; otherwise it reads **Excluded scope** when only rules reduced it, **Incomplete count** when a path could not be read or was not a regular file, or **Partial count** when a budget or depth bound stopped the walk. An artifact that was excluded, or whose own directory could not be read, shows **Unavailable** rather than `0 B`, because its bytes are unknown rather than zero, and it is left out of the project total with a warning.
 
@@ -111,9 +111,9 @@ The Cypress card supports versions 13 through 15. **Inspect Cypress cache** reso
 
 ## Home contract
 
-Home answers total developer storage, estimated reclaimable bytes, Safe-to-clean amount, needs-review amount, domain breakdown, largest consumers, top reclaim opportunities, last scan metadata, and—when present—virtual-disk metrics.
+Home shows only data already observed through an explicit domain inspection or recorded as a verified backend outcome. It reports detected host providers, observed logical storage, provider-issued reviewable estimates, verified logical reclaimed history, Safe/Review estimate breakdown, domain totals, largest consumers, top reclaim opportunities, observation freshness, and—when present—virtual-disk allocation. It does not inspect cleanup targets merely to fill a metric.
 
-Largest consumer and largest reclaim opportunity are distinct. Estimated VHDX compactability is displayed separately from ordinary reclaimable cache totals until compaction finishes.
+Largest consumer and largest reclaim opportunity are distinct. Unknown and unavailable values are never displayed as zero. VHDX allocated host bytes are a separate physical boundary and never join logical cache totals; compactability remains unavailable until a separately authorized implementation can prove it.
 
 ## Review and confirmation
 
@@ -129,10 +129,16 @@ VHDX workflows must clearly explain the distinction between cleaning data inside
 
 Results report actual outcome: before/after measurements, actual reclaimed bytes, individual actions, failures, and a refreshed state. For VHDX, report logical deletion and physical before/after separately.
 
+The **History** page lists only backend-recorded outcomes. Each row includes completed time, provider, verified reclaimed amount, explicit measurement kind, and plan ID. The sidebar filter narrows provider/plan text without changing records. Refresh History after a verified provider, project-artifact, or Docker-network attempt; an `unavailable` measurement must stay unavailable rather than becoming `0 B` or physical reclaim.
+
 Maintain a calm technical tone. Use factual statements such as “14.8 GB reclaimable” and consequences such as “Projects may rebuild more slowly next time.” Do not use scare tactics, health scores, boost claims, or aggressive-cleaner language.
 
 ## Settings contract
 
-Settings covers general behavior, workspace roots, scan exclusions/ignore rules, cleanup safety defaults, and advanced diagnostics/behaviour. Broad project scanning must remain intentional and configurable.
+Settings currently persists theme (`system`, `dark`, or `light`), reduced motion, one approved workspace root, default project-measurement exclusions, notification-area background behavior, and start-at-Windows-sign-in. Select **Save settings** explicitly; editing fields alone does not change the stored document. Changing workspace scope invalidates retained provider plans, and all roots/exclusions are revalidated by the backend.
+
+When **Keep running in the notification area** is off, closing the main window exits normally. When it is on, close hides the window and the tray's explicit **Quit** action ends PenguinSpace. **Start at Windows sign-in** is current-user scoped; background launch is hidden only when both preferences require it. These lifecycle behaviors are implemented but remain subject to the roadmap's native Windows acceptance gate.
+
+The **Advanced diagnostics** disclosure contains the fixture lifecycle and fixed no-op UAC probe. It is not part of normal cleanup. No setting can disable mandatory confirmation, preselect Danger data, authorize an implicit user-profile scan, or supply a frontend cleanup command. Notifications are not yet exposed because there is no real background operation/event to notify about.
 
 For the full page-level direction, examples, layouts, and surface list, see the preserved proposal sections 10–20 and 24–37 in [sources/PROPOSAL.md](sources/PROPOSAL.md).

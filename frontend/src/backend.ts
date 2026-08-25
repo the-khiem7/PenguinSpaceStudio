@@ -39,7 +39,7 @@ export type ProviderInspection = {
       risk: string;
       recoveryCost: string;
       location?: string;
-      measured: { bytes: number; kind: string };
+      measured: Measurement;
     }>;
   };
   plan: {
@@ -48,8 +48,8 @@ export type ProviderInspection = {
       risk: string;
       recoveryCost: string;
       consequence: string;
-      observed: { bytes: number; kind: string };
-      estimated: { bytes: number; kind: string };
+      observed: Measurement;
+      estimated: Measurement;
     }>;
   };
   executionEnabled: boolean;
@@ -75,12 +75,30 @@ export type ProviderCleanupOutcome = {
   execution: { planId: string; executed: boolean; destructive: boolean; message: string };
   verification: {
     planId: string;
-    measuredAfter: { bytes: number; kind: string };
-    reclaimedActual: { bytes: number; kind: string };
+    measuredAfter: Measurement;
+    reclaimedActual: Measurement;
   };
 };
 
 export type WorkspaceRoot = { path: string };
+
+export type AppSettings = {
+  theme: "system" | "dark" | "light";
+  workspaceRoot?: string;
+  projectExclusions: string[];
+  reducedMotion: boolean;
+  keepRunningInBackground: boolean;
+  startAtLogin: boolean;
+};
+
+export type HistoryRecord = {
+  id: string;
+  providerId: string;
+  planId: string;
+  reclaimedBytes: number;
+  reclaimedKind: MeasurementKind;
+  createdAt: string;
+};
 
 export type DockerRelationshipObservation = {
   kind: string;
@@ -323,6 +341,8 @@ export const backend = {
   cancelElevationProbe: (): Promise<ElevationStatus> => AppService.CancelElevationProbe() as Promise<ElevationStatus>,
   elevationStatus: (): Promise<ElevationStatus> => AppService.ElevationStatus() as Promise<ElevationStatus>,
   recentHistory: () => AppService.RecentHistory(),
+  settings: (): Promise<AppSettings> => AppService.Settings() as Promise<AppSettings>,
+  saveSettings: (settings: AppSettings): Promise<AppSettings> => AppService.SaveSettings(settings as unknown as Parameters<typeof AppService.SaveSettings>[0]) as Promise<AppSettings>,
   inspectDockerAwareness: (): Promise<DockerAwareness> => AppService.InspectDockerAwareness() as Promise<DockerAwareness>,
   inspectWSLAwareness: (): Promise<WSLAwareness> => AppService.InspectWSLAwareness() as Promise<WSLAwareness>,
   inspectDockerNetworkRemoval: (networkId: string): Promise<DockerNetworkRemovalPlan> => AppService.InspectDockerNetworkRemoval(networkId) as Promise<DockerNetworkRemovalPlan>,
