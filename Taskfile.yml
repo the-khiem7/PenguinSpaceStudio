@@ -1,43 +1,49 @@
 version: '3'
 
-vars:
-  APP_NAME: penguinspace
-  BIN_DIR: out
-  PACKAGE_MANAGER: bun
-  GOOS: '{{.GOOS | default "windows"}}'
-  GOARCH: '{{.GOARCH | default "amd64"}}'
-
 tasks:
-  install:frontend:
+  toolchain:check:
+    desc: Verify pinned native host tools and the project-local Wails CLI
+    cmds:
+      - cmd: >-
+          powershell.exe -NoProfile -Command '$ErrorActionPreference = "Stop"; $goVersion = (& go version).Trim(); if ($goVersion -notmatch [regex]::Escape("go1.26.1")) { throw ("PenguinSpace requires Go go1.26.1; found " + $goVersion) }; $bunVersion = (& bun --version).Trim(); if ($bunVersion -ne "1.3.13") { throw ("PenguinSpace requires Bun 1.3.13; found " + $bunVersion) }; $wailsPath = Join-Path (Get-Location) ".tools\bin\wails3.exe"; if (-not (Test-Path -LiteralPath $wailsPath -PathType Leaf)) { throw "Pinned Wails CLI is missing. Run the bootstrap command in docs/runbook/native-wails-environment.md." }; $buildInfo = (& go version -m $wailsPath) -join "`n"; if ($buildInfo -notmatch "github\.com/wailsapp/wails/v3\s+v3\.0\.0-beta\.6") { throw "Pinned Wails CLI is not v3.0.0-beta.6. Re-run the bootstrap command in docs/runbook/native-wails-environment.md." }; Write-Output "Native toolchain ready: Go go1.26.1, Bun 1.3.13, Wails v3.0.0-beta.6"'
+
+  dev:
+    desc: Run PenguinSpace through Wails development mode on loopback port 9246
+    deps: [toolchain:check]
+    cmds:
+      - cmd: >-
+          powershell.exe -NoProfile -Command '$wailsPath = Join-Path (Get-Location) ".tools\bin\wails3.exe"; & $wailsPath dev -port 9246; exit $LASTEXITCODE'
+
+  bindings:
+    desc: Generate Wails TypeScript bindings with the pinned project-local CLI
+    deps: [toolchain:check]
+    cmds:
+      - cmd: >-
+          powershell.exe -NoProfile -Command '$wailsPath = Join-Path (Get-Location) ".tools\bin\wails3.exe"; & $wailsPath generate bindings -clean=true -ts -i; exit $LASTEXITCODE'
+
+  frontend:build:
+    desc: Install locked frontend dependencies and build production assets
+    deps: [bindings]
     dir: frontend
     cmds:
       - bun install --frozen-lockfile
-
-  generate:bindings:
-    cmds:
-      - GOOS=windows CGO_ENABLED=0 wails3 generate bindings -clean=true -ts -i
-
-  build:frontend:
-    deps: [install:frontend, generate:bindings]
-    dir: frontend
-    cmds:
+      - bun run typecheck
       - bun run build
 
-  build:
-    deps: [build:frontend]
+  verify:
+    desc: Run the native Windows verification suite
+    deps: [frontend:build]
     cmds:
-      - |
-        set -eu
-        : "${VERSION:?VERSION is required (for example, VERSION=0.1.0 task build)}"
-        case "$VERSION" in
-          [0-9]*.[0-9]*.[0-9]*) ;;
-          *) echo "VERSION must be a semantic version without a leading v (for example, 0.1.0): $VERSION" >&2; exit 1 ;;
-        esac
-        artifact="{{.BIN_DIR}}/{{.APP_NAME}}-v${VERSION}.exe"
-        if [ -e "$artifact" ]; then
-          echo "Refusing to overwrite existing artifact: $artifact" >&2
-          exit 1
-        fi
-        mkdir -p "{{.BIN_DIR}}"
-        GOOS={{.GOOS}} GOARCH={{.GOARCH}} CGO_ENABLED=0 go build -tags production -trimpath -buildvcs=false -ldflags='-w -s -H windowsgui' -o "$artifact" .
-        printf 'Built Windows artifact: %s\n' "$artifact"
+      - cmd: >-
+          powershell.exe -NoProfile -Command '$unformatted = @(gofmt -l .); if ($unformatted.Count -gt 0) { Write-Error ("Files need gofmt:" + [Environment]::NewLine + ($unformatted -join [Environment]::NewLine)); exit 1 }'
+      - go vet ./...
+      - go test ./... -count=1
+      - cmd: >-
+          powershell.exe -NoProfile -Command 'New-Item -ItemType Directory -Path build\verify -Force | Out-Null; go build -tags production -trimpath -buildvcs=false -o build\verify\penguinspace.exe .; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+
+  windows:portable:
+    desc: Build the versioned portable Windows executable without overwriting a previous artifact
+    deps: [frontend:build]
+    cmds:
+      - cmd: >-
+          powershell.exe -NoProfile -Command '$ErrorActionPreference = "Stop"; $version = ((Select-String -Path build/config.yml -Pattern "^\s+version:" | Select-Object -First 1).Line -replace "[^0-9.]", ""); if ($version -notmatch "^\d+\.\d+\.\d+$") { throw ("Invalid version in build/config.yml: " + $version) }; New-Item -ItemType Directory -Path out -Force | Out-Null; $artifactPath = Join-Path (Get-Location) ("out\penguinspace-v" + $version + ".exe"); if (Test-Path -LiteralPath $artifactPath) { throw ("Refusing to overwrite existing artifact: " + $artifactPath) }; go build -tags production -trimpath -buildvcs=false -ldflags "-w -s -H windowsgui" -o $artifactPath .; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; if (-not (Test-Path -LiteralPath $artifactPath)) { throw ("Build failed: " + $artifactPath + " was not created") }; $size = (Get-Item -LiteralPath $artifactPath).Length; Write-Output ("Build succeeded: out/penguinspace-v" + $version + ".exe (" + $size + " bytes, v" + $version + ")")'

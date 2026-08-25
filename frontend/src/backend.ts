@@ -134,8 +134,8 @@ export type DockerAwareness = {
     name: string;
     count: number;
     countAvailable: boolean;
-    size: { bytes: number; kind: string };
-    reclaimable: { bytes: number; kind: string };
+    size: Measurement;
+    reclaimable: Measurement;
     stateful: boolean;
     boundary: string;
   }>;
@@ -177,7 +177,7 @@ export type DockerNetworkRemovalOutcome = {
   verifiedAbsent: boolean;
   awarenessRefreshed: boolean;
   historyRecorded: boolean;
-  reclaimedActual: { bytes: number; kind: string };
+  reclaimedActual: Measurement;
   message: string;
   failure?: string;
   awareness: DockerAwareness;

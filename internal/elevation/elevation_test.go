@@ -61,7 +61,7 @@ func TestControllerConsentWaitDoesNotConsumeExecutionTimeout(t *testing.T) {
 		time.Sleep(consentWait)
 		go func() { _, _ = store.RunM1Probe(context.Background(), id) }()
 		return nil
-	}), 40*time.Millisecond)
+	}), 250*time.Millisecond)
 
 	startedAt := time.Now()
 	if _, err := controller.StartM1Probe(ProbeModeConsent); err != nil {

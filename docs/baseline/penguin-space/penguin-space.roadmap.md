@@ -27,7 +27,7 @@ code_ref: "uncommitted"
 
 Close the following decisions with an evidence record for each: pinned container toolchain and Windows packaging feasibility; supported tool versions and provider command/API details; storage calculation/rounding; settings/history/diagnostic persistence; Wails-to-Windows elevation bridge; WSL/VHDX compaction; project-root discovery defaults; and Danger confirmation language.
 
-**Required outputs:** a decision register containing owner, scope, current official/source evidence, test or spike result, chosen approach, rejected alternatives where safety-relevant, and follow-on implementation task. The Docker decision must also define the proposed `verify`, `build`, and `shell` Compose responsibilities and cache boundary from [the Docker build runbook](../../runbook/docker-build-environment.md).
+**Required outputs:** a decision register containing owner, scope, current official/source evidence, test or spike result, chosen approach, rejected alternatives where safety-relevant, and follow-on implementation task. The current build-environment record is the [native Wails runbook](../../runbook/native-wails-environment.md); older Docker evidence is historical only.
 
 **Acceptance criteria:** every current open decision is either closed with the required evidence or explicitly deferred with owner, reason, risk, and a blocking/non-blocking designation. The list in [penguin-space.hallucination.md](penguin-space.hallucination.md) is synchronized so it contains only genuinely open items.
 
@@ -185,6 +185,40 @@ Run the combined matrix against a disposable workspace and representative host t
 
 **Current checkpoint (2026-08-25):** final Docker verification passed 22 service methods, 12 enums, 41 models, Vue type-check/production build, formatting, vet, all internal tests, and Windows cross-build. `out/penguinspace-v0.1.10.exe` (14,110,720 bytes; SHA-256 `2369e74a81879ca9be9b7e031d9031515160c7c533f614b8f3849311fbc48122`) passed direct Windows review of Home, Settings, History, navigation, system/light theme, maximized/restored layouts, page-heading focus, and the accessibility tree. This is substantial M5 progress, not Milestone completion.
 
+## Side phase H — Host-native Wails development migration
+
+**Status:** implementation complete through native verification on 2026-08-25; two runtime/package acceptance items remain open. This is an independent engineering lane, not an M5 product slice or an M6 production-readiness claim. M5.7 remains the product roadmap's exact next action until the owner explicitly reprioritizes the remaining H acceptance.
+
+**Purpose:** retire Docker-driven development as PenguinSpace's active build and verification workflow in favor of direct Wails CLI orchestration on Windows, while preserving or strengthening reproducibility, safety checks, native test coverage, and the versioned non-overwriting executable contract.
+
+**Research evidence from Remotune:** commit `2ec4819` established host-native `wails3 dev`, a `build/config.yml` development graph, Vite HMR on `127.0.0.1`, and native Go rebuild/relaunch. Commit `0e221e0` centralized bindings, frontend build, resources, verification, and portable packaging in `Taskfile.yml`, then retired the old PowerShell wrappers from the active workflow. Later Remotune workflow evidence uses Bun frozen-lock installation, `wails3 task verify`, `wails3 task windows:portable`, generated Windows resources, and one build-configuration version as the artifact source of truth. Remotune still retains Docker files and historical runbook material, so its precedent proves authoritative-workflow retirement, not mandatory physical deletion of all Docker evidence.
+
+**Completion record:** H.1 selects CLI isolation, not a Wails upgrade: ignored `.tools/bin/wails3.exe` is built at beta.6 and verified through `go version -m`; Go `1.26.1` and Bun `1.3.13` are explicit fail-fast requirements, and `frontend/package.json` matches Bun. H.2 adds the native dev graph and a separate `9246` loopback port; its observed startup connected Wails beta.6 to Vite and WebView2 without disturbing Remotune at `9245`. H.3 native `wails3 task verify` passed frozen Bun install, regenerated 22 methods/12 enums/41 models, Vue type-check/build, formatting, vet, all Go tests including Windows-tagged fixtures, and the production candidate build. H.4 preserves `out/penguinspace-v<version>.exe` refusal semantics. H.5 makes Taskfile/Wails the only contributor workflow and removes Dockerfile, Compose, the old runbook, and every script wrapper without deleting Docker/Rancher data or product functionality.
+
+### H.1 — Close the toolchain identity decision — implemented
+
+Choose and document exactly one path before changing orchestration: keep PenguinSpace on Wails beta.6 with a project-local or otherwise version-isolated beta.6 CLI, or perform an independently scoped compatibility upgrade of the Wails Go module, CLI, generated bindings, and frontend runtime. Pin the accepted Go and Bun versions and add fail-fast version checks. **Prohibited:** relying on whichever global `wails3`, `go`, or `bun` happens to be first on `PATH`; silently treating a Wails upgrade as part of Docker retirement.
+
+### H.2 — Establish the native development graph — implemented; edit-cycle acceptance open
+
+Extend `build/config.yml` and Taskfile tasks so `wails3 dev` starts the frontend dev server, uses loopback-only Vite HMR, regenerates bindings when required, rebuilds native Go code, and relaunches the Windows application. Keep task commands Windows-native and quote nested PowerShell with single quotes when command variables contain `$`. **Gate:** one observed edit-to-HMR cycle, one observed Go edit-to-native-relaunch cycle, clean shutdown, and an actionable failure when a pinned prerequisite is missing or mismatched.
+
+### H.3 — Port verification without weakening it — implemented and native-verified
+
+Replace container/POSIX assumptions with Windows-native tasks covering frozen Bun install, Wails binding generation, Vue type-check and production build, generated Windows resources, `gofmt`, `go vet`, platform-independent tests, Windows-tagged tests, and the production Windows build. Native Windows execution should add real Windows-tag coverage that the Linux container previously could only cross-compile. **Gate:** compare the old Docker verification inventory with the new native inventory line by line; every check is preserved or explicitly superseded by stronger evidence.
+
+### H.4 — Preserve deterministic versioned packaging — implemented; new-version package acceptance blocked
+
+Keep the repository's stronger artifact rule: every build receives an explicit semantic version or performs the documented safe patch increment, writes `out/penguinspace-v<version>.exe`, refuses to overwrite an existing executable, preserves earlier artifacts, and does not create `out/penguinspace.exe` unless explicitly requested after the versioned artifact succeeds. Define one active configuration source for the release version and keep all other active version surfaces synchronized. **Gate:** two clean native builds produce correctly named artifacts without replacing a previous executable, and a locked/existing destination fails safely.
+
+### H.5 — Retire the authoritative Docker workflow — implemented
+
+Only after H.1–H.4 pass, switch contributor instructions and runbooks to `wails3 task --list`, `wails3 dev`, the accepted verification task, and the accepted versioned packaging task. Mark Docker development files and wrappers as retired, historical, or removable according to an explicit cleanup decision; do not infer that workflow retirement requires deleting every Docker artifact. PenguinSpace's runtime Docker awareness and bounded cleanup providers are a separate product domain and remain unchanged.
+
+**Side-phase acceptance gate:** a clean Windows environment with only the documented prerequisites can run native development, frozen dependency installation, binding generation, frontend checks, Go formatting/vet/tests including Windows-specific tests, resource generation, and versioned packaging; the produced executable passes a direct Windows launch smoke test; task and runbook instructions agree; Docker is no longer required for contributor development; no claim of cache cleanup, Docker/Rancher data removal, or Wails compatibility is inferred from build success alone.
+
+**Exact side-phase continuation:** resolve the portable-artifact version conflict before building: `out/penguinspace-v0.1.11.exe` exists while `build/config.yml` and `frontend/package.json` still state `0.1.10`. Do not overwrite it; obtain the next aligned semantic version, update all active version surfaces, then run `.\.tools\bin\wails3.exe task windows:portable` and directly launch the resulting executable. Separately observe one real frontend edit-to-HMR cycle and one Go edit-to-native-relaunch cycle under `.\.tools\bin\wails3.exe task dev`; retain those observations as runtime evidence.
+
 ## Milestone 6 — Production hardening
 
 **Depends on:** Milestones 1–5.
@@ -203,7 +237,7 @@ Cover failure recovery, locked files, permission failures, malformed output, par
 | Docker volumes contain state | Irrecoverable loss | Danger classification, no preselection, strengthened confirmation |
 | Logical cleanup does not shrink VHDX | Misleading reclaimed-space claim | Separate logical, estimated compactable, and actual physical results |
 | UAC or environment shutdown fails | Cleanup/compaction stops partway | Plan-time privilege/shutdown indication, cancellation and recovery handling |
-| Host toolchain drift or cache pollution | Non-reproducible builds and WSL/Docker storage pressure | Keep all project toolchains and caches in pinned container images or named volumes; do not bind-mount host SDK/cache directories |
+| Host toolchain drift or cache pollution | Non-reproducible builds and local cache growth | Pin and fail-fast-check Go `1.26.1`, Bun `1.3.13`, and project-local Wails beta.6; retain frozen Bun installation, keep `.tools`/build outputs ignored, and do not fall back to the global Wails CLI |
 | Implemented provider boundaries and discovery availability can be mistaken for Docker/project cache coverage | Docker-only toolchains can appear unavailable; observed tool/cache state may be mistaken for a cleanup plan | Keep full cards limited to supported host providers, retain configuration/unavailable diagnostics, require explicit workspace markers, and defer Docker/BuildKit resource inspection to M3 with its separate safety model |
 
 ## Exact next action

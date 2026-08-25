@@ -59,6 +59,7 @@ func TestCargoGradleAndMavenWorkspaceLifecycle(t *testing.T) {
 			writeProjectFile(t, filepath.Join(root, test.manifest), "fixture")
 			if test.kind == "gradle" {
 				writeProjectFile(t, filepath.Join(root, "gradlew"), "fixture")
+				writeProjectFile(t, filepath.Join(root, "gradlew.bat"), "fixture")
 			}
 			writeProjectFile(t, filepath.Join(root, "target", "old"), string(make([]byte, 31)))
 			if test.kind == "gradle" {
@@ -165,6 +166,7 @@ func TestPlaywrightHermeticWorkspaceLifecycle(t *testing.T) {
 	root := t.TempDir()
 	writeProjectFile(t, filepath.Join(root, "package.json"), "{}")
 	writeProjectFile(t, filepath.Join(root, "node_modules", ".bin", "playwright"), "fixture")
+	writeProjectFile(t, filepath.Join(root, "node_modules", ".bin", "playwright.cmd"), "fixture")
 	writeProjectFile(t, filepath.Join(root, "node_modules", "playwright-core", ".local-browsers", "chromium"), string(make([]byte, 29)))
 	runner := &playwrightRunner{version: "Version 1.52.0", root: root}
 	provider := playwrightprovider.NewProvider(runner)

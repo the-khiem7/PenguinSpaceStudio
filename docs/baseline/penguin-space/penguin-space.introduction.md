@@ -26,14 +26,14 @@ It is not a generic PC cleaner or merely a GUI for cache-clearing commands. Its 
 | Area | Decision | Status |
 |---|---|---|
 | Platform and stack | Windows desktop; Wails 3; Go backend; Vue 3 + TypeScript + Vite frontend | Decided / locked |
-| Frontend toolchain | Bun `1.3.14` runs dependency installation and frontend scripts inside Docker; Node/Corepack are not project build-toolchain dependencies | Decided / locked; Phase 0 container spike passed |
+| Frontend toolchain | Bun `1.3.13` runs frozen dependency installation and frontend scripts directly on Windows; Node/Corepack are not project build-toolchain dependencies | Implemented / native-verified in Side phase H |
 | Delivery strategy | Build one complete Product Goal through milestones, not a disposable MVP architecture | Decided / locked |
 | Interaction design | Horizontal-first, WinUI 3-inspired, dense desktop utility with a left sidebar | Decided / locked |
 | Primary domains | Developer Tools, Containers & WSL, Projects, History, Settings | Decided / locked |
 | Cleanup safety | Scan, measure, classify, review, confirm, execute, verify | Decided / locked |
 | Cleanup implementation | Prefer official/tool-native commands; filesystem deletion only as an understood, classified fallback | Decided / locked |
 | Privileges | Normal execution without Administrator rights; elevate only for operations that require it | Decided / locked |
-| Build environment | Docker-only toolchain boundary: the Windows host may edit, use Git, and orchestrate Docker, but must not run or install PenguinSpace build SDKs/toolchains | Decided / locked; [runbook](../../runbook/docker-build-environment.md) |
+| Build environment | Native Windows Wails workflow with Go `1.26.1`, Bun `1.3.13`, and project-local Wails CLI `v3.0.0-beta.6`; Docker build files and wrappers are removed while product-level Docker awareness and cleanup scope remain unchanged | Implemented and native-verified; portable-version and edit-cycle acceptance remain open; [runbook](../../runbook/native-wails-environment.md) |
 
 ## Current truth
 
@@ -47,6 +47,17 @@ It is not a generic PC cleaner or merely a GUI for cache-clearing commands. Its 
 - Commit `d0bc468` upgrades the no-op elevation request to contract version 2 and activates its bounded 30-second execution window only after the Windows launcher returns successfully. The helper waits for that activation, so operator consent time no longer consumes execution time; repeated regression tests cover slow consent, timeout after consent, refusal mapping, cancellation, and allow-list validation. Docker `verify` and `build` passed and produced `out/penguinspace.exe` (13,556,736 bytes; SHA-256 `f606c7a33c6ee13856db965cea2193c2e43197018fee30b6bbf078921125c4f1`). On the Windows host with UAC set to Never notify, the rebuilt executable reached `Succeeded`, `Cancelled`, and `Timed-Out`; its visible fixture lifecycle completed 3.00 MiB through scan, plan, backend confirmation, no-filesystem execution, and verification. Interactive refusal remains unverified because this host configuration auto-approves `runas` without presenting a rejectable prompt.
 - Commit `1f7098c` adds three bounded M2 providers to the existing Bun, npm, conditional pnpm, and uv slices: Yarn Classic 1.x global-cache cleanup, .NET SDK 6+ NuGet HTTP-cache cleanup, and Cypress 13–15 binary-cache pruning. Each uses an inspected backend-owned plan, mandatory confirmation, tool re-detection and path revalidation, tool-native execution, logical remeasurement, history recording, and deterministic fixture coverage. Modern Yarn, NuGet global-packages/temp/plugins caches, and Cypress App Data remain outside these actions. Cargo, Gradle, Maven, and Playwright remain deferred because their official cleanup semantics need an explicit project/workspace scope, which is an M4 dependency; no broad home-cache deletion is authorized.
 - Commands and external-documentation behaviour are time-sensitive and must be verified against current official sources before a provider is implemented.
+
+## Side-phase checkpoint — host-native Wails development migration
+
+**Code reference:** uncommitted working tree based on `13db2ba` on 2026-08-25. H.1–H.5 implementation is present and native verification passed; portable version governance and edit-triggered runtime observation remain open.
+
+- The owner explicitly placed retirement of Docker-driven development in a separate side phase rather than folding it into M5 or M6. Product roadmap priority remains M5.7 unless the owner later reprioritizes the remaining acceptance work.
+- PenguinSpace stays on Wails beta.6: the documented one-time Go bootstrap installs the exact CLI only under ignored `.tools/bin`, and Taskfile verifies the embedded module metadata before every task. This protects Remotune's global beta.8 CLI and avoids a hidden Wails dependency upgrade.
+- Native `wails3 task verify` passed frozen Bun `1.3.13` install, binding generation (22 methods/12 enums/41 models), Vue type-check/production build, gofmt, vet, all Go tests including Windows-tagged tests, and a production candidate build. The Taskfile now owns bootstrap, dev, bindings, frontend build, verification, and versioned packaging; legacy PowerShell wrappers delegate to it.
+- Native development started successfully through Vite loopback `127.0.0.1:9246`, Wails beta.6, and WebView2, then its processes were stopped cleanly. The unique port avoids the concurrently running Remotune Vite server at `9245`.
+- Docker Compose, Dockerfile, and all wrapper scripts have been removed under explicit owner direction. Their prior evidence remains in Git/baseline history; the removal did not delete Docker/Rancher data or change PenguinSpace's Docker product features.
+- `out/penguinspace-v0.1.11.exe` already exists while active version surfaces are `0.1.10`; packaging was intentionally not run against either path. The owner must select the next aligned version before a new portable artifact is built. HMR after a real frontend edit and native relaunch after a real Go edit also remain runtime acceptance, not inferred from startup.
 
 ## Save checkpoint — M5 desktop-experience slices
 

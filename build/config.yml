@@ -11,3 +11,30 @@ info:
 dev_mode:
   root_path: .
   log_level: warn
+  debounce: 1000
+  ignore:
+    dir:
+      - .git
+      - .tools
+      - build/dev
+      - build/verify
+      - frontend/node_modules
+      - frontend/bindings
+      - frontend/dist
+      - out
+    file:
+      - .DS_Store
+    watched_extension:
+      - "*.go"
+    git_ignore: true
+  executes:
+    - cmd: 'cd frontend && bun install --frozen-lockfile'
+      type: once
+    - cmd: 'cd frontend && bun run dev'
+      type: background
+    - cmd: 'cmd /c .tools\bin\wails3.exe generate bindings -clean=true -ts -i'
+      type: blocking
+    - cmd: 'if not exist build\dev mkdir build\dev && go build -o build\dev\penguinspace-dev.exe .'
+      type: blocking
+    - cmd: '.\build\dev\penguinspace-dev.exe'
+      type: primary
