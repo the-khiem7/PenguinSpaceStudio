@@ -259,6 +259,19 @@ In a Computer Use slot the owner grants: run the app against a fixture profile (
 
 **Exit criteria:** every provider's official command confirmed for the installed version and fixture-proven to remove only its target; per-item bytes and a correct total with unknowns never counted as zero; Danger never preselected; uv blocked while uvx runs and sccache/Cargo blocked while a build runs, at review and at run time; results with bytes actually freed, skipped, and failed items, recorded in History; native verify passes; versioned exe built; fixture-profile UI run passes in a granted slot; pack updated in the same commit as the code.
 
+## Milestone 8 — Windows 11 UI/UX overhaul
+
+**Approved 2026-12-31**, after M7.6. **Source:** the UI/UX review in `docs/ui-review/README.md` (commit `2712a81`): the app reads as a dark web dashboard and a wall of text; light theme is broken in places with a dark flash on launch; Projects is empty until Refresh and says "No project cleanup path" beside "Review removal"; errors show raw Go chains; History shows internal IDs. The Developer Tools Inspect bug from the same review was fixed inside M7 (`25091bb`). **Approach:** as DisplayWise v0.2.0. **Decisions:** E1 Segoe UI Variable; E2 Mica backdrop with a solid fallback; E3 version 0.3.0.
+
+- **M8.1 Design system** — Windows 11 tokens for light and dark in one source; theme applied before first paint; `color-scheme` follows the setting.
+- **M8.2 Own icons** — one SVG set for the six pages and actions, replacing text-character icons.
+- **M8.3 Copy** — short labels; no milestone names or uppercase block labels; one line per card with details behind a disclosure; human errors with Retry and the raw error under Details; History shows provider, date, size freed.
+- **M8.4 Findings** — working light theme with checked contrast; Projects loads on open when a root is saved; the contradictory Projects notice is removed.
+- **M8.5 Sketches first** — light and dark at 100% and 115% on a design board; the owner picks before any UI code. In progress in `docs/design/m8/` (design only, no product code).
+- **M8.6 Build and check** — verify, headless gallery again, Windows check in an owner-granted slot.
+
+**Exit criteria:** the four findings fixed and shown in a new gallery in light and dark; no milestone names, raw errors, or internal IDs visible; light theme passes contrast on every page; no dark flash; owner approves sketches before code and the result in a slot.
+
 ## Milestone 6 — Production hardening
 
 **Depends on:** Milestones 1–5.
