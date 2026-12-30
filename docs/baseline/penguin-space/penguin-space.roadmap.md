@@ -267,7 +267,7 @@ In a Computer Use slot the owner grants: run the app against a fixture profile (
 - **M8.2 Own icons** — one SVG set for the six pages and actions, replacing text-character icons.
 - **M8.3 Copy** — short labels; no milestone names or uppercase block labels; one line per card with details behind a disclosure; human errors with Retry and the raw error under Details; History shows provider, date, size freed.
 - **M8.4 Findings** — working light theme with checked contrast; Projects loads on open when a root is saved; the contradictory Projects notice is removed.
-- **M8.5 Sketches first** — light and dark at 100% and 115% on a design board; the owner picks before any UI code. In progress in `docs/design/m8/` (design only, no product code).
+- **M8.5 Sketches first** — light and dark at 100% and 115% on a design board; the owner picks before any UI code. Done: board in `docs/design/m8/` (`039fa0c`); choices recorded in the [M8 sketch decision](penguin-space.hallucination.md#m8-sketch-decision-2026-12-31).
 - **M8.6 Build and check** — verify, headless gallery again, Windows check in an owner-granted slot.
 
 **Exit criteria:** the four findings fixed and shown in a new gallery in light and dark; no milestone names, raw errors, or internal IDs visible; light theme passes contrast on every page; no dark flash; owner approves sketches before code and the result in a slot.

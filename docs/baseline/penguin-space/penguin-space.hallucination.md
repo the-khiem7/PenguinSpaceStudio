@@ -181,6 +181,10 @@ The owner approved the M7 plan and answered D1–D9 on 2026-12-31. These decisio
 
 **Still unverified.** Windows UI for the multi-select review and results; real cleans on the owner's machine (each needs the owner's yes); pnpm 11.3 metadata-cache behaviour during prune; sccache folder resolution for project-level `.cargo/config.toml`; whether uv prune removes environments a running uvx uses (the guard blocks regardless).
 
+## M8 sketch decision (2026-12-31)
+
+The owner chose every recommendation on the M8 sketch board (`docs/design/m8`, commit `039fa0c`): (1) left navigation pane with labels, collapsing to an icon rail below 1100 px; (2) Home is one card with the cache total and Review caches; (3) the cache list is grouped by recovery cost with a filter box, and the separate Inspect-one-tool cards are removed; (4) PenguinSpace teal accent; (5) cleanup review is a confirmation dialog; (6) Projects is list and detail side by side; (7) sizes show as GB/MB like File Explorer (binary values, as computed today); (8) Settings save each change at once; (9) the M1 fixture and UAC probe buttons appear only in a debug build or behind a flag; (10) the title bar Windows draws, with Mica behind the content. Wording change: the Frees column shows **Known after** (or a dash with a tooltip) for tools whose freed bytes are known only after cleanup, instead of a phrase that reads like a size. M8 code starts after M7.6 slot 2.
+
 ## Side-phase decision record — host-native Wails development
 
 **Decided scope:** retirement of Docker-driven development is tracked as independent **Side phase H**, not as hidden work inside M5 or M6. H is implemented and native verification is recorded; M5.7 remains the product roadmap's exact next action unless the owner explicitly changes priority.
