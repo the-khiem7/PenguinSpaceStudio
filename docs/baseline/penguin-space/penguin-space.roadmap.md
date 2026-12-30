@@ -3,7 +3,7 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "roadmap"
 status: "active"
-updated: "2026-08-25"
+updated: "2026-09-06"
 code_ref: "uncommitted"
 ---
 
@@ -181,6 +181,8 @@ Implemented: focus-visible styling, page-heading focus, labelled navigation/sear
 
 Run the combined matrix against a disposable workspace and representative host tools: 1440×900, 1008×700, and 720×600; system/light/dark and reduced motion; all six pages; no-root and unavailable states; filter/search; one Safe/Review result and refreshed History; tray/background/autostart; and installed WSL observation without mutation. Record actual outcomes and keep any unexercised native lifecycle or notification claim open.
 
+**Execution checkpoint (2026-09-06):** `out/penguinspace-v0.1.10.exe` still matches the recorded SHA-256. The project-local Wails task passed toolchain validation, binding generation, frozen Bun installation, Vue type-check/production build, `go vet ./...`, `go test ./... -count=1`, and the production build, but its `gofmt -l .` step listed six Go files because the host-wide Git configuration forces CRLF checkout for a clean LF index. `gofmt -d` showed line-ending-only output and Git reported no source diff when ignoring end-of-line whitespace, so the files were not rewritten. The candidate launched with a responsive `PenguinSpace` window and new WebView2 child processes, which is launch evidence only. Native UI acceptance could not continue because the available Computer Use bridge exposed neither native-app discovery nor attachment methods and returned no apps after launch. No viewport, navigation, theme, Settings, tray, background, autostart, hidden-launch, WSL, History, or cleanup result is claimed; no setting, registry, or cleanup mutation was performed. M5.7 remains open.
+
 **Milestone acceptance criteria:** a wide and compact Windows viewport communicates storage, reclaimability, safety, and physical virtual-disk state without a giant checkbox list or excessive scrolling; every state-changing path remains explicit, backend-owned, and verifiable.
 
 **Current checkpoint (2026-08-25):** final Docker verification passed 22 service methods, 12 enums, 41 models, Vue type-check/production build, formatting, vet, all internal tests, and Windows cross-build. `out/penguinspace-v0.1.10.exe` (14,110,720 bytes; SHA-256 `2369e74a81879ca9be9b7e031d9031515160c7c533f614b8f3849311fbc48122`) passed direct Windows review of Home, Settings, History, navigation, system/light theme, maximized/restored layouts, page-heading focus, and the accessibility tree. This is substantial M5 progress, not Milestone completion.
@@ -193,7 +195,7 @@ Run the combined matrix against a disposable workspace and representative host t
 
 **Research evidence from Remotune:** commit `2ec4819` established host-native `wails3 dev`, a `build/config.yml` development graph, Vite HMR on `127.0.0.1`, and native Go rebuild/relaunch. Commit `0e221e0` centralized bindings, frontend build, resources, verification, and portable packaging in `Taskfile.yml`, then retired the old PowerShell wrappers from the active workflow. Later Remotune workflow evidence uses Bun frozen-lock installation, `wails3 task verify`, `wails3 task windows:portable`, generated Windows resources, and one build-configuration version as the artifact source of truth. Remotune still retains Docker files and historical runbook material, so its precedent proves authoritative-workflow retirement, not mandatory physical deletion of all Docker evidence.
 
-**Completion record:** H.1 selects CLI isolation, not a Wails upgrade: ignored `.tools/bin/wails3.exe` is built at beta.6 and verified through `go version -m`; Go `1.26.1` and Bun `1.3.13` are explicit fail-fast requirements, and `frontend/package.json` matches Bun. H.2 adds the native dev graph and a separate `9246` loopback port; its observed startup connected Wails beta.6 to Vite and WebView2 without disturbing Remotune at `9245`. H.3 native `wails3 task verify` passed frozen Bun install, regenerated 22 methods/12 enums/41 models, Vue type-check/build, formatting, vet, all Go tests including Windows-tagged fixtures, and the production candidate build. H.4 preserves `out/penguinspace-v<version>.exe` refusal semantics. H.5 makes Taskfile/Wails the only contributor workflow and removes Dockerfile, Compose, the old runbook, and every script wrapper without deleting Docker/Rancher data or product functionality.
+**Completion record:** H.1 selects CLI isolation, not a Wails upgrade: ignored `.tools/bin/wails3.exe` is built at beta.6 and verified through `go version -m`; Go `1.26.1` and Bun `1.3.13` are explicit fail-fast requirements, and `frontend/package.json` matches Bun. H.2 adds the native dev graph and a separate `9246` loopback port; its observed startup connected Wails beta.6 to Vite and WebView2 without disturbing Remotune at `9245`. H.3 native `wails3 task verify` passed frozen Bun install, regenerated 22 methods/12 enums/41 models, Vue type-check/build, formatting, vet, all Go tests including Windows-tagged fixtures, and the production candidate build; it passed again after the final removal. H.4 preserves `out/penguinspace-v<version>.exe` refusal semantics. H.5 makes Taskfile/Wails the only contributor workflow and removes Dockerfile, Compose, the old runbook, and every script wrapper without deleting Docker/Rancher data or product functionality.
 
 ### H.1 — Close the toolchain identity decision — implemented
 
@@ -242,7 +244,7 @@ Cover failure recovery, locked files, permission failures, malformed output, par
 
 ## Exact next action
 
-Run M5.7 compact and native-lifecycle acceptance against `out/penguinspace-v0.1.10.exe`: manually resize to 1008×700 and 720×600; inspect all six pages for clipping and focus; then deliberately save background mode in a disposable acceptance profile and verify close-to-tray, tray Show/Hide/Quit, autostart on/off, and hidden `--background` launch. Do not automate or infer registry/state-changing acceptance without explicit operator intent. After restoring the original preferences, run one disposable reviewed cleanup to prove result-to-History continuity and record installed-WSL observation-only evidence. Notifications stay deferred until a real background event exists.
+Restore native Computer Use attachment after restarting the Codex/plugin host, then run M5.7 compact and native-lifecycle acceptance against `out/penguinspace-v0.1.10.exe`: manually resize to 1008×700 and 720×600; inspect all six pages for clipping and focus; then deliberately save background mode in a disposable acceptance profile and verify close-to-tray, tray Show/Hide/Quit, autostart on/off, and hidden `--background` launch. Do not automate or infer registry/state-changing acceptance without explicit operator intent. After restoring the original preferences, run one disposable reviewed cleanup to prove result-to-History continuity and record installed-WSL observation-only evidence. Notifications stay deferred until a real background event exists.
 
 ## Save checkpoint — 2026-08-13
 
