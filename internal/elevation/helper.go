@@ -15,7 +15,7 @@ func (s Store) RunM1Probe(ctx context.Context, id string) (OperationStatus, erro
 		return OperationStatus{}, err
 	}
 
-	status := statusFor(request, StateRunning, "Elevated M1 probe is running.")
+	status := statusFor(request, StateRunning, "Elevated probe is running.")
 	if err := s.SaveStatus(status); err != nil {
 		return OperationStatus{}, err
 	}

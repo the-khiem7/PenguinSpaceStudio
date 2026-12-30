@@ -193,7 +193,7 @@ func (i *Inspector) inspectNetworks(ctx context.Context, executable string, repo
 }
 
 func (i *Inspector) inspectVolumes(ctx context.Context, executable string, usage diskUsageRow, report *core.DockerAwareness) core.DockerResourceSummary {
-	result := resource("volumes", "Volumes", usage, "Volumes remain Stateful and Danger regardless of Compose labels or current mount count. M3.3 cannot clean or mutate them.")
+	result := resource("volumes", "Volumes", usage, "Volumes remain Stateful and Danger regardless of Compose labels or current mount count. PenguinSpace never cleans or changes them.")
 	result.Stateful = true
 	output, err := i.runner.Run(ctx, executable, "volume", "ls", "--format", "json")
 	if err != nil {

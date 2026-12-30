@@ -29,17 +29,17 @@ After a workspace root is approved, the application checks project markers befor
 
 ## M7 clean developer caches
 
-The Developer Tools page opens with **Clean developer caches**. **Review caches** inspects every host cache (this can take tens of seconds) and shows one table: checkbox, name, size, what it frees, risk, recovery cost, and in-use state. **Frees** shows **Known after cleanup** for tools that decide what to remove themselves (uv, pnpm, Cypress, pip). Each row opens to show its folders, what happens, the tool version, and in-use messages. Nothing is selected for you.
+The Developer tools page opens with **Scan caches** (Home offers the same button on first run, and **Review caches** after a scan). A scan inspects every host cache (this can take tens of seconds) and shows one list grouped by what getting the space back costs (**Downloads again when needed**, **Rebuilds on the next build**, **Recreated right away**), with a **Filter caches** box: checkbox, name and folder, size, what it frees, and risk. Sizes are binary values labelled KB, MB and GB, as in File Explorer. **Frees** shows **Known after** (the tooltip explains) for tools that decide what to remove themselves (uv, pnpm, Cypress, pip). Each row opens to show its folders, what happens, the tool version, and in-use messages. Nothing is selected for you.
 
-- A row whose cache a running process uses is **In use**: its checkbox is disabled with the reason, for example uv while any uv or uvx process runs, or sccache and the Cargo registry while cargo or rustc runs. Close those programs and review again. A **Possibly in use** row (for example gopls for the Go caches) can still be selected.
-- Gradle user caches and the Maven local repository are **Measured only**: their size is shown and they have no clean action, because neither tool has an official whole-cache clean command.
-- Tools that are not installed or need setup are in the collapsed **Not available on this PC** group.
+- A row whose cache a running process uses is **In use**: its checkbox is disabled with the reason, for example uv while any uv or uvx process runs, or sccache and the Cargo registry while cargo or rustc runs. Close those programs and scan again; an InfoBar at the top names them. A **Possibly in use** row (for example gopls for the Go caches) can still be selected.
+- Gradle user caches and the Maven local repository are in the **Size only** group: their size is shown and they have no clean action, because neither tool has an official whole-cache clean command.
+- Tools that are not installed or need setup are in the collapsed **Not on this PC** group.
 
-The summary bar shows how many items are selected, the total of their known sizes, and how many selected items are known only after cleanup; an unknown size is never counted as zero. **Clean selected** opens a review step that lists exactly those items and what happens to each. **Clean N caches** runs them one after another. A Danger item needs its own separate confirmation. Just before each item runs, the in-use check runs again; an item now in use is skipped, not forced.
+The summary bar shows how many items are selected, the total of their known sizes, and how many selected items are known only after cleanup; an unknown size is never counted as zero. **Clean N caches** opens a dialog that lists exactly those items with risk, recovery and size; its **Clean N caches** button runs them one after another. A Danger item needs its own tick in the dialog. There is no select-all. Just before each item runs, the in-use check runs again; an item now in use is skipped, not forced.
 
-**Results** show, per item, Succeeded, Skipped (in use), or Failed with the reason, size before and after, and bytes freed, plus the total freed. These are logical bytes. **Drive free space** shows each drive before and after; it is physical free space and can include changes other programs made at the same time. Each succeeded item is recorded in History. **Review again** starts a new review; a review can run only once.
+**Results** show, per item, Done, Skipped (in use), or Failed with the reason, size before and after, and bytes freed, plus the total freed. These are logical bytes. **Drive free space** shows each drive before and after; it is physical free space and can include changes other programs made at the same time. Each succeeded item is recorded in History. **Scan again** starts a new review; a review can run only once.
 
-The single provider cards stay below under **Inspect one tool**.
+The 0.2 single-tool cards (**Inspect one tool**) are removed in 0.3.0; every fact they showed is in the row details.
 ## M3.1 Docker awareness
 
 At launch and on **Refresh Docker**, PenguinSpace performs a bounded read-only daemon inspection. If the daemon is available, **Containers & WSL** shows separate cards for images, stopped containers, BuildKit cache, custom networks, and volumes. Each card distinguishes item-count availability from daemon-reported size and reclaimable-size availability. These values describe daemon storage, not project ownership or physical Windows disk reclaim.
@@ -60,7 +60,7 @@ Windows UAT on `out/penguinspace-v0.1.3.exe` confirms both M3.3 states. With Doc
 
 ## M3.5 exact Compose network removal
 
-An eligible custom network row shows **Review exact removal** only when the latest ownership snapshot is complete, its Compose project and network labels are canonical, attachment metadata is available, and the attachment count is zero. Selecting review triggers a new backend inspection rather than authorizing the displayed snapshot. The review panel shows the Compose project, logical network label, compact retained ID, **Review** risk, and **Reclaimed bytes: Unavailable**. It states that Compose may recreate the network and that confirmation can run only `docker network rm <retained-ID>` without force.
+An eligible custom network row shows **Remove…** (0.3.0; it was **Review exact removal**) only when the latest ownership snapshot is complete, its Compose project and network labels are canonical, attachment metadata is available, and the attachment count is zero. Selecting review triggers a new backend inspection rather than authorizing the displayed snapshot. The review panel shows the Compose project, logical network label, compact retained ID, **Review** risk, and **Reclaimed bytes: Unavailable**. It states that Compose may recreate the network and that confirmation can run only `docker network rm <retained-ID>` without force.
 
 **Cancel** closes the confirmation surface without running removal. **Confirm exact network removal** consumes the backend-retained plan; the backend immediately rechecks exact identity, labels, and non-null zero attachments. A changed, attached, missing, malformed, or partially inspected network fails without a removal command. After an attempted command, PenguinSpace reconciles the exact ID and refreshes the full Docker awareness view. The result independently reports whether the command was attempted/completed, whether absence was verified, whether awareness refreshed, and whether history was recorded. This result remains visible when the refreshed daemon is unavailable or local history persistence fails.
 
@@ -76,7 +76,7 @@ The surface is marked **Observation only** and has no action beyond refresh. It 
 
 ## M4.1 read-only project discovery
 
-**Projects** appears only after a workspace root has been approved; without one, the surface states that PenguinSpace never scans an implicit root or the user profile. **Refresh projects** runs one bounded backend pass and returns observations only.
+**Projects** appears only after a workspace root has been approved; without one, the surface states that PenguinSpace never scans an implicit root or the user profile. Since 0.3.0 that bounded backend pass runs when the page opens with a saved folder (and again after the folder changes); **Refresh** runs it again. It returns observations only. Projects and their detail sit side by side; below about 900 px the list and the detail take turns.
 
 A project card is rendered only when an exact marker file was found in that directory, and it lists the markers plus the ecosystems they prove. A generated directory is listed only when its allow-list name is claimed by a marker in the same project; every artifact shows storage class, risk, recovery cost, its claiming ecosystem, and a **Size** of **Unavailable**. There is no Inspect, Review, Confirm, Clean, or delete control on this surface in M4.1.
 
@@ -148,10 +148,10 @@ Maintain a calm technical tone. Use factual statements such as “14.8 GB reclai
 
 ## Settings contract
 
-Settings currently persists theme (`system`, `dark`, or `light`), reduced motion, one approved workspace root, default project-measurement exclusions, notification-area background behavior, and start-at-Windows-sign-in. Select **Save settings** explicitly; editing fields alone does not change the stored document. Changing workspace scope invalidates retained provider plans, and all roots/exclusions are revalidated by the backend.
+Settings currently persists theme (`system`, `dark`, or `light`), reduced motion, one approved workspace root, default project-measurement exclusions, notification-area background behavior, and start-at-Windows-sign-in. Each change is saved as soon as it is made (0.3.0); when saving fails, the row shows why and the previous value returns. A rejected projects folder is explained at the field, with the backend reason under Details. Changing workspace scope invalidates retained provider plans, and all roots/exclusions are revalidated by the backend.
 
 When **Keep running in the notification area** is off, closing the main window exits normally. When it is on, close hides the window and the tray's explicit **Quit** action ends PenguinSpace. **Start at Windows sign-in** is current-user scoped; background launch is hidden only when both preferences require it. These lifecycle behaviors are implemented but remain subject to the roadmap's native Windows acceptance gate.
 
-The **Advanced diagnostics** disclosure contains the fixture lifecycle and fixed no-op UAC probe. It is not part of normal cleanup. No setting can disable mandatory confirmation, preselect Danger data, authorize an implicit user-profile scan, or supply a frontend cleanup command. Notifications are not yet exposed because there is no real background operation/event to notify about.
+The **Diagnostics** section (test cleanup on the in-memory fixture and the fixed no-op UAC probe) appears only in a debug build or when PenguinSpace is started with `--diagnostics`. It is not part of normal cleanup. No setting can disable mandatory confirmation, preselect Danger data, authorize an implicit user-profile scan, or supply a frontend cleanup command. Notifications are not yet exposed because there is no real background operation/event to notify about.
 
 For the full page-level direction, examples, layouts, and surface list, see the preserved proposal sections 10–20 and 24–37 in [sources/PROPOSAL.md](sources/PROPOSAL.md).

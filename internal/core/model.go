@@ -476,6 +476,12 @@ type Dashboard struct {
 	ApplicationName string `json:"applicationName"`
 	Stage           string `json:"stage"`
 	SafetyMessage   string `json:"safetyMessage"`
+	// Diagnostics is true in a debug build or when PenguinSpace was started
+	// with --diagnostics; only then does the UI show the fixture and UAC probe.
+	Diagnostics bool `json:"diagnostics"`
+	// Backdrop is "mica" when the window was created with the Mica system
+	// backdrop and "solid" otherwise, so the UI picks matching surfaces.
+	Backdrop string `json:"backdrop"`
 }
 
 type ThemePreference string

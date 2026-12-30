@@ -70,6 +70,21 @@ type AppService struct {
 	cacheOrder      []string
 	cacheReview     *issuedCacheReview
 	sizeOnlyCaches  []sizeonly.Observer
+	windowMu        sync.RWMutex
+	diagnostics     bool
+	backdrop        string
+	applyTheme      func(core.ThemePreference)
+}
+
+// configureWindow records how main created the window: whether the
+// diagnostics UI may be shown, which backdrop is active, and how a saved theme
+// change reaches the Windows-drawn title bar.
+func (s *AppService) configureWindow(diagnostics bool, backdrop string, applyTheme func(core.ThemePreference)) {
+	s.windowMu.Lock()
+	defer s.windowMu.Unlock()
+	s.diagnostics = diagnostics
+	s.backdrop = backdrop
+	s.applyTheme = applyTheme
 }
 
 func NewAppService() (*AppService, error) {
@@ -167,10 +182,18 @@ func (s *AppService) Close() error {
 }
 
 func (s *AppService) Dashboard() core.Dashboard {
+	s.windowMu.RLock()
+	defer s.windowMu.RUnlock()
+	backdrop := s.backdrop
+	if backdrop == "" {
+		backdrop = "solid"
+	}
 	return core.Dashboard{
 		ApplicationName: "PenguinSpace",
-		Stage:           "M5 desktop experience slices in progress",
-		SafetyMessage:   "Home aggregates only requested observations, Settings cannot weaken confirmation, and every cleanup path remains backend-owned and revalidated before execution.",
+		Stage:           "Ready",
+		SafetyMessage:   "Every cleanup asks you first. Danger items are never preselected.",
+		Diagnostics:     s.diagnostics,
+		Backdrop:        backdrop,
 	}
 }
 
@@ -227,6 +250,14 @@ func (s *AppService) SaveSettings(value core.AppSettings) (core.AppSettings, err
 	s.workspaceRoot = normalized.WorkspaceRoot
 	clear(s.providerPlans)
 	s.providerMu.Unlock()
+	if normalized.Theme != previous.Theme {
+		s.windowMu.RLock()
+		applyTheme := s.applyTheme
+		s.windowMu.RUnlock()
+		if applyTheme != nil {
+			applyTheme(normalized.Theme)
+		}
+	}
 	return normalized, nil
 }
 

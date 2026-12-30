@@ -3,8 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <title>PenguinSpace</title>
+    <!-- Follow the Windows light or dark setting from the first paint; Settings can force one later. -->
+    <meta name="color-scheme" content="light dark" />
+    <title>Home - PenguinSpace</title>
+    <style>
+      /* First paint, before styles.css loads: the solid window colour of the current theme. */
+      html { background: #f3f3f3; }
+      @media (prefers-color-scheme: dark) { html { background: #202020; } }
+      html[data-theme="light"] { background: #f3f3f3; color-scheme: light; }
+      html[data-theme="dark"] { background: #202020; color-scheme: dark; }
+      html[data-backdrop="mica"] { background: transparent; }
+    </style>
+    <script>
+      // The Go side opens the window with ?backdrop=mica when Windows draws Mica behind the web view,
+      // and with &theme=light|dark when the saved setting forces a theme.
+      (function () {
+        var query = new URLSearchParams(location.search), root = document.documentElement;
+        if (query.get("backdrop") === "mica") root.dataset.backdrop = "mica";
+        var theme = query.get("theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

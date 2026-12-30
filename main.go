@@ -41,6 +41,7 @@ func main() {
 
 	preferences := service.Settings()
 	backgroundLaunch := slices.Contains(os.Args[1:], "--background") && preferences.KeepRunningInBackground
+	appearance := platformWindowAppearance(preferences.Theme)
 	window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:            "PenguinSpace",
 		Width:            1440,
@@ -48,9 +49,12 @@ func main() {
 		MinWidth:         720,
 		MinHeight:        600,
 		Hidden:           backgroundLaunch,
-		BackgroundColour: application.NewRGB(18, 24, 36),
-		URL:              "/",
+		BackgroundType:   appearance.backgroundType,
+		BackgroundColour: appearance.background,
+		Windows:          appearance.windows,
+		URL:              windowURL(appearance.backdrop, preferences.Theme),
 	})
+	service.configureWindow(diagnosticsEnabled(os.Args[1:]), appearance.backdrop, nativeThemeApplier(window, appearance))
 
 	var quitting atomic.Bool
 	window.RegisterHook(events.Common.WindowClosing, func(event *application.WindowEvent) {
@@ -75,4 +79,11 @@ func main() {
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// diagnosticsEnabled reports whether the fixture and UAC probe controls are
+// shown: always in a debug build, and in a release build only with
+// --diagnostics on the command line.
+func diagnosticsEnabled(args []string) bool {
+	return debugBuild || slices.Contains(args, "--diagnostics")
 }

@@ -1,0 +1,549 @@
+{
+  "clock": "2026-12-31T10:30:00+00:00",
+  "shots": [
+    {
+      "id": "home-starting",
+      "file": "shots/home-starting-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Home while the local service starts: ring and skeletons",
+      "problems": []
+    },
+    {
+      "id": "home-starting",
+      "file": "shots/home-starting-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Home while the local service starts: ring and skeletons",
+      "problems": []
+    },
+    {
+      "id": "home-first-run",
+      "file": "shots/home-first-run-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Home on an empty profile: one Scan caches action",
+      "problems": []
+    },
+    {
+      "id": "home-first-run",
+      "file": "shots/home-first-run-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Home on an empty profile: one Scan caches action",
+      "problems": []
+    },
+    {
+      "id": "home-first-run",
+      "file": "shots/home-first-run-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Home on an empty profile: one Scan caches action",
+      "problems": []
+    },
+    {
+      "id": "home-first-run",
+      "file": "shots/home-first-run-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Home on an empty profile: one Scan caches action",
+      "problems": []
+    },
+    {
+      "id": "home-typical",
+      "file": "shots/home-typical-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Home after a scan: hero total, Safe estimate, in-use count, tiles, largest items",
+      "problems": []
+    },
+    {
+      "id": "home-typical",
+      "file": "shots/home-typical-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Home after a scan: hero total, Safe estimate, in-use count, tiles, largest items",
+      "problems": []
+    },
+    {
+      "id": "home-typical",
+      "file": "shots/home-typical-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Home after a scan: hero total, Safe estimate, in-use count, tiles, largest items",
+      "problems": []
+    },
+    {
+      "id": "home-typical",
+      "file": "shots/home-typical-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Home after a scan: hero total, Safe estimate, in-use count, tiles, largest items",
+      "problems": []
+    },
+    {
+      "id": "dev-first-run",
+      "file": "shots/dev-first-run-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Developer tools before the first scan (empty state)",
+      "problems": []
+    },
+    {
+      "id": "dev-first-run",
+      "file": "shots/dev-first-run-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Developer tools before the first scan (empty state)",
+      "problems": []
+    },
+    {
+      "id": "dev-scanning",
+      "file": "shots/dev-scanning-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Developer tools while scanning (loading)",
+      "problems": []
+    },
+    {
+      "id": "dev-scanning",
+      "file": "shots/dev-scanning-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Developer tools while scanning (loading)",
+      "problems": []
+    },
+    {
+      "id": "dev-list",
+      "file": "shots/dev-list-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Cache list grouped by recovery cost, three caches selected by the user, uv in use (lock note and InfoBar), sccache possibly in use, Known after",
+      "problems": []
+    },
+    {
+      "id": "dev-list",
+      "file": "shots/dev-list-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Cache list grouped by recovery cost, three caches selected by the user, uv in use (lock note and InfoBar), sccache possibly in use, Known after",
+      "problems": []
+    },
+    {
+      "id": "dev-list",
+      "file": "shots/dev-list-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Cache list grouped by recovery cost, three caches selected by the user, uv in use (lock note and InfoBar), sccache possibly in use, Known after",
+      "problems": []
+    },
+    {
+      "id": "dev-list",
+      "file": "shots/dev-list-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Cache list grouped by recovery cost, three caches selected by the user, uv in use (lock note and InfoBar), sccache possibly in use, Known after",
+      "problems": []
+    },
+    {
+      "id": "dev-details",
+      "file": "shots/dev-details-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "A cache row with its details open",
+      "problems": []
+    },
+    {
+      "id": "dev-details",
+      "file": "shots/dev-details-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "A cache row with its details open",
+      "problems": []
+    },
+    {
+      "id": "dev-dialog",
+      "file": "shots/dev-dialog-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Cleanup review as a ContentDialog",
+      "problems": []
+    },
+    {
+      "id": "dev-dialog",
+      "file": "shots/dev-dialog-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Cleanup review as a ContentDialog",
+      "problems": []
+    },
+    {
+      "id": "dev-dialog",
+      "file": "shots/dev-dialog-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Cleanup review as a ContentDialog",
+      "problems": []
+    },
+    {
+      "id": "dev-dialog",
+      "file": "shots/dev-dialog-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Cleanup review as a ContentDialog",
+      "problems": []
+    },
+    {
+      "id": "dev-cleaning",
+      "file": "shots/dev-cleaning-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Cleaning in progress",
+      "problems": []
+    },
+    {
+      "id": "dev-cleaning",
+      "file": "shots/dev-cleaning-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Cleaning in progress",
+      "problems": []
+    },
+    {
+      "id": "dev-results",
+      "file": "shots/dev-results-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Results: freed, skipped, failed, per-cache table, drive free space footnote",
+      "problems": []
+    },
+    {
+      "id": "dev-results",
+      "file": "shots/dev-results-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Results: freed, skipped, failed, per-cache table, drive free space footnote",
+      "problems": []
+    },
+    {
+      "id": "dev-scan-error",
+      "file": "shots/dev-scan-error-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Scan error: sentence, Retry, Details (closed)",
+      "problems": []
+    },
+    {
+      "id": "dev-scan-error",
+      "file": "shots/dev-scan-error-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Scan error: sentence, Retry, Details (closed)",
+      "problems": []
+    },
+    {
+      "id": "containers",
+      "file": "shots/containers-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Containers & WSL: Docker running, tiles, Compose projects, WSL disks",
+      "problems": []
+    },
+    {
+      "id": "containers",
+      "file": "shots/containers-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Containers & WSL: Docker running, tiles, Compose projects, WSL disks",
+      "problems": []
+    },
+    {
+      "id": "containers",
+      "file": "shots/containers-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Containers & WSL: Docker running, tiles, Compose projects, WSL disks",
+      "problems": []
+    },
+    {
+      "id": "containers",
+      "file": "shots/containers-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Containers & WSL: Docker running, tiles, Compose projects, WSL disks",
+      "problems": []
+    },
+    {
+      "id": "containers-loading",
+      "file": "shots/containers-loading-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Containers & WSL while Docker and WSL are read",
+      "problems": []
+    },
+    {
+      "id": "containers-loading",
+      "file": "shots/containers-loading-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Containers & WSL while Docker and WSL are read",
+      "problems": []
+    },
+    {
+      "id": "containers-docker-off",
+      "file": "shots/containers-docker-off-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Docker not running: caution InfoBar with Retry",
+      "problems": []
+    },
+    {
+      "id": "containers-docker-off",
+      "file": "shots/containers-docker-off-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Docker not running: caution InfoBar with Retry",
+      "problems": []
+    },
+    {
+      "id": "containers-network-dialog",
+      "file": "shots/containers-network-dialog-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Remove an unused Compose network (dialog)",
+      "problems": []
+    },
+    {
+      "id": "containers-network-dialog",
+      "file": "shots/containers-network-dialog-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Remove an unused Compose network (dialog)",
+      "problems": []
+    },
+    {
+      "id": "projects-no-root",
+      "file": "shots/projects-no-root-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Projects without a saved folder (empty state)",
+      "problems": []
+    },
+    {
+      "id": "projects-no-root",
+      "file": "shots/projects-no-root-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Projects without a saved folder (empty state)",
+      "problems": []
+    },
+    {
+      "id": "projects-loading",
+      "file": "shots/projects-loading-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Projects discovery running on page open (loading)",
+      "problems": []
+    },
+    {
+      "id": "projects-loading",
+      "file": "shots/projects-loading-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Projects discovery running on page open (loading)",
+      "problems": []
+    },
+    {
+      "id": "projects",
+      "file": "shots/projects-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Projects list and detail; discovery ran on open, web-shop measured",
+      "problems": []
+    },
+    {
+      "id": "projects",
+      "file": "shots/projects-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Projects list and detail; discovery ran on open, web-shop measured",
+      "problems": []
+    },
+    {
+      "id": "projects",
+      "file": "shots/projects-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Projects list and detail; discovery ran on open, web-shop measured",
+      "problems": []
+    },
+    {
+      "id": "projects",
+      "file": "shots/projects-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Projects list and detail; discovery ran on open, web-shop measured",
+      "problems": []
+    },
+    {
+      "id": "projects-measuring",
+      "file": "shots/projects-measuring-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Measuring a project",
+      "problems": []
+    },
+    {
+      "id": "projects-measuring",
+      "file": "shots/projects-measuring-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Measuring a project",
+      "problems": []
+    },
+    {
+      "id": "projects-removal-blocked",
+      "file": "shots/projects-removal-blocked-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Folder removal stopped by a file in use (error)",
+      "problems": []
+    },
+    {
+      "id": "projects-removal-blocked",
+      "file": "shots/projects-removal-blocked-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Folder removal stopped by a file in use (error)",
+      "problems": []
+    },
+    {
+      "id": "history",
+      "file": "shots/history-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "History: what, date, freed",
+      "problems": []
+    },
+    {
+      "id": "history",
+      "file": "shots/history-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "History: what, date, freed",
+      "problems": []
+    },
+    {
+      "id": "history",
+      "file": "shots/history-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "History: what, date, freed",
+      "problems": []
+    },
+    {
+      "id": "history",
+      "file": "shots/history-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "History: what, date, freed",
+      "problems": []
+    },
+    {
+      "id": "history-empty",
+      "file": "shots/history-empty-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "History with no cleanups (empty state)",
+      "problems": []
+    },
+    {
+      "id": "history-empty",
+      "file": "shots/history-empty-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "History with no cleanups (empty state)",
+      "problems": []
+    },
+    {
+      "id": "history-loading",
+      "file": "shots/history-loading-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "History loading",
+      "problems": []
+    },
+    {
+      "id": "history-loading",
+      "file": "shots/history-loading-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "History loading",
+      "problems": []
+    },
+    {
+      "id": "history-error",
+      "file": "shots/history-error-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "History error: sentence, Retry, Details (closed)",
+      "problems": []
+    },
+    {
+      "id": "history-error",
+      "file": "shots/history-error-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "History error: sentence, Retry, Details (closed)",
+      "problems": []
+    },
+    {
+      "id": "settings",
+      "file": "shots/settings-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "Settings rows, saved as they change",
+      "problems": []
+    },
+    {
+      "id": "settings",
+      "file": "shots/settings-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "Settings rows, saved as they change",
+      "problems": []
+    },
+    {
+      "id": "settings",
+      "file": "shots/settings-1008-light.webp",
+      "theme": "light",
+      "size": "1008x700",
+      "description": "Settings rows, saved as they change",
+      "problems": []
+    },
+    {
+      "id": "settings",
+      "file": "shots/settings-1008-dark.webp",
+      "theme": "dark",
+      "size": "1008x700",
+      "description": "Settings rows, saved as they change",
+      "problems": []
+    },
+    {
+      "id": "settings-root-error",
+      "file": "shots/settings-root-error-light.webp",
+      "theme": "light",
+      "size": "1440x900",
+      "description": "A rejected projects folder shown at the field",
+      "problems": []
+    },
+    {
+      "id": "settings-root-error",
+      "file": "shots/settings-root-error-dark.webp",
+      "theme": "dark",
+      "size": "1440x900",
+      "description": "A rejected projects folder shown at the field",
+      "problems": []
+    }
+  ]
+}
