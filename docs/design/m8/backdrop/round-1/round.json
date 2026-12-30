@@ -1,0 +1,57 @@
+{
+  "title": "Mica vs solid fallback",
+  "note": "Decided: Mica with a solid fallback. Shown so the owner can judge both. The Mica tint here is simulated; on Windows it comes from the wallpaper.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Mica",
+      "concept": "Window and pane transparent; content layer at 50 % white (light) or 30 % grey (dark).",
+      "strengths": "Native Windows 11 look.",
+      "risks": "Tint depends on the wallpaper; contrast checked against an assumed tint range.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Mica (simulated)",
+          "light": "../../../shots/home-mica-1440-100-light.webp",
+          "dark": "../../../shots/home-mica-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Mica (simulated)",
+          "light": "../../../shots/home-mica-1440-115-light.webp",
+          "dark": "../../../shots/home-mica-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Mica (simulated)",
+          "light": "../../../shots/home-mica-1008-100-light.webp",
+          "dark": "../../../shots/home-mica-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Solid fallback",
+      "concept": "Opaque #f3f3f3 / #202020 window, #f9f9f9 / #272727 layer, white / #2d2d2d cards.",
+      "strengths": "Same on Windows 10 and when transparency is off.",
+      "risks": "",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Solid",
+          "light": "../../../shots/home-a-1440-100-light.webp",
+          "dark": "../../../shots/home-a-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Solid",
+          "light": "../../../shots/home-a-1440-115-light.webp",
+          "dark": "../../../shots/home-a-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Solid",
+          "light": "../../../shots/home-a-1008-100-light.webp",
+          "dark": "../../../shots/home-a-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Choice 4: accent",
+  "note": "PenguinSpace glacier teal, or the Windows default blue (and later the user's Windows accent).",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "PenguinSpace teal",
+      "concept": "Keeps the existing brand hue, deepened for contrast (#0b6e63 light, #4fd1bc dark).",
+      "strengths": "Recognisable; continues today's app.",
+      "risks": "Not the user's accent.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Teal",
+          "light": "../../../shots/dev-grouped-1440-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Teal",
+          "light": "../../../shots/dev-grouped-1440-115-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Teal",
+          "light": "../../../shots/dev-grouped-1008-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Windows accent",
+      "concept": "#005fb8 light, #60cdff dark: the Windows 11 default; the code step could read the user's accent.",
+      "strengths": "Looks native.",
+      "risks": "Reading the system accent needs a backend call; contrast must be rechecked per accent.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Windows blue",
+          "light": "../../../shots/dev-system-accent-1440-100-light.webp",
+          "dark": "../../../shots/dev-system-accent-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Windows blue",
+          "light": "../../../shots/dev-system-accent-1440-115-light.webp",
+          "dark": "../../../shots/dev-system-accent-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Windows blue",
+          "light": "../../../shots/dev-system-accent-1008-100-light.webp",
+          "dark": "../../../shots/dev-system-accent-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

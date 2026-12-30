@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "project": "PenguinSpaceStudio",
+  "pages": [
+    {
+      "slug": "navigation",
+      "title": "Navigation",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 1: navigation style",
+          "note": "Same Home page in three navigation styles. Pick one.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Pane with labels (NavigationView Left)",
+              "concept": "Windows 11 Settings style: 280 px pane with icon and label, Settings pinned at the bottom, accent pill on the selected item. Collapses to a 48 px icon rail below 1100 px.",
+              "strengths": "What Windows users know from Settings and File Explorer; labels always visible; scales to more pages.",
+              "risks": "Takes 280 px at full width.",
+              "flaws": "The hamburger button does nothing useful at full width in the sketch.",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Pane",
+                  "light": "shots/home-a-1440-100-light.webp",
+                  "dark": "shots/home-a-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Pane",
+                  "light": "shots/home-a-1440-115-light.webp",
+                  "dark": "shots/home-a-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Pane",
+                  "light": "shots/home-a-1008-100-light.webp",
+                  "dark": "shots/home-a-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Rail with labels under icons",
+              "concept": "Microsoft Store and Media Player style: 76 px rail, 20 px icons with a caption under each.",
+              "strengths": "More room for the content; still labelled.",
+              "risks": "Long labels (Containers & WSL, Developer tools) wrap to two lines.",
+              "flaws": "Labels at 11 px are below the type ramp.",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Rail",
+                  "light": "shots/nav-rail-1440-100-light.webp",
+                  "dark": "shots/nav-rail-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Rail",
+                  "light": "shots/nav-rail-1440-115-light.webp",
+                  "dark": "shots/nav-rail-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Rail",
+                  "light": "shots/nav-rail-1008-100-light.webp",
+                  "dark": "shots/nav-rail-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Top navigation",
+              "concept": "NavigationView Top: page links under the title bar, Settings on the right.",
+              "strengths": "Full width for tables.",
+              "risks": "Rare in Windows 11 utility apps; does not scale past six pages; no collapsed state.",
+              "flaws": "Selected underline is easy to miss.",
+              "id": "C",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Top",
+                  "light": "shots/nav-top-1440-100-light.webp",
+                  "dark": "shots/nav-top-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Top",
+                  "light": "shots/nav-top-1440-115-light.webp",
+                  "dark": "shots/nav-top-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Top",
+                  "light": "shots/nav-top-1008-100-light.webp",
+                  "dark": "shots/nav-top-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "home",
+      "title": "Home",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 2: Home layout",
+          "note": "Home should show status and one next action. Pick one.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "One action first",
+              "concept": "A hero card with the cache total and one accent button (Review caches, or Scan caches on first run), three small status tiles, then the largest items.",
+              "strengths": "Fixes the empty Home of today: first run offers Scan caches instead of empty boxes.",
+              "risks": "Only the cache total gets a large number.",
+              "flaws": "Largest mixes a WSL disk with caches; the bar scale is set by the WSL disk.",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Typical",
+                  "light": "shots/home-a-1440-100-light.webp",
+                  "dark": "shots/home-a-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Typical",
+                  "light": "shots/home-a-1440-115-light.webp",
+                  "dark": "shots/home-a-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Typical",
+                  "light": "shots/home-a-1008-100-light.webp",
+                  "dark": "shots/home-a-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · First run",
+                  "light": "shots/home-a-first-run-1440-100-light.webp",
+                  "dark": "shots/home-a-first-run-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · First run",
+                  "light": "shots/home-a-first-run-1440-115-light.webp",
+                  "dark": "shots/home-a-first-run-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · First run",
+                  "light": "shots/home-a-first-run-1008-100-light.webp",
+                  "dark": "shots/home-a-first-run-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Four tiles",
+              "concept": "Keeps today's metric row with short labels (Found, Safe to clean, WSL disks, Freed this month) and two lists: Largest and Ready to clean.",
+              "strengths": "Closest to today's Home; numbers at a glance.",
+              "risks": "Four equal numbers compete; the next action sits in the second list.",
+              "flaws": "Needs its own first-run state.",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Typical",
+                  "light": "shots/home-b-1440-100-light.webp",
+                  "dark": "shots/home-b-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Typical",
+                  "light": "shots/home-b-1440-115-light.webp",
+                  "dark": "shots/home-b-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Typical",
+                  "light": "shots/home-b-1008-100-light.webp",
+                  "dark": "shots/home-b-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "developer-tools",
+      "title": "Developer tools",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 3: cache list",
+          "note": "The M7 multi-select list. Grouped by recovery cost, or one flat list sorted by size.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Grouped by recovery cost",
+              "concept": "Groups: Downloads again, Rebuilds on the next build, Recreated right away, Size only. Risk badge per row; in-use note under the row; sticky footer with the total and the one accent action.",
+              "strengths": "The group tells what the user pays to get the space back; matches the M7 proposal.",
+              "risks": "Big caches sit inside groups, so the largest is not always on top.",
+              "flaws": "The header checkbox selects every selectable row across groups.",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · 5 selected, uv in use",
+                  "light": "shots/dev-grouped-1440-100-light.webp",
+                  "dark": "shots/dev-grouped-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · 5 selected, uv in use",
+                  "light": "shots/dev-grouped-1440-115-light.webp",
+                  "dark": "shots/dev-grouped-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · 5 selected, uv in use",
+                  "light": "shots/dev-grouped-1008-100-light.webp",
+                  "dark": "shots/dev-grouped-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · npm row details open",
+                  "light": "shots/dev-grouped-details-1440-100-light.webp",
+                  "dark": "shots/dev-grouped-details-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · npm row details open",
+                  "light": "shots/dev-grouped-details-1440-115-light.webp",
+                  "dark": "shots/dev-grouped-details-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · npm row details open",
+                  "light": "shots/dev-grouped-details-1008-100-light.webp",
+                  "dark": "shots/dev-grouped-details-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Flat, sorted by size, with filter chips",
+              "concept": "One list sorted by size with a Recovery column and chips All, Safe, Review, Size only, In use.",
+              "strengths": "Largest first; chips answer 'show me only Safe'.",
+              "risks": "Recovery cost is one more column to read; compact width gets tight.",
+              "flaws": "Size-only and not-found rows are folded into the footer link.",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · 5 selected",
+                  "light": "shots/dev-flat-1440-100-light.webp",
+                  "dark": "shots/dev-flat-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · 5 selected",
+                  "light": "shots/dev-flat-1440-115-light.webp",
+                  "dark": "shots/dev-flat-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · 5 selected",
+                  "light": "shots/dev-flat-1008-100-light.webp",
+                  "dark": "shots/dev-flat-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        },
+        {
+          "n": 2,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 5: review step",
+          "note": "Where the user confirms the selection.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "ContentDialog",
+              "concept": "A dialog lists exactly the selected caches with badge and estimate; primary button names the action and count.",
+              "strengths": "Windows pattern for a destructive confirm; the list stays visible behind.",
+              "risks": "A long selection scrolls inside the dialog.",
+              "flaws": "Danger confirmation checkbox not shown (no real provider is Danger today).",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Dialog",
+                  "light": "shots/dev-review-dialog-1440-100-light.webp",
+                  "dark": "shots/dev-review-dialog-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Dialog",
+                  "light": "shots/dev-review-dialog-1440-115-light.webp",
+                  "dark": "shots/dev-review-dialog-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Dialog",
+                  "light": "shots/dev-review-dialog-1008-100-light.webp",
+                  "dark": "shots/dev-review-dialog-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Review page",
+              "concept": "A breadcrumb page (Developer tools > Review) with one consequence line per cache and the action in the footer.",
+              "strengths": "Room for consequence text and warnings.",
+              "risks": "One more navigation step; Back must restore the selection.",
+              "flaws": "",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Page",
+                  "light": "shots/dev-review-page-1440-100-light.webp",
+                  "dark": "shots/dev-review-page-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Page",
+                  "light": "shots/dev-review-page-1440-115-light.webp",
+                  "dark": "shots/dev-review-page-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Page",
+                  "light": "shots/dev-review-page-1008-100-light.webp",
+                  "dark": "shots/dev-review-page-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        },
+        {
+          "n": 3,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Flow and states",
+          "note": "No choice needed: first run, scanning, cleaning, results, scan error.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Flow",
+              "concept": "The states the panel passes through.",
+              "strengths": "",
+              "risks": "",
+              "flaws": "Cleaning has no Cancel because the backend has none.",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · First run",
+                  "light": "shots/dev-first-run-1440-100-light.webp",
+                  "dark": "shots/dev-first-run-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · First run",
+                  "light": "shots/dev-first-run-1440-115-light.webp",
+                  "dark": "shots/dev-first-run-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · First run",
+                  "light": "shots/dev-first-run-1008-100-light.webp",
+                  "dark": "shots/dev-first-run-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Scanning",
+                  "light": "shots/dev-scanning-1440-100-light.webp",
+                  "dark": "shots/dev-scanning-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Scanning",
+                  "light": "shots/dev-scanning-1440-115-light.webp",
+                  "dark": "shots/dev-scanning-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Scanning",
+                  "light": "shots/dev-scanning-1008-100-light.webp",
+                  "dark": "shots/dev-scanning-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Cleaning",
+                  "light": "shots/dev-cleaning-1440-100-light.webp",
+                  "dark": "shots/dev-cleaning-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Cleaning",
+                  "light": "shots/dev-cleaning-1440-115-light.webp",
+                  "dark": "shots/dev-cleaning-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Cleaning",
+                  "light": "shots/dev-cleaning-1008-100-light.webp",
+                  "dark": "shots/dev-cleaning-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Results",
+                  "light": "shots/dev-results-1440-100-light.webp",
+                  "dark": "shots/dev-results-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Results",
+                  "light": "shots/dev-results-1440-115-light.webp",
+                  "dark": "shots/dev-results-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Results",
+                  "light": "shots/dev-results-1008-100-light.webp",
+                  "dark": "shots/dev-results-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Scan error",
+                  "light": "shots/dev-scan-error-1440-100-light.webp",
+                  "dark": "shots/dev-scan-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Scan error",
+                  "light": "shots/dev-scan-error-1440-115-light.webp",
+                  "dark": "shots/dev-scan-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Scan error",
+                  "light": "shots/dev-scan-error-1008-100-light.webp",
+                  "dark": "shots/dev-scan-error-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "containers",
+      "title": "Containers & WSL",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Containers & WSL",
+          "note": "No choice needed. Read-only page with one action, shortened to one line per block.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Containers & WSL",
+              "concept": "Docker status row, four Docker totals, Compose projects as an expandable list, WSL disks as a list; one footnote instead of a paragraph per card.",
+              "strengths": "About a third of today's height; tags like READ-ONLY are gone.",
+              "risks": "Docker sizes are Docker's own numbers; the label says so once.",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Typical",
+                  "light": "shots/containers-1440-100-light.webp",
+                  "dark": "shots/containers-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Typical",
+                  "light": "shots/containers-1440-115-light.webp",
+                  "dark": "shots/containers-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Typical",
+                  "light": "shots/containers-1008-100-light.webp",
+                  "dark": "shots/containers-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Docker not running",
+                  "light": "shots/containers-docker-off-1440-100-light.webp",
+                  "dark": "shots/containers-docker-off-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Docker not running",
+                  "light": "shots/containers-docker-off-1440-115-light.webp",
+                  "dark": "shots/containers-docker-off-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Docker not running",
+                  "light": "shots/containers-docker-off-1008-100-light.webp",
+                  "dark": "shots/containers-docker-off-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Remove network",
+                  "light": "shots/containers-network-dialog-1440-100-light.webp",
+                  "dark": "shots/containers-network-dialog-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Remove network",
+                  "light": "shots/containers-network-dialog-1440-115-light.webp",
+                  "dark": "shots/containers-network-dialog-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Remove network",
+                  "light": "shots/containers-network-dialog-1008-100-light.webp",
+                  "dark": "shots/containers-network-dialog-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "title": "Projects",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 6: projects layout",
+          "note": "List and detail side by side, or a list that opens a detail page.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "List and detail",
+              "concept": "Project list on the left (340 px), detail on the right with Measure, total and generated folders.",
+              "strengths": "Measure result shows next to the button; no scrolling to find it.",
+              "risks": "Detail column is narrow at 1008 px.",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Measured",
+                  "light": "shots/projects-a-1440-100-light.webp",
+                  "dark": "shots/projects-a-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Measured",
+                  "light": "shots/projects-a-1440-115-light.webp",
+                  "dark": "shots/projects-a-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Measured",
+                  "light": "shots/projects-a-1008-100-light.webp",
+                  "dark": "shots/projects-a-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Measuring",
+                  "light": "shots/projects-measuring-1440-100-light.webp",
+                  "dark": "shots/projects-measuring-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Measuring",
+                  "light": "shots/projects-measuring-1440-115-light.webp",
+                  "dark": "shots/projects-measuring-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Measuring",
+                  "light": "shots/projects-measuring-1008-100-light.webp",
+                  "dark": "shots/projects-measuring-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Removal blocked, file in use",
+                  "light": "shots/projects-removal-blocked-1440-100-light.webp",
+                  "dark": "shots/projects-removal-blocked-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Removal blocked, file in use",
+                  "light": "shots/projects-removal-blocked-1440-115-light.webp",
+                  "dark": "shots/projects-removal-blocked-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Removal blocked, file in use",
+                  "light": "shots/projects-removal-blocked-1008-100-light.webp",
+                  "dark": "shots/projects-removal-blocked-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Table, then detail page",
+              "concept": "A full-width table of projects; a row opens Projects > web-shop.",
+              "strengths": "Table sorts and scales to many projects.",
+              "risks": "One more click; no comparison between projects while in detail.",
+              "flaws": "",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · List",
+                  "light": "shots/projects-b-list-1440-100-light.webp",
+                  "dark": "shots/projects-b-list-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · List",
+                  "light": "shots/projects-b-list-1440-115-light.webp",
+                  "dark": "shots/projects-b-list-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · List",
+                  "light": "shots/projects-b-list-1008-100-light.webp",
+                  "dark": "shots/projects-b-list-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Detail",
+                  "light": "shots/projects-b-detail-1440-100-light.webp",
+                  "dark": "shots/projects-b-detail-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Detail",
+                  "light": "shots/projects-b-detail-1440-115-light.webp",
+                  "dark": "shots/projects-b-detail-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Detail",
+                  "light": "shots/projects-b-detail-1008-100-light.webp",
+                  "dark": "shots/projects-b-detail-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "history",
+      "title": "History",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "History",
+          "note": "No choice needed. Columns are what, date, freed.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "History",
+              "concept": "Totals, a three-column table, one honest footnote on freed vs drive free space.",
+              "strengths": "",
+              "risks": "",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Filled",
+                  "light": "shots/history-1440-100-light.webp",
+                  "dark": "shots/history-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Filled",
+                  "light": "shots/history-1440-115-light.webp",
+                  "dark": "shots/history-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Filled",
+                  "light": "shots/history-1008-100-light.webp",
+                  "dark": "shots/history-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Empty",
+                  "light": "shots/history-empty-1440-100-light.webp",
+                  "dark": "shots/history-empty-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Empty",
+                  "light": "shots/history-empty-1440-115-light.webp",
+                  "dark": "shots/history-empty-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Empty",
+                  "light": "shots/history-empty-1008-100-light.webp",
+                  "dark": "shots/history-empty-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Error with Details",
+                  "light": "shots/history-error-1440-100-light.webp",
+                  "dark": "shots/history-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Error with Details",
+                  "light": "shots/history-error-1440-115-light.webp",
+                  "dark": "shots/history-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Error with Details",
+                  "light": "shots/history-error-1008-100-light.webp",
+                  "dark": "shots/history-error-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "settings",
+      "title": "Settings",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Settings",
+          "note": "No choice needed beyond README choices 8 and 9. Windows 11 Settings rows, saved on change.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Settings",
+              "concept": "Grouped setting rows with the control on the right; error shown at the field.",
+              "strengths": "",
+              "risks": "",
+              "flaws": "Diagnostics are not shown (choice 9).",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Typical",
+                  "light": "shots/settings-1440-100-light.webp",
+                  "dark": "shots/settings-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Typical",
+                  "light": "shots/settings-1440-115-light.webp",
+                  "dark": "shots/settings-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Typical",
+                  "light": "shots/settings-1008-100-light.webp",
+                  "dark": "shots/settings-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Folder rejected",
+                  "light": "shots/settings-root-error-1440-100-light.webp",
+                  "dark": "shots/settings-root-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Folder rejected",
+                  "light": "shots/settings-root-error-1440-115-light.webp",
+                  "dark": "shots/settings-root-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Folder rejected",
+                  "light": "shots/settings-root-error-1008-100-light.webp",
+                  "dark": "shots/settings-root-error-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "backdrop",
+      "title": "Mica and solid",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Mica vs solid fallback",
+          "note": "Decided: Mica with a solid fallback. Shown so the owner can judge both. The Mica tint here is simulated; on Windows it comes from the wallpaper.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Mica",
+              "concept": "Window and pane transparent; content layer at 50 % white (light) or 30 % grey (dark).",
+              "strengths": "Native Windows 11 look.",
+              "risks": "Tint depends on the wallpaper; contrast checked against an assumed tint range.",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Mica (simulated)",
+                  "light": "shots/home-mica-1440-100-light.webp",
+                  "dark": "shots/home-mica-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Mica (simulated)",
+                  "light": "shots/home-mica-1440-115-light.webp",
+                  "dark": "shots/home-mica-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Mica (simulated)",
+                  "light": "shots/home-mica-1008-100-light.webp",
+                  "dark": "shots/home-mica-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Solid fallback",
+              "concept": "Opaque #f3f3f3 / #202020 window, #f9f9f9 / #272727 layer, white / #2d2d2d cards.",
+              "strengths": "Same on Windows 10 and when transparency is off.",
+              "risks": "",
+              "flaws": "",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Solid",
+                  "light": "shots/home-a-1440-100-light.webp",
+                  "dark": "shots/home-a-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Solid",
+                  "light": "shots/home-a-1440-115-light.webp",
+                  "dark": "shots/home-a-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Solid",
+                  "light": "shots/home-a-1008-100-light.webp",
+                  "dark": "shots/home-a-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "accent",
+      "title": "Accent colour",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Choice 4: accent",
+          "note": "PenguinSpace glacier teal, or the Windows default blue (and later the user's Windows accent).",
+          "compare": false,
+          "variants": [
+            {
+              "title": "PenguinSpace teal",
+              "concept": "Keeps the existing brand hue, deepened for contrast (#0b6e63 light, #4fd1bc dark).",
+              "strengths": "Recognisable; continues today's app.",
+              "risks": "Not the user's accent.",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Teal",
+                  "light": "shots/dev-grouped-1440-100-light.webp",
+                  "dark": "shots/dev-grouped-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Teal",
+                  "light": "shots/dev-grouped-1440-115-light.webp",
+                  "dark": "shots/dev-grouped-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Teal",
+                  "light": "shots/dev-grouped-1008-100-light.webp",
+                  "dark": "shots/dev-grouped-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            },
+            {
+              "title": "Windows accent",
+              "concept": "#005fb8 light, #60cdff dark: the Windows 11 default; the code step could read the user's accent.",
+              "strengths": "Looks native.",
+              "risks": "Reading the system accent needs a backend call; contrast must be rechecked per accent.",
+              "flaws": "",
+              "id": "B",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · Windows blue",
+                  "light": "shots/dev-system-accent-1440-100-light.webp",
+                  "dark": "shots/dev-system-accent-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Windows blue",
+                  "light": "shots/dev-system-accent-1440-115-light.webp",
+                  "dark": "shots/dev-system-accent-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Windows blue",
+                  "light": "shots/dev-system-accent-1008-100-light.webp",
+                  "dark": "shots/dev-system-accent-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "states",
+      "title": "Empty, loading and error",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Empty, loading, error and in-use states",
+          "note": "No choice needed. Every error is a sentence, a Retry and a Details disclosure with the raw error.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "States",
+              "concept": "Collected from the pages.",
+              "strengths": "",
+              "risks": "",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "1440 100% · First paint, follows Windows theme",
+                  "light": "shots/home-starting-1440-100-light.webp",
+                  "dark": "shots/home-starting-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · First paint, follows Windows theme",
+                  "light": "shots/home-starting-1440-115-light.webp",
+                  "dark": "shots/home-starting-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · First paint, follows Windows theme",
+                  "light": "shots/home-starting-1008-100-light.webp",
+                  "dark": "shots/home-starting-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Empty: not scanned",
+                  "light": "shots/dev-first-run-1440-100-light.webp",
+                  "dark": "shots/dev-first-run-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Empty: not scanned",
+                  "light": "shots/dev-first-run-1440-115-light.webp",
+                  "dark": "shots/dev-first-run-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Empty: not scanned",
+                  "light": "shots/dev-first-run-1008-100-light.webp",
+                  "dark": "shots/dev-first-run-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Loading: scanning",
+                  "light": "shots/dev-scanning-1440-100-light.webp",
+                  "dark": "shots/dev-scanning-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Loading: scanning",
+                  "light": "shots/dev-scanning-1440-115-light.webp",
+                  "dark": "shots/dev-scanning-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Loading: scanning",
+                  "light": "shots/dev-scanning-1008-100-light.webp",
+                  "dark": "shots/dev-scanning-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Error: scan failed",
+                  "light": "shots/dev-scan-error-1440-100-light.webp",
+                  "dark": "shots/dev-scan-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Error: scan failed",
+                  "light": "shots/dev-scan-error-1440-115-light.webp",
+                  "dark": "shots/dev-scan-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Error: scan failed",
+                  "light": "shots/dev-scan-error-1008-100-light.webp",
+                  "dark": "shots/dev-scan-error-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · In-use blocked row",
+                  "light": "shots/dev-grouped-1440-100-light.webp",
+                  "dark": "shots/dev-grouped-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · In-use blocked row",
+                  "light": "shots/dev-grouped-1440-115-light.webp",
+                  "dark": "shots/dev-grouped-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · In-use blocked row",
+                  "light": "shots/dev-grouped-1008-100-light.webp",
+                  "dark": "shots/dev-grouped-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Caution: Docker not running",
+                  "light": "shots/containers-docker-off-1440-100-light.webp",
+                  "dark": "shots/containers-docker-off-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Caution: Docker not running",
+                  "light": "shots/containers-docker-off-1440-115-light.webp",
+                  "dark": "shots/containers-docker-off-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Caution: Docker not running",
+                  "light": "shots/containers-docker-off-1008-100-light.webp",
+                  "dark": "shots/containers-docker-off-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Empty: no projects folder",
+                  "light": "shots/projects-no-root-1440-100-light.webp",
+                  "dark": "shots/projects-no-root-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Empty: no projects folder",
+                  "light": "shots/projects-no-root-1440-115-light.webp",
+                  "dark": "shots/projects-no-root-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Empty: no projects folder",
+                  "light": "shots/projects-no-root-1008-100-light.webp",
+                  "dark": "shots/projects-no-root-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Error: file in use",
+                  "light": "shots/projects-removal-blocked-1440-100-light.webp",
+                  "dark": "shots/projects-removal-blocked-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Error: file in use",
+                  "light": "shots/projects-removal-blocked-1440-115-light.webp",
+                  "dark": "shots/projects-removal-blocked-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Error: file in use",
+                  "light": "shots/projects-removal-blocked-1008-100-light.webp",
+                  "dark": "shots/projects-removal-blocked-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Empty: no cleanups",
+                  "light": "shots/history-empty-1440-100-light.webp",
+                  "dark": "shots/history-empty-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Empty: no cleanups",
+                  "light": "shots/history-empty-1440-115-light.webp",
+                  "dark": "shots/history-empty-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Empty: no cleanups",
+                  "light": "shots/history-empty-1008-100-light.webp",
+                  "dark": "shots/history-empty-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Error: database locked",
+                  "light": "shots/history-error-1440-100-light.webp",
+                  "dark": "shots/history-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Error: database locked",
+                  "light": "shots/history-error-1440-115-light.webp",
+                  "dark": "shots/history-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Error: database locked",
+                  "light": "shots/history-error-1008-100-light.webp",
+                  "dark": "shots/history-error-1008-100-dark.webp"
+                },
+                {
+                  "label": "1440 100% · Error at the field",
+                  "light": "shots/settings-root-error-1440-100-light.webp",
+                  "dark": "shots/settings-root-error-1440-100-dark.webp"
+                },
+                {
+                  "label": "1440 115% · Error at the field",
+                  "light": "shots/settings-root-error-1440-115-light.webp",
+                  "dark": "shots/settings-root-error-1440-115-dark.webp"
+                },
+                {
+                  "label": "1008 compact · Error at the field",
+                  "light": "shots/settings-root-error-1008-100-light.webp",
+                  "dark": "shots/settings-root-error-1008-100-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slug": "foundation",
+      "title": "Icons",
+      "created": "2026-12-31",
+      "rounds": [
+        {
+          "n": 1,
+          "status": "published",
+          "created": "2026-12-31",
+          "title": "Icon set",
+          "note": "32 own icons, 20 px and 16 px, 1.5 px stroke, currentColor.",
+          "compare": false,
+          "variants": [
+            {
+              "title": "Icon sheet",
+              "concept": "Each cell: 20 px, 16 px, 20 px in accent.",
+              "strengths": "",
+              "risks": "16 px icons are scaled from the 20 px drawing and snapped; tune by hand if one blurs.",
+              "flaws": "",
+              "id": "A",
+              "notes": "",
+              "images": [
+                {
+                  "label": "icons/sheet.html",
+                  "light": "shots/icons-sheet-light.webp",
+                  "dark": "shots/icons-sheet-dark.webp"
+                }
+              ],
+              "links": []
+            }
+          ],
+          "choice": {
+            "chosen": [],
+            "note": "",
+            "notes": {}
+          },
+          "published": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

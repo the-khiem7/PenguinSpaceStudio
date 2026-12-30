@@ -1,0 +1,191 @@
+/* PenguinSpace 0.3.0 (M8) design tokens. One source for both themes.
+
+   Theme
+     Every colour token is written once with light-dark(light, dark). Which half applies follows the
+     element's used color-scheme:
+       :root                    color-scheme: light dark  -> follows Windows (prefers-color-scheme)
+       [data-theme="light"]     color-scheme: light
+       [data-theme="dark"]      color-scheme: dark
+     Because color-scheme also drives form controls and scrollbars, the same switch fixes the dark
+     scrollbars and inputs in light mode. Ship <meta name="color-scheme" content="light dark"> in
+     index.html so the first paint already follows Windows (no dark flash before Settings() returns);
+     set data-theme on <html> only when the saved setting is not "system".
+     light-dark() needs Chromium 123 or later; the WebView2 Evergreen runtime is far past that.
+
+   Backdrop
+     Default is the solid fallback (opaque surfaces, used on Windows 10 and when Mica is off or
+     unavailable). [data-backdrop="mica"] on <html> makes the window and pane transparent and the
+     content layer translucent, so the Mica material drawn by Windows shows through.
+
+   Sizes are CSS pixels at 100 % scale (1 CSS px = 1 effective pixel in Windows). */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Type: Segoe UI Variable, system font, not bundled ---- */
+  --font-small:   "Segoe UI Variable Small", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-text:    "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "Cascadia Mono", Consolas, monospace;
+
+  --type-caption-size: 12px;      --type-caption-line: 16px;      --type-caption-weight: 400;
+  --type-body-size: 14px;         --type-body-line: 20px;         --type-body-weight: 400;
+  --type-body-strong-size: 14px;  --type-body-strong-line: 20px;  --type-body-strong-weight: 600;
+  --type-body-large-size: 18px;   --type-body-large-line: 24px;   --type-body-large-weight: 400;
+  --type-subtitle-size: 20px;     --type-subtitle-line: 28px;     --type-subtitle-weight: 600;
+  --type-title-size: 28px;        --type-title-line: 36px;        --type-title-weight: 600;
+
+  /* ---- Spacing (4 px grid) ---- */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+
+  /* ---- Corner radius: 4 for controls, 8 for cards, dialogs and the page layer ---- */
+  --radius-control: 4px;
+  --radius-overlay: 8px;
+  --radius-pill: 999px;
+
+  /* ---- Sizes ---- */
+  --size-titlebar: 48px;
+  --size-control: 32px;
+  --size-control-compact: 24px;
+  --size-nav-item: 36px;
+  --size-nav-pane: 280px;
+  --size-nav-rail: 48px;
+  --size-row: 48px;
+  --size-row-tall: 64px;
+  --size-icon-sm: 16px;
+  --size-icon: 20px;
+  --size-checkbox: 20px;
+  --size-page-max: 1064px;
+  --size-dialog: 540px;
+  --size-stroke: 1px;
+  --size-stroke-icon: 1.5px;
+  --size-focus-outer: 2px;
+  --size-focus-inner: 1px;
+  --size-nav-pill-width: 3px;
+  --size-nav-pill-height: 16px;
+
+  /* ---- Motion (Fluent durations; zeroed for reduced motion below) ---- */
+  --motion-fast: 83ms;
+  --motion-normal: 167ms;
+  --motion-slow: 250ms;
+  --motion-ease: cubic-bezier(0, 0, 0, 1);
+  --motion-ease-exit: cubic-bezier(1, 0, 1, 1);
+
+  /* ---- Surfaces (solid fallback values) ---- */
+  --color-window:          light-dark(#f3f3f3, #202020); /* SolidBackgroundFillColorBase: window and nav pane */
+  --color-layer:           light-dark(#f9f9f9, #272727); /* content layer behind cards */
+  --color-card:            light-dark(#ffffff, #2d2d2d); /* CardBackgroundFillColorDefault, opaque */
+  --color-card-secondary:  light-dark(#f6f6f6, #292929); /* group headers, footers, dialog button bar */
+  --color-flyout:          light-dark(#fcfcfc, #2c2c2c); /* menus, tooltips, dialogs */
+  --color-smoke:           light-dark(#0000004d, #0000004d); /* scrim behind a dialog */
+
+  /* ---- Fills ---- */
+  --color-control:          light-dark(#ffffff, #343434);
+  --color-control-hover:    light-dark(#f9f9f9, #3a3a3a);
+  --color-control-pressed:  light-dark(#f5f5f5, #303030);
+  --color-control-disabled: light-dark(#f5f5f5, #2f2f2f);
+  --color-subtle-hover:     light-dark(#00000009, #ffffff0f); /* nav item, list row, ghost button */
+  --color-subtle-pressed:   light-dark(#00000006, #ffffff0b);
+  --color-subtle-selected:  light-dark(#0000000f, #ffffff14); /* selected nav item, selected row */
+  --color-track:            light-dark(#e3e3e3, #454545); /* progress and size bar track */
+
+  /* ---- Strokes ---- */
+  --color-stroke-card:      light-dark(#0000000f, #ffffff12);
+  --color-stroke-control:   light-dark(#0000001a, #ffffff17);
+  --color-stroke-strong:    light-dark(#00000073, #ffffff8b); /* checkbox and text box bottom edge, >= 3:1 */
+  --color-stroke-divider:   light-dark(#00000014, #ffffff15);
+
+  /* ---- Text (opaque, so contrast is exact on every surface) ---- */
+  --color-text-primary:     light-dark(#1b1b1b, #ffffff);
+  --color-text-secondary:   light-dark(#5c5c5c, #cfcfcf);
+  --color-text-tertiary:    light-dark(#636363, #a8a8a8); /* darker than Fluent's #8a8a8a so captions pass 4.5:1 */
+  --color-text-disabled:    light-dark(#a3a3a3, #737373); /* exempt from contrast, never the only signal */
+
+  /* ---- Accent: PenguinSpace glacier teal (see README choice on the Windows accent) ---- */
+  --color-accent:           light-dark(#0b6e63, #4fd1bc);
+  --color-accent-hover:     light-dark(#0d7a6e, #6edbc9);
+  --color-accent-pressed:   light-dark(#0a5f56, #45b8a5);
+  --color-accent-disabled:  light-dark(#00000038, #ffffff29);
+  --color-accent-text:      light-dark(#0b6e63, #5fd9c5); /* links and selected text on card and layer */
+  --color-accent-soft:      light-dark(#0b6e631a, #4fd1bc24); /* selected chip fill */
+  --color-text-on-accent:   light-dark(#ffffff, #002a23);
+
+  /* ---- Semantic ---- */
+  --color-success:          light-dark(#0f7b0f, #6ccb5f);
+  --color-success-bg:       light-dark(#dff6dd, #393d1b);
+  --color-caution:          light-dark(#8a5100, #fce100);
+  --color-caution-bg:       light-dark(#fff4ce, #433519);
+  --color-critical:         light-dark(#c42b1c, #ff99a4);
+  --color-critical-bg:      light-dark(#fde7e9, #442726);
+  --color-info:             light-dark(#005fb8, #60cdff);
+  --color-info-bg:          light-dark(#f6f6f6, #2d2d2d);
+  --color-neutral-badge-bg: light-dark(#0000000f, #ffffff17);
+  /* Destructive confirm button: critical fill, used only in the final step of a Danger removal */
+  --color-danger-fill:      light-dark(#c42b1c, #ff99a4);
+  --color-text-on-danger:   light-dark(#ffffff, #3b0a0f);
+
+  /* ---- Focus ring: 2 px outer + 1 px inner, as Windows 11 ---- */
+  --color-focus-outer:      light-dark(#1b1b1b, #ffffff);
+  --color-focus-inner:      light-dark(#ffffff, #000000b3);
+  --focus-ring: 0 0 0 var(--size-focus-inner) var(--color-focus-inner), 0 0 0 calc(var(--size-focus-inner) + var(--size-focus-outer)) var(--color-focus-outer);
+
+  /* ---- Elevation ---- */
+  --shadow-card:   0 2px 4px light-dark(#0000000a, #00000042);
+  --shadow-flyout: 0 8px 16px light-dark(#00000024, #00000042);
+  --shadow-dialog: 0 32px 64px light-dark(#00000030, #0000005e), 0 2px 21px light-dark(#00000026, #0000005e);
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+
+/* Mica: Windows draws the material behind a transparent web view. Only the content layer and cards
+   keep a translucent fill; text tokens stay opaque, so contrast is measured on the composite. */
+[data-backdrop="mica"] {
+  --color-window: transparent;
+  --color-layer:  light-dark(#ffffff80, #3a3a3a4d);
+  --color-card:   light-dark(#ffffffb3, #ffffff0d);
+  --color-card-secondary: light-dark(#f6f6f680, #ffffff08);
+  --color-control: light-dark(#ffffffb3, #ffffff0f);
+}
+
+/* Optional: the Windows default accent instead of the brand teal (owner choice 4). */
+[data-accent="system"] {
+  --color-accent:          light-dark(#005fb8, #60cdff);
+  --color-accent-hover:    light-dark(#1a6fc4, #5ab9e6);
+  --color-accent-pressed:  light-dark(#0050a0, #50a7d1);
+  --color-accent-text:     light-dark(#005fb8, #99ebff);
+  --color-accent-soft:     light-dark(#005fb81a, #60cdff24);
+  --color-text-on-accent:  light-dark(#ffffff, #000000);
+}
+
+/* High contrast: hand the colours to Windows. */
+@media (forced-colors: active) {
+  :root {
+    --color-window: Canvas; --color-layer: Canvas; --color-card: Canvas; --color-card-secondary: Canvas;
+    --color-text-primary: CanvasText; --color-text-secondary: CanvasText; --color-text-tertiary: CanvasText;
+    --color-text-disabled: GrayText; --color-accent: Highlight; --color-text-on-accent: HighlightText;
+    --color-accent-text: LinkText; --color-stroke-card: CanvasText; --color-stroke-control: ButtonText;
+    --color-focus-outer: Highlight; --shadow-card: none; --shadow-flyout: none; --shadow-dialog: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; }
+}
+.reduced-motion { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; }
+
+/* ---- Type ramp classes (the code step can map them onto h1/h2 and existing classes) ---- */
+.type-caption     { font: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-line) var(--font-small); }
+.type-body        { font: var(--type-body-weight) var(--type-body-size)/var(--type-body-line) var(--font-text); }
+.type-body-strong { font: var(--type-body-strong-weight) var(--type-body-strong-size)/var(--type-body-strong-line) var(--font-text); }
+.type-body-large  { font: var(--type-body-large-weight) var(--type-body-large-size)/var(--type-body-large-line) var(--font-text); }
+.type-subtitle    { font: var(--type-subtitle-weight) var(--type-subtitle-size)/var(--type-subtitle-line) var(--font-display); }
+.type-title       { font: var(--type-title-weight) var(--type-title-size)/var(--type-title-line) var(--font-display); }

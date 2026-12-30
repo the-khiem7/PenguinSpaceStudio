@@ -1,0 +1,72 @@
+{
+  "title": "Choice 2: Home layout",
+  "note": "Home should show status and one next action. Pick one.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "One action first",
+      "concept": "A hero card with the cache total and one accent button (Review caches, or Scan caches on first run), three small status tiles, then the largest items.",
+      "strengths": "Fixes the empty Home of today: first run offers Scan caches instead of empty boxes.",
+      "risks": "Only the cache total gets a large number.",
+      "flaws": "Largest mixes a WSL disk with caches; the bar scale is set by the WSL disk.",
+      "images": [
+        {
+          "label": "1440 100% · Typical",
+          "light": "../../../shots/home-a-1440-100-light.webp",
+          "dark": "../../../shots/home-a-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Typical",
+          "light": "../../../shots/home-a-1440-115-light.webp",
+          "dark": "../../../shots/home-a-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Typical",
+          "light": "../../../shots/home-a-1008-100-light.webp",
+          "dark": "../../../shots/home-a-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · First run",
+          "light": "../../../shots/home-a-first-run-1440-100-light.webp",
+          "dark": "../../../shots/home-a-first-run-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · First run",
+          "light": "../../../shots/home-a-first-run-1440-115-light.webp",
+          "dark": "../../../shots/home-a-first-run-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · First run",
+          "light": "../../../shots/home-a-first-run-1008-100-light.webp",
+          "dark": "../../../shots/home-a-first-run-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Four tiles",
+      "concept": "Keeps today's metric row with short labels (Found, Safe to clean, WSL disks, Freed this month) and two lists: Largest and Ready to clean.",
+      "strengths": "Closest to today's Home; numbers at a glance.",
+      "risks": "Four equal numbers compete; the next action sits in the second list.",
+      "flaws": "Needs its own first-run state.",
+      "images": [
+        {
+          "label": "1440 100% · Typical",
+          "light": "../../../shots/home-b-1440-100-light.webp",
+          "dark": "../../../shots/home-b-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Typical",
+          "light": "../../../shots/home-b-1440-115-light.webp",
+          "dark": "../../../shots/home-b-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Typical",
+          "light": "../../../shots/home-b-1008-100-light.webp",
+          "dark": "../../../shots/home-b-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Empty, loading, error and in-use states",
+  "note": "No choice needed. Every error is a sentence, a Retry and a Details disclosure with the raw error.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "States",
+      "concept": "Collected from the pages.",
+      "strengths": "",
+      "risks": "",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · First paint, follows Windows theme",
+          "light": "../../../shots/home-starting-1440-100-light.webp",
+          "dark": "../../../shots/home-starting-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · First paint, follows Windows theme",
+          "light": "../../../shots/home-starting-1440-115-light.webp",
+          "dark": "../../../shots/home-starting-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · First paint, follows Windows theme",
+          "light": "../../../shots/home-starting-1008-100-light.webp",
+          "dark": "../../../shots/home-starting-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Empty: not scanned",
+          "light": "../../../shots/dev-first-run-1440-100-light.webp",
+          "dark": "../../../shots/dev-first-run-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Empty: not scanned",
+          "light": "../../../shots/dev-first-run-1440-115-light.webp",
+          "dark": "../../../shots/dev-first-run-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Empty: not scanned",
+          "light": "../../../shots/dev-first-run-1008-100-light.webp",
+          "dark": "../../../shots/dev-first-run-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Loading: scanning",
+          "light": "../../../shots/dev-scanning-1440-100-light.webp",
+          "dark": "../../../shots/dev-scanning-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Loading: scanning",
+          "light": "../../../shots/dev-scanning-1440-115-light.webp",
+          "dark": "../../../shots/dev-scanning-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Loading: scanning",
+          "light": "../../../shots/dev-scanning-1008-100-light.webp",
+          "dark": "../../../shots/dev-scanning-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Error: scan failed",
+          "light": "../../../shots/dev-scan-error-1440-100-light.webp",
+          "dark": "../../../shots/dev-scan-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Error: scan failed",
+          "light": "../../../shots/dev-scan-error-1440-115-light.webp",
+          "dark": "../../../shots/dev-scan-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Error: scan failed",
+          "light": "../../../shots/dev-scan-error-1008-100-light.webp",
+          "dark": "../../../shots/dev-scan-error-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · In-use blocked row",
+          "light": "../../../shots/dev-grouped-1440-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · In-use blocked row",
+          "light": "../../../shots/dev-grouped-1440-115-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · In-use blocked row",
+          "light": "../../../shots/dev-grouped-1008-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Caution: Docker not running",
+          "light": "../../../shots/containers-docker-off-1440-100-light.webp",
+          "dark": "../../../shots/containers-docker-off-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Caution: Docker not running",
+          "light": "../../../shots/containers-docker-off-1440-115-light.webp",
+          "dark": "../../../shots/containers-docker-off-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Caution: Docker not running",
+          "light": "../../../shots/containers-docker-off-1008-100-light.webp",
+          "dark": "../../../shots/containers-docker-off-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Empty: no projects folder",
+          "light": "../../../shots/projects-no-root-1440-100-light.webp",
+          "dark": "../../../shots/projects-no-root-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Empty: no projects folder",
+          "light": "../../../shots/projects-no-root-1440-115-light.webp",
+          "dark": "../../../shots/projects-no-root-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Empty: no projects folder",
+          "light": "../../../shots/projects-no-root-1008-100-light.webp",
+          "dark": "../../../shots/projects-no-root-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Error: file in use",
+          "light": "../../../shots/projects-removal-blocked-1440-100-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Error: file in use",
+          "light": "../../../shots/projects-removal-blocked-1440-115-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Error: file in use",
+          "light": "../../../shots/projects-removal-blocked-1008-100-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Empty: no cleanups",
+          "light": "../../../shots/history-empty-1440-100-light.webp",
+          "dark": "../../../shots/history-empty-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Empty: no cleanups",
+          "light": "../../../shots/history-empty-1440-115-light.webp",
+          "dark": "../../../shots/history-empty-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Empty: no cleanups",
+          "light": "../../../shots/history-empty-1008-100-light.webp",
+          "dark": "../../../shots/history-empty-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Error: database locked",
+          "light": "../../../shots/history-error-1440-100-light.webp",
+          "dark": "../../../shots/history-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Error: database locked",
+          "light": "../../../shots/history-error-1440-115-light.webp",
+          "dark": "../../../shots/history-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Error: database locked",
+          "light": "../../../shots/history-error-1008-100-light.webp",
+          "dark": "../../../shots/history-error-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Error at the field",
+          "light": "../../../shots/settings-root-error-1440-100-light.webp",
+          "dark": "../../../shots/settings-root-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Error at the field",
+          "light": "../../../shots/settings-root-error-1440-115-light.webp",
+          "dark": "../../../shots/settings-root-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Error at the field",
+          "light": "../../../shots/settings-root-error-1008-100-light.webp",
+          "dark": "../../../shots/settings-root-error-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

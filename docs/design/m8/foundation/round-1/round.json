@@ -1,0 +1,22 @@
+{
+  "title": "Icon set",
+  "note": "32 own icons, 20 px and 16 px, 1.5 px stroke, currentColor.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Icon sheet",
+      "concept": "Each cell: 20 px, 16 px, 20 px in accent.",
+      "strengths": "",
+      "risks": "16 px icons are scaled from the 20 px drawing and snapped; tune by hand if one blurs.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "icons/sheet.html",
+          "light": "../../../shots/icons-sheet-light.webp",
+          "dark": "../../../shots/icons-sheet-dark.webp"
+        }
+      ]
+    }
+  ]
+}

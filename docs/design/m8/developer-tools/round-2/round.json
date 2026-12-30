@@ -1,0 +1,57 @@
+{
+  "title": "Choice 5: review step",
+  "note": "Where the user confirms the selection.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "ContentDialog",
+      "concept": "A dialog lists exactly the selected caches with badge and estimate; primary button names the action and count.",
+      "strengths": "Windows pattern for a destructive confirm; the list stays visible behind.",
+      "risks": "A long selection scrolls inside the dialog.",
+      "flaws": "Danger confirmation checkbox not shown (no real provider is Danger today).",
+      "images": [
+        {
+          "label": "1440 100% · Dialog",
+          "light": "../../../shots/dev-review-dialog-1440-100-light.webp",
+          "dark": "../../../shots/dev-review-dialog-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Dialog",
+          "light": "../../../shots/dev-review-dialog-1440-115-light.webp",
+          "dark": "../../../shots/dev-review-dialog-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Dialog",
+          "light": "../../../shots/dev-review-dialog-1008-100-light.webp",
+          "dark": "../../../shots/dev-review-dialog-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Review page",
+      "concept": "A breadcrumb page (Developer tools > Review) with one consequence line per cache and the action in the footer.",
+      "strengths": "Room for consequence text and warnings.",
+      "risks": "One more navigation step; Back must restore the selection.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Page",
+          "light": "../../../shots/dev-review-page-1440-100-light.webp",
+          "dark": "../../../shots/dev-review-page-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Page",
+          "light": "../../../shots/dev-review-page-1440-115-light.webp",
+          "dark": "../../../shots/dev-review-page-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Page",
+          "light": "../../../shots/dev-review-page-1008-100-light.webp",
+          "dark": "../../../shots/dev-review-page-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

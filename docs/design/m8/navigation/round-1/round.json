@@ -1,0 +1,82 @@
+{
+  "title": "Choice 1: navigation style",
+  "note": "Same Home page in three navigation styles. Pick one.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Pane with labels (NavigationView Left)",
+      "concept": "Windows 11 Settings style: 280 px pane with icon and label, Settings pinned at the bottom, accent pill on the selected item. Collapses to a 48 px icon rail below 1100 px.",
+      "strengths": "What Windows users know from Settings and File Explorer; labels always visible; scales to more pages.",
+      "risks": "Takes 280 px at full width.",
+      "flaws": "The hamburger button does nothing useful at full width in the sketch.",
+      "images": [
+        {
+          "label": "1440 100% · Pane",
+          "light": "../../../shots/home-a-1440-100-light.webp",
+          "dark": "../../../shots/home-a-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Pane",
+          "light": "../../../shots/home-a-1440-115-light.webp",
+          "dark": "../../../shots/home-a-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Pane",
+          "light": "../../../shots/home-a-1008-100-light.webp",
+          "dark": "../../../shots/home-a-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Rail with labels under icons",
+      "concept": "Microsoft Store and Media Player style: 76 px rail, 20 px icons with a caption under each.",
+      "strengths": "More room for the content; still labelled.",
+      "risks": "Long labels (Containers & WSL, Developer tools) wrap to two lines.",
+      "flaws": "Labels at 11 px are below the type ramp.",
+      "images": [
+        {
+          "label": "1440 100% · Rail",
+          "light": "../../../shots/nav-rail-1440-100-light.webp",
+          "dark": "../../../shots/nav-rail-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Rail",
+          "light": "../../../shots/nav-rail-1440-115-light.webp",
+          "dark": "../../../shots/nav-rail-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Rail",
+          "light": "../../../shots/nav-rail-1008-100-light.webp",
+          "dark": "../../../shots/nav-rail-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Top navigation",
+      "concept": "NavigationView Top: page links under the title bar, Settings on the right.",
+      "strengths": "Full width for tables.",
+      "risks": "Rare in Windows 11 utility apps; does not scale past six pages; no collapsed state.",
+      "flaws": "Selected underline is easy to miss.",
+      "images": [
+        {
+          "label": "1440 100% · Top",
+          "light": "../../../shots/nav-top-1440-100-light.webp",
+          "dark": "../../../shots/nav-top-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Top",
+          "light": "../../../shots/nav-top-1440-115-light.webp",
+          "dark": "../../../shots/nav-top-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Top",
+          "light": "../../../shots/nav-top-1008-100-light.webp",
+          "dark": "../../../shots/nav-top-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

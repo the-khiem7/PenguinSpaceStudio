@@ -1,0 +1,92 @@
+{
+  "title": "Flow and states",
+  "note": "No choice needed: first run, scanning, cleaning, results, scan error.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Flow",
+      "concept": "The states the panel passes through.",
+      "strengths": "",
+      "risks": "",
+      "flaws": "Cleaning has no Cancel because the backend has none.",
+      "images": [
+        {
+          "label": "1440 100% · First run",
+          "light": "../../../shots/dev-first-run-1440-100-light.webp",
+          "dark": "../../../shots/dev-first-run-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · First run",
+          "light": "../../../shots/dev-first-run-1440-115-light.webp",
+          "dark": "../../../shots/dev-first-run-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · First run",
+          "light": "../../../shots/dev-first-run-1008-100-light.webp",
+          "dark": "../../../shots/dev-first-run-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Scanning",
+          "light": "../../../shots/dev-scanning-1440-100-light.webp",
+          "dark": "../../../shots/dev-scanning-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Scanning",
+          "light": "../../../shots/dev-scanning-1440-115-light.webp",
+          "dark": "../../../shots/dev-scanning-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Scanning",
+          "light": "../../../shots/dev-scanning-1008-100-light.webp",
+          "dark": "../../../shots/dev-scanning-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Cleaning",
+          "light": "../../../shots/dev-cleaning-1440-100-light.webp",
+          "dark": "../../../shots/dev-cleaning-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Cleaning",
+          "light": "../../../shots/dev-cleaning-1440-115-light.webp",
+          "dark": "../../../shots/dev-cleaning-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Cleaning",
+          "light": "../../../shots/dev-cleaning-1008-100-light.webp",
+          "dark": "../../../shots/dev-cleaning-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Results",
+          "light": "../../../shots/dev-results-1440-100-light.webp",
+          "dark": "../../../shots/dev-results-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Results",
+          "light": "../../../shots/dev-results-1440-115-light.webp",
+          "dark": "../../../shots/dev-results-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Results",
+          "light": "../../../shots/dev-results-1008-100-light.webp",
+          "dark": "../../../shots/dev-results-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Scan error",
+          "light": "../../../shots/dev-scan-error-1440-100-light.webp",
+          "dark": "../../../shots/dev-scan-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Scan error",
+          "light": "../../../shots/dev-scan-error-1440-115-light.webp",
+          "dark": "../../../shots/dev-scan-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Scan error",
+          "light": "../../../shots/dev-scan-error-1008-100-light.webp",
+          "dark": "../../../shots/dev-scan-error-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

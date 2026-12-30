@@ -1,0 +1,72 @@
+{
+  "title": "Choice 3: cache list",
+  "note": "The M7 multi-select list. Grouped by recovery cost, or one flat list sorted by size.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Grouped by recovery cost",
+      "concept": "Groups: Downloads again, Rebuilds on the next build, Recreated right away, Size only. Risk badge per row; in-use note under the row; sticky footer with the total and the one accent action.",
+      "strengths": "The group tells what the user pays to get the space back; matches the M7 proposal.",
+      "risks": "Big caches sit inside groups, so the largest is not always on top.",
+      "flaws": "The header checkbox selects every selectable row across groups.",
+      "images": [
+        {
+          "label": "1440 100% · 5 selected, uv in use",
+          "light": "../../../shots/dev-grouped-1440-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · 5 selected, uv in use",
+          "light": "../../../shots/dev-grouped-1440-115-light.webp",
+          "dark": "../../../shots/dev-grouped-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · 5 selected, uv in use",
+          "light": "../../../shots/dev-grouped-1008-100-light.webp",
+          "dark": "../../../shots/dev-grouped-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · npm row details open",
+          "light": "../../../shots/dev-grouped-details-1440-100-light.webp",
+          "dark": "../../../shots/dev-grouped-details-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · npm row details open",
+          "light": "../../../shots/dev-grouped-details-1440-115-light.webp",
+          "dark": "../../../shots/dev-grouped-details-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · npm row details open",
+          "light": "../../../shots/dev-grouped-details-1008-100-light.webp",
+          "dark": "../../../shots/dev-grouped-details-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Flat, sorted by size, with filter chips",
+      "concept": "One list sorted by size with a Recovery column and chips All, Safe, Review, Size only, In use.",
+      "strengths": "Largest first; chips answer 'show me only Safe'.",
+      "risks": "Recovery cost is one more column to read; compact width gets tight.",
+      "flaws": "Size-only and not-found rows are folded into the footer link.",
+      "images": [
+        {
+          "label": "1440 100% · 5 selected",
+          "light": "../../../shots/dev-flat-1440-100-light.webp",
+          "dark": "../../../shots/dev-flat-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · 5 selected",
+          "light": "../../../shots/dev-flat-1440-115-light.webp",
+          "dark": "../../../shots/dev-flat-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · 5 selected",
+          "light": "../../../shots/dev-flat-1008-100-light.webp",
+          "dark": "../../../shots/dev-flat-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Choice 6: projects layout",
+  "note": "List and detail side by side, or a list that opens a detail page.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "List and detail",
+      "concept": "Project list on the left (340 px), detail on the right with Measure, total and generated folders.",
+      "strengths": "Measure result shows next to the button; no scrolling to find it.",
+      "risks": "Detail column is narrow at 1008 px.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Measured",
+          "light": "../../../shots/projects-a-1440-100-light.webp",
+          "dark": "../../../shots/projects-a-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Measured",
+          "light": "../../../shots/projects-a-1440-115-light.webp",
+          "dark": "../../../shots/projects-a-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Measured",
+          "light": "../../../shots/projects-a-1008-100-light.webp",
+          "dark": "../../../shots/projects-a-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Measuring",
+          "light": "../../../shots/projects-measuring-1440-100-light.webp",
+          "dark": "../../../shots/projects-measuring-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Measuring",
+          "light": "../../../shots/projects-measuring-1440-115-light.webp",
+          "dark": "../../../shots/projects-measuring-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Measuring",
+          "light": "../../../shots/projects-measuring-1008-100-light.webp",
+          "dark": "../../../shots/projects-measuring-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Removal blocked, file in use",
+          "light": "../../../shots/projects-removal-blocked-1440-100-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Removal blocked, file in use",
+          "light": "../../../shots/projects-removal-blocked-1440-115-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Removal blocked, file in use",
+          "light": "../../../shots/projects-removal-blocked-1008-100-light.webp",
+          "dark": "../../../shots/projects-removal-blocked-1008-100-dark.webp"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Table, then detail page",
+      "concept": "A full-width table of projects; a row opens Projects > web-shop.",
+      "strengths": "Table sorts and scales to many projects.",
+      "risks": "One more click; no comparison between projects while in detail.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · List",
+          "light": "../../../shots/projects-b-list-1440-100-light.webp",
+          "dark": "../../../shots/projects-b-list-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · List",
+          "light": "../../../shots/projects-b-list-1440-115-light.webp",
+          "dark": "../../../shots/projects-b-list-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · List",
+          "light": "../../../shots/projects-b-list-1008-100-light.webp",
+          "dark": "../../../shots/projects-b-list-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Detail",
+          "light": "../../../shots/projects-b-detail-1440-100-light.webp",
+          "dark": "../../../shots/projects-b-detail-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Detail",
+          "light": "../../../shots/projects-b-detail-1440-115-light.webp",
+          "dark": "../../../shots/projects-b-detail-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Detail",
+          "light": "../../../shots/projects-b-detail-1008-100-light.webp",
+          "dark": "../../../shots/projects-b-detail-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

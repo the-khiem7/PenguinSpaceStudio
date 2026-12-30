@@ -1,0 +1,62 @@
+{
+  "title": "Containers & WSL",
+  "note": "No choice needed. Read-only page with one action, shortened to one line per block.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Containers & WSL",
+      "concept": "Docker status row, four Docker totals, Compose projects as an expandable list, WSL disks as a list; one footnote instead of a paragraph per card.",
+      "strengths": "About a third of today's height; tags like READ-ONLY are gone.",
+      "risks": "Docker sizes are Docker's own numbers; the label says so once.",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Typical",
+          "light": "../../../shots/containers-1440-100-light.webp",
+          "dark": "../../../shots/containers-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Typical",
+          "light": "../../../shots/containers-1440-115-light.webp",
+          "dark": "../../../shots/containers-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Typical",
+          "light": "../../../shots/containers-1008-100-light.webp",
+          "dark": "../../../shots/containers-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Docker not running",
+          "light": "../../../shots/containers-docker-off-1440-100-light.webp",
+          "dark": "../../../shots/containers-docker-off-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Docker not running",
+          "light": "../../../shots/containers-docker-off-1440-115-light.webp",
+          "dark": "../../../shots/containers-docker-off-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Docker not running",
+          "light": "../../../shots/containers-docker-off-1008-100-light.webp",
+          "dark": "../../../shots/containers-docker-off-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Remove network",
+          "light": "../../../shots/containers-network-dialog-1440-100-light.webp",
+          "dark": "../../../shots/containers-network-dialog-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Remove network",
+          "light": "../../../shots/containers-network-dialog-1440-115-light.webp",
+          "dark": "../../../shots/containers-network-dialog-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Remove network",
+          "light": "../../../shots/containers-network-dialog-1008-100-light.webp",
+          "dark": "../../../shots/containers-network-dialog-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

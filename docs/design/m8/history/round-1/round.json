@@ -1,0 +1,62 @@
+{
+  "title": "History",
+  "note": "No choice needed. Columns are what, date, freed.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "History",
+      "concept": "Totals, a three-column table, one honest footnote on freed vs drive free space.",
+      "strengths": "",
+      "risks": "",
+      "flaws": "",
+      "images": [
+        {
+          "label": "1440 100% · Filled",
+          "light": "../../../shots/history-1440-100-light.webp",
+          "dark": "../../../shots/history-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Filled",
+          "light": "../../../shots/history-1440-115-light.webp",
+          "dark": "../../../shots/history-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Filled",
+          "light": "../../../shots/history-1008-100-light.webp",
+          "dark": "../../../shots/history-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Empty",
+          "light": "../../../shots/history-empty-1440-100-light.webp",
+          "dark": "../../../shots/history-empty-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Empty",
+          "light": "../../../shots/history-empty-1440-115-light.webp",
+          "dark": "../../../shots/history-empty-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Empty",
+          "light": "../../../shots/history-empty-1008-100-light.webp",
+          "dark": "../../../shots/history-empty-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Error with Details",
+          "light": "../../../shots/history-error-1440-100-light.webp",
+          "dark": "../../../shots/history-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Error with Details",
+          "light": "../../../shots/history-error-1440-115-light.webp",
+          "dark": "../../../shots/history-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Error with Details",
+          "light": "../../../shots/history-error-1008-100-light.webp",
+          "dark": "../../../shots/history-error-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}

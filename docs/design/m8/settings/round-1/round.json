@@ -1,0 +1,47 @@
+{
+  "title": "Settings",
+  "note": "No choice needed beyond README choices 8 and 9. Windows 11 Settings rows, saved on change.",
+  "compare": false,
+  "variants": [
+    {
+      "id": "A",
+      "title": "Settings",
+      "concept": "Grouped setting rows with the control on the right; error shown at the field.",
+      "strengths": "",
+      "risks": "",
+      "flaws": "Diagnostics are not shown (choice 9).",
+      "images": [
+        {
+          "label": "1440 100% · Typical",
+          "light": "../../../shots/settings-1440-100-light.webp",
+          "dark": "../../../shots/settings-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Typical",
+          "light": "../../../shots/settings-1440-115-light.webp",
+          "dark": "../../../shots/settings-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Typical",
+          "light": "../../../shots/settings-1008-100-light.webp",
+          "dark": "../../../shots/settings-1008-100-dark.webp"
+        },
+        {
+          "label": "1440 100% · Folder rejected",
+          "light": "../../../shots/settings-root-error-1440-100-light.webp",
+          "dark": "../../../shots/settings-root-error-1440-100-dark.webp"
+        },
+        {
+          "label": "1440 115% · Folder rejected",
+          "light": "../../../shots/settings-root-error-1440-115-light.webp",
+          "dark": "../../../shots/settings-root-error-1440-115-dark.webp"
+        },
+        {
+          "label": "1008 compact · Folder rejected",
+          "light": "../../../shots/settings-root-error-1008-100-light.webp",
+          "dark": "../../../shots/settings-root-error-1008-100-dark.webp"
+        }
+      ]
+    }
+  ]
+}
