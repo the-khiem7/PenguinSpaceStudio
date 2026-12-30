@@ -249,7 +249,7 @@ Each item reports succeeded / skipped-in-use / failed, before, after, freed (log
 
 ### M7.5 — Verification — fixture evidence complete; Windows build pending
 
-Unit fixtures and the real-tool fixture run are recorded in the decision record. Native `wails3 task verify` passes with 24 methods, 13 enums, 48 models. `CacheCleanupPanel.vue` sits at the top of Developer Tools; native verify passed with it, but it has not been rendered or used on Windows. Next: `out/penguinspace-v0.2.0.exe`.
+Unit fixtures and the real-tool fixture run are recorded in the decision record. Native `wails3 task verify` passes with 24 methods, 13 enums, 48 models. `CacheCleanupPanel.vue` sits at the top of Developer Tools; native verify passed with it, but it has not been rendered or used on Windows. `wails3 task windows:portable` then produced `out/penguinspace-v0.2.0.exe` (14,340,608 bytes; SHA-256 `956CFDE4084A8B883F597D850531EFA3704DAE60FED6664C6885EAC4B03929A8`) from `ed626ab`; its bytes contain no username, hostname, or local source path in ASCII or UTF-16. It has not been launched.
 
 ### M7.6 — Acceptance — pending
 
@@ -280,7 +280,7 @@ Cover failure recovery, locked files, permission failures, malformed output, par
 
 ## Exact next action
 
-**Current (2026-12-31):** build `out/penguinspace-v0.2.0.exe`, then M7.6 acceptance in an owner-granted Computer Use slot: fixture profile first, then real cleans one item at a time with the owner's yes. M5.7 follows M7 (owner decision D2) and needs a new build because `v0.1.10` was deleted on owner instruction.
+**Current (2026-12-31):** `out/penguinspace-v0.2.0.exe` is built; next is M7.6 acceptance in an owner-granted Computer Use slot: fixture profile first, then real cleans one item at a time with the owner's yes. M5.7 follows M7 (owner decision D2) and needs a new build because `v0.1.10` was deleted on owner instruction.
 
 **Previous M5.7 action (deferred):** restore native Computer Use attachment after restarting the Codex/plugin host, then run M5.7 compact and native-lifecycle acceptance against `out/penguinspace-v0.1.10.exe`: manually resize to 1008×700 and 720×600; inspect all six pages for clipping and focus; then deliberately save background mode in a disposable acceptance profile and verify close-to-tray, tray Show/Hide/Quit, autostart on/off, and hidden `--background` launch. Do not automate or infer registry/state-changing acceptance without explicit operator intent. After restoring the original preferences, run one disposable reviewed cleanup to prove result-to-History continuity and record installed-WSL observation-only evidence. Notifications stay deferred until a real background event exists.
 
