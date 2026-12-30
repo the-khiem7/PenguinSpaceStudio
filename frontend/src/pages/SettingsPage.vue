@@ -60,7 +60,10 @@ function save(key: RowKey, patch: Partial<AppSettings>, failure: (raw: string) =
 const genericFailure = (raw: string): UIError => ({ title: "Couldn't save this change.", raw });
 
 function setTheme(event: Event) {
-  const theme = (event.target as HTMLSelectElement).value as AppSettings["theme"];
+  const input = event.target as HTMLInputElement;
+  if (!input.checked) return;
+  const theme = input.value as AppSettings["theme"];
+  if (theme === settings.value.theme) return;
   void save("theme", { theme }, genericFailure);
 }
 
@@ -103,9 +106,9 @@ const exclusionCaption = computed(() => settings.value.projectExclusions.length
   : "Nothing skipped");
 
 const themeOptions: Array<{ value: AppSettings["theme"]; label: string }> = [
-  { value: "system", label: "Use Windows setting" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
+  { value: "system", label: "Use Windows setting" },
 ];
 </script>
 
@@ -124,10 +127,25 @@ const themeOptions: Array<{ value: AppSettings["theme"]; label: string }> = [
         <div class="cardgroup">
           <div class="card">
             <div class="srow">
-              <div class="text"><label for="setting-theme">Theme</label><span class="cap">Changes apply right away</span></div>
-              <select id="setting-theme" class="select" :value="settings.theme" @change="setTheme">
-                <option v-for="option in themeOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-              </select>
+              <div class="text"><span id="setting-theme-label">Theme</span><span id="setting-theme-hint" class="cap">Changes apply right away</span></div>
+            </div>
+            <div class="srow-extra">
+              <!-- Native radio buttons: UI Automation exposes each one with SelectionItem,
+                   and the arrow keys move and select inside the group (0.3.1). -->
+              <div class="radio-group" role="radiogroup" aria-labelledby="setting-theme-label" aria-describedby="setting-theme-hint">
+                <label v-for="option in themeOptions" :key="option.value" class="radio-option">
+                  <input
+                    :id="`setting-theme-${option.value}`"
+                    class="radio"
+                    type="radio"
+                    name="setting-theme"
+                    :value="option.value"
+                    :checked="settings.theme === option.value"
+                    @change="setTheme"
+                  />
+                  <span>{{ option.label }}</span>
+                </label>
+              </div>
             </div>
             <div v-if="rowErrors.theme" class="srow-extra"><InfoBar severity="critical" :title="rowErrors.theme.title" :raw="rowErrors.theme.raw" /></div>
           </div>

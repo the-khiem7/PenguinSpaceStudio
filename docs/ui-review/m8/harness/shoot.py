@@ -3,7 +3,10 @@
 Usage (from the repository root, after building the mocked frontend with
 vite.gallery.mjs into a temporary folder):
 
-    uvx --from playwright --with pillow python docs/ui-review/m8/harness/shoot.py <dist> docs/ui-review/m8
+    uvx --from playwright --with pillow python docs/ui-review/m8/harness/shoot.py <dist> docs/ui-review/m8 [state,state,...]
+
+With a comma-separated list of state ids only those states are shot again; the
+other shots and their gallery.json records are kept as they are.
 
 The real frontend/src is rendered in headless Microsoft Edge with every backend
 call answered by mock-backend.ts. Requests are answered from <dist> through
@@ -25,6 +28,7 @@ from playwright.sync_api import sync_playwright
 
 DIST = pathlib.Path(sys.argv[1]).resolve()
 OUT = pathlib.Path(sys.argv[2]).resolve()
+ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] else None
 SHOTS = OUT / "shots"
 BASE = "http://gallery.local/"
 NOW = datetime(2026, 12, 31, 10, 30, tzinfo=timezone.utc)
@@ -177,13 +181,22 @@ def check(page):
 
 def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
-    for old in SHOTS.glob("*.webp"):
-        old.unlink()
+    known = {state[0] for state in STATES}
+    if ONLY is not None and not ONLY <= known:
+        sys.exit(f"unknown state id(s): {', '.join(sorted(ONLY - known))}")
+    kept = []
+    if ONLY is None:
+        for old in SHOTS.glob("*.webp"):
+            old.unlink()
+    else:
+        kept = [r for r in json.loads((OUT / "gallery.json").read_text(encoding="utf-8"))["shots"] if r["id"] not in ONLY]
     records = []
-    failures = 0
+    failures = sum(1 for r in kept if r["problems"])
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge", headless=True)
         for state_id, state_flags, steps, description, compact in STATES:
+            if ONLY is not None and state_id not in ONLY:
+                continue
             sizes = [(1440, 900, "")] + ([(1008, 700, "-1008")] if compact else [])
             for width, height, suffix in sizes:
                 for theme in ["light", "dark"]:
@@ -212,6 +225,8 @@ def main():
                         print(f"ok   {name}")
                     context.close()
         browser.close()
+    order = [state[0] for state in STATES]
+    records = sorted(kept + records, key=lambda r: (order.index(r["id"]), r["size"] != "1440x900", r["theme"] != "light"))
     (OUT / "gallery.json").write_text(json.dumps({"clock": NOW.isoformat(), "shots": records}, indent=2), encoding="utf-8")
     cards = "\n".join(
         f'<figure><a href="{r["file"]}"><img loading="lazy" src="{r["file"]}" alt="{r["id"]} {r["theme"]} {r["size"]}"></a>'
@@ -219,10 +234,10 @@ def main():
         for r in records
     )
     (OUT / "index.html").write_text(
-        "<!doctype html><meta charset=utf-8><title>PenguinSpace 0.3.0 UI gallery</title>"
+        "<!doctype html><meta charset=utf-8><title>PenguinSpace 0.3.1 UI gallery</title>"
         "<style>body{font:14px/20px 'Segoe UI',sans-serif;margin:24px;background:#f3f3f3}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}"
         "figure{margin:0;background:#fff;border:1px solid #0000000f;border-radius:8px;padding:8px}img{width:100%;border-radius:4px}figcaption{color:#5c5c5c;font-size:12px;margin-top:6px}</style>"
-        f"<h1>PenguinSpace 0.3.0 UI gallery</h1><p>Headless Edge, backend mocked, clock {NOW:%Y-%m-%d %H:%M} UTC. See README.md.</p><main>{cards}</main>",
+        f"<h1>PenguinSpace 0.3.1 UI gallery</h1><p>Headless Edge, backend mocked, clock {NOW:%Y-%m-%d %H:%M} UTC. See README.md.</p><main>{cards}</main>",
         encoding="utf-8",
     )
     print(f"{len(records)} shots, {failures} with problems")

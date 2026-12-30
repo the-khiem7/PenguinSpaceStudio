@@ -1,12 +1,13 @@
 {
   "name": "penguinspace-frontend",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.3.13",
   "scripts": {
     "dev": "vite",
     "typecheck": "vue-tsc -b",
+    "test": "bun test ./tests",
     "build": "vue-tsc -b && vite build"
   },
   "dependencies": {

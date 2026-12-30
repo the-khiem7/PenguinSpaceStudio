@@ -1,4 +1,4 @@
-# PenguinSpace 0.3.0 (M8) headless UI gallery
+# PenguinSpace 0.3.1 (M8) headless UI gallery
 
 The real `frontend/src` at the M8 commit, built with Vite where `src/backend.ts` resolves to the typed mock [`harness/mock-backend.ts`](harness/mock-backend.ts) (`satisfies typeof backend`, `tsc` passes), and rendered in headless Microsoft Edge by [`harness/shoot.py`](harness/shoot.py). en-US, UTC, clock fixed at 2026-12-31 10:30. Fake data only (`C:\Users\dev\...`, `D:\work\...`). The mocks show what the frontend draws for the data they return; they do not prove the live Go backend, the WebView2 window, Mica or the Windows title bar.
 
@@ -8,6 +8,10 @@ The real `frontend/src` at the M8 commit, built with Vite where `src/backend.ts`
 ## Automatic check
 
 For every shot `shoot.py` reads the visible text (`document.body.innerText`; closed Details are not visible) and fails on a milestone name (`M1`…`M8.6`), a provider ID (`npm.global-cache`), a measurement kind (`measured-logical`, `unavailable`), a plan or object ID, or raw error text (`Error:`, `SQLITE_BUSY`, `exited with status`, `being used by another process`, `error during connect`, `home directory`). It also fails on an `.eyebrow` element, horizontal overflow of a page, and any page script error. **Result: 68 shots, 0 problems.** Raw errors exist only inside the closed Details disclosure of each error InfoBar.
+
+## 0.3.1 re-shoot
+
+After the product-level slot on v0.3.0, four defects were fixed and only the states they touch were shot again (20 shots): `dev-scanning`, `dev-list`, `dev-details`, `dev-dialog` and `dev-results` (header and screen-reader status both count "caches on this PC"; 36 px between the Frees value and the Risk badge; a 228-byte After value now reads `1 KB`), and `settings` and `settings-root-error` (Theme is a radio group; About 0.3.1). The mock leaves 228 bytes in the Go build cache after cleanup and skips the Bun cache instead, so the results table shows the small-size case. The other 48 shots are from 0.3.0 and unchanged by the fixes. Text check after the re-shoot: 68 shots, 0 problems.
 
 ## Shots
 
@@ -37,7 +41,7 @@ For every shot `shoot.py` reads the visible text (`document.body.innerText`; clo
 | history-empty | No cleanups yet (empty) | `history-empty-{light,dark}` |
 | history-loading | Loading | `history-loading-{light,dark}` |
 | history-error | "History couldn't be loaded." with the SQLITE_BUSY sentence, Retry, Details (error) | `history-error-{light,dark}` |
-| settings | Setting rows saved as they change, About 0.3.0, no diagnostics | `settings[-1008]-{light,dark}` |
+| settings | Setting rows saved as they change, Theme as a radio group, About 0.3.1, no diagnostics | `settings[-1008]-{light,dark}` |
 | settings-root-error | Rejected projects folder shown at the field | `settings-root-error-{light,dark}` |
 
 ## Findings from [the 0.2 review](../README.md) and their state
@@ -75,5 +79,7 @@ $env:GALLERY_OUT = "$env:TEMP\ps-m8-gallery\dist"
 cd frontend; bunx vite build --config ../docs/ui-review/m8/harness/vite.gallery.mjs; cd ..
 uvx --from playwright --with pillow python docs/ui-review/m8/harness/shoot.py $env:GALLERY_OUT docs/ui-review/m8
 ```
+
+Add a comma-separated list of state ids as a third argument to shoot only those states again and keep the other shots and records.
 
 Not checked: the live backend, the WebView2 window, Mica, the title bar, 125 %/150 % scaling, high contrast, keyboard order and screen-reader output.

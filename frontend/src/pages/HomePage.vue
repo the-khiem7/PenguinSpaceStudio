@@ -3,7 +3,7 @@
 // tiles for history, WSL disks and projects, and the largest measured items.
 // Home only shows what a page already measured; it never starts a scan itself.
 import { computed } from "vue";
-import { formatBytes, formatMeasurement, formatWhen, hasBytes, plural, providerNamedIn } from "../backend";
+import { cacheScanCounts, formatBytes, formatMeasurement, formatWhen, hasBytes, plural, providerNamedIn } from "../backend";
 import {
   cacheOutcome,
   cacheReview,
@@ -25,7 +25,8 @@ import AppIcon from "../components/AppIcon.vue";
 import InfoBar from "../components/InfoBar.vue";
 
 const candidates = computed(() => (cacheReview.value?.candidates ?? []).filter((c) => c.status === "available"));
-const cacheTotal = computed(() => candidates.value.filter((c) => hasBytes(c.observed)).reduce((sum, c) => sum + c.observed.bytes, 0));
+// Same set and total as the Developer tools header: the caches on this PC.
+const cacheTotal = computed(() => cacheScanCounts(cacheReview.value?.candidates).bytes);
 const safeBytes = computed(() => candidates.value
   .filter((c) => c.risk === "Safe" && !c.sizeOnly && c.selectable && !c.inUse.blocked && hasBytes(c.estimated))
   .reduce((sum, c) => sum + c.estimated.bytes, 0));

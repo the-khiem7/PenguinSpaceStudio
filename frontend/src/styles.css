@@ -185,6 +185,15 @@ table.t tfoot td { font-weight: 600; background: var(--color-card-secondary); bo
 .toggle:checked { background: var(--color-accent); border-color: var(--color-accent); }
 .toggle:checked::after { left: 22px; width: 14px; height: 14px; top: 2px; background: var(--color-text-on-accent); }
 .toggle:disabled { opacity: 0.6; }
+/* Windows 11 RadioButton: 20 px ring, accent fill with a light dot when chosen (0.3.1 Theme) */
+.radio-group { display: grid; gap: var(--space-2xs); }
+.radio-option { display: flex; align-items: center; gap: var(--space-md); min-height: 32px; cursor: default; }
+.radio { appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--color-stroke-strong); flex: none; display: grid; place-items: center;
+  background: light-dark(#00000005, #00000014); }
+.radio:hover { background: var(--color-subtle-hover); }
+.radio:checked { background: var(--color-accent); border-color: var(--color-accent); }
+.radio:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-on-accent); }
+.radio:checked:hover::after { width: 10px; height: 10px; }
 .input, .select { height: var(--size-control); border-radius: var(--radius-control); border: 1px solid var(--color-stroke-control);
   border-bottom: 1px solid var(--color-stroke-strong); background: var(--color-control); padding: 0 var(--space-md); min-width: 220px; }
 .input:focus, .select:focus, .textarea:focus { outline: none; border-bottom: 2px solid var(--color-accent); }
@@ -279,7 +288,9 @@ table.t tfoot td { font-weight: 600; background: var(--color-card-secondary); bo
 /* ---------- Page-specific layouts (M8 code step) ---------- */
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
 @media (max-width: 1099px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2 { grid-template-columns: 1fr; } }
-.cache-grid { grid-template-columns: 20px minmax(0, 1fr) 84px 104px 72px 28px; }
+/* The Risk column starts 36 px (gap + inset) after the right-aligned Frees value, so 1.41 GB and Safe read as two columns (0.3.1). */
+.cache-grid { grid-template-columns: 20px minmax(0, 1fr) 84px 104px 96px 28px; }
+.cache-grid > .risk { padding-left: var(--space-xl); }
 .largest-grid { grid-template-columns: minmax(0, 1fr) 140px 76px; }
 .compose-grid { grid-template-columns: 24px minmax(0, 1fr) 96px 112px; }
 .compose-grid.indent { padding-left: 52px; }
@@ -312,5 +323,5 @@ label.name { display: block; cursor: default; }
   .md.has-selection .md-list { display: none; }
   .md-back { display: inline-flex; }
 }
-@media (max-width: 1099px) { .cache-grid { grid-template-columns: 20px minmax(0, 1fr) 76px 92px 64px 28px; } }
+@media (max-width: 1099px) { .cache-grid { grid-template-columns: 20px minmax(0, 1fr) 76px 92px 88px 28px; } }
 .tile .link { justify-self: start; text-align: left; }

@@ -363,18 +363,25 @@ export function hasBytes(measurement: Measurement | null | undefined): measureme
     Number.isFinite(measurement!.bytes) && measurement!.bytes >= 0;
 }
 
-// Binary values (1 KB = 1024 bytes) with the File Explorer labels KB, MB and GB,
-// so a number matches the folder's Properties dialog (M8 choice 7). At most three
-// significant digits. A kind outside the known measurement kinds, or a value that
-// is not a finite non-negative number, renders "—" so an unknown size is never 0.
+// Binary values (1 KB = 1024 bytes) with the File Explorer labels KB, MB and GB
+// (M8 choice 7). At most three significant digits. Every size uses the same
+// units: 0 is "0 KB" and anything from 1 byte up to 1 KB is "1 KB", the way the
+// File Explorer Size column rounds a small file up, so no cell ever says "bytes"
+// (0.3.1). A kind outside the known measurement kinds, or a value that is not a
+// finite non-negative number, renders "—" so an unknown size is never 0.
 export function formatBytes(bytes: number, kind?: string) {
   if (kind !== undefined && kind !== "measured-logical" && kind !== "estimated-logical" && kind !== "measured-physical") return "—";
   if (!Number.isFinite(bytes) || bytes < 0) return "—";
   if (bytes === 0) return "0 KB";
-  const units = ["bytes", "KB", "MB", "GB", "TB"];
-  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  if (exponent === 0) return `${bytes} bytes`;
-  return `${(bytes / 1024 ** exponent).toLocaleString("en-US", { maximumSignificantDigits: 3 })} ${units[exponent]}`;
+  if (bytes <= 1024) return "1 KB";
+  const units = ["KB", "MB", "GB", "TB"];
+  let unit = 0;
+  let value = bytes / 1024;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  return `${value.toLocaleString("en-US", { maximumSignificantDigits: 3 })} ${units[unit]}`;
 }
 
 export function formatMeasurement(measurement: Measurement | null | undefined) {
@@ -384,6 +391,40 @@ export function formatMeasurement(measurement: Measurement | null | undefined) {
 
 export function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`;
+}
+
+// ---------- Cache counts ----------
+
+// A cache the user can tick: found on this PC, has a clean command, the
+// provider allows it and nothing holds it open.
+export function isCacheSelectable(candidate: CacheCandidate) {
+  return candidate.selectable && candidate.status === "available" && !candidate.sizeOnly && !candidate.inUse.blocked;
+}
+
+// One counting rule for the Developer tools header, its screen-reader status
+// and the Home hero (0.3.1): every count and total is over the caches found on
+// this PC (status "available", including Size only and in-use caches). The
+// "Not on this PC" caches are counted separately and never in the total.
+export function cacheScanCounts(candidates: CacheCandidate[] | null | undefined) {
+  const all = candidates ?? [];
+  const onThisPC = all.filter((c) => c.status === "available");
+  return {
+    onThisPC: onThisPC.length,
+    selectable: onThisPC.filter(isCacheSelectable).length,
+    notOnThisPC: all.length - onThisPC.length,
+    bytes: onThisPC.filter((c) => hasBytes(c.observed)).reduce((sum, c) => sum + c.observed.bytes, 0),
+  };
+}
+
+// "13 caches on this PC"
+export function cachesOnThisPC(count: number) {
+  return `${plural(count, "cache", "caches")} on this PC`;
+}
+
+// The status read out when a scan finishes, counting the same set as the header.
+export function cacheScanAnnouncement(candidates: CacheCandidate[] | null | undefined) {
+  const counts = cacheScanCounts(candidates);
+  return `Scan finished. ${cachesOnThisPC(counts.onThisPC)}, ${counts.selectable} can be selected. Nothing is selected.`;
 }
 
 // ---------- Dates ----------

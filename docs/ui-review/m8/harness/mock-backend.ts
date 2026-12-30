@@ -82,12 +82,16 @@ const outcome = (ids: string[]): CacheBatchOutcome => {
   const items: CacheBatchOutcome["items"] & object = ids.map((id) => {
     const c = all.find((entry) => entry.providerId === id)!;
     const before = c.observed.bytes;
-    const freed = c.estimated.kind === "unavailable" ? Math.round(before * 0.06) : Math.round(before * 0.99);
+    // 228 bytes stay in the Go build cache after cleanup, as in the owner's 0.3.0 slot, so the shot shows how a size under 1 KB is written.
+    const freed = id === "go.build-cache" ? before - 228 : c.estimated.kind === "unavailable" ? Math.round(before * 0.06) : Math.round(before * 0.99);
     return { providerId: id, name: c.name, status: "succeeded" as CacheItemStatus, message: "", before: logical(before), after: logical(before - freed), freed: logical(freed), inUse: free, historyRecorded: true, attempted: true };
   });
   if (items.length > 1) {
-    const last = items[items.length - 1];
-    items[items.length - 1] = { ...last, status: "skipped-in-use", message: "cargo.exe started a build, so it was left alone.", after: last.before, freed: unknown, historyRecorded: false, attempted: false };
+    // Skip the last item that is not the Go build cache, so the Go build cache row shows its 228 bytes after cleanup.
+    const index = items.map((item) => item.providerId).lastIndexOf(items.filter((item) => item.providerId !== "go.build-cache").at(-1)!.providerId);
+    const last = items[index];
+    const tool = last.providerId === "bun.global-cache" ? "bun.exe started an install" : "cargo.exe started a build";
+    items[index] = { ...last, status: "skipped-in-use", message: `${tool}, so it was left alone.`, after: last.before, freed: unknown, historyRecorded: false, attempted: false };
   }
   const total = items.filter((item) => item.status === "succeeded").reduce((sum, item) => sum + item.freed.bytes, 0);
   return {

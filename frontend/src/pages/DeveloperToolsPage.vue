@@ -5,10 +5,14 @@
 import { computed, nextTick, ref, watch } from "vue";
 import {
   backend,
+  cacheScanAnnouncement,
+  cacheScanCounts,
+  cachesOnThisPC,
   formatBytes,
   formatMeasurement,
   formatWhen,
   hasBytes,
+  isCacheSelectable,
   plural,
   providerNamedIn,
   rawError,
@@ -53,7 +57,7 @@ const candidates = computed(() => cacheReview.value?.candidates ?? []);
 const cleanable = computed(() => candidates.value.filter((c) => c.status === "available" && !c.sizeOnly));
 const sizeOnly = computed(() => candidates.value.filter((c) => c.status === "available" && c.sizeOnly));
 const notOnThisPC = computed(() => candidates.value.filter((c) => c.status !== "available"));
-const totalObserved = computed(() => candidates.value.filter((c) => c.status === "available" && hasBytes(c.observed)).reduce((sum, c) => sum + c.observed.bytes, 0));
+const scanCounts = computed(() => cacheScanCounts(candidates.value));
 
 function matchesFilter(candidate: CacheCandidate) {
   const query = filter.value.trim().toLocaleLowerCase();
@@ -84,9 +88,7 @@ function groupCaption(rows: CacheCandidate[]) {
   return `${plural(rows.length, "cache", "caches")} · ${formatBytes(bytes)}`;
 }
 
-function isSelectable(candidate: CacheCandidate) {
-  return candidate.selectable && candidate.status === "available" && !candidate.sizeOnly && !candidate.inUse.blocked;
-}
+const isSelectable = isCacheSelectable;
 
 function hasEstimate(candidate: CacheCandidate) {
   return hasBytes(candidate.estimated);
@@ -162,11 +164,7 @@ watch(cacheReview, (next) => {
   expanded.value = [];
   dangerConfirmed.value = false;
   inUseDismissed.value = false;
-  if (next) {
-    const count = next.candidates?.length ?? 0;
-    const selectable = (next.candidates ?? []).filter(isSelectable).length;
-    announcement.value = `Scan finished. ${plural(count, "cache", "caches")}, ${selectable} can be selected. Nothing is selected.`;
-  }
+  if (next) announcement.value = cacheScanAnnouncement(next.candidates);
 });
 
 async function scan() {
@@ -277,7 +275,7 @@ const subtitle = computed(() => {
     return `Cleaned ${when}${outcomeDuration.value ? ` · ${outcomeDuration.value}` : ""}`;
   }
   if (cacheReview.value) {
-    return `Scanned ${formatWhen(cacheReview.value.createdAt)} · ${plural(candidates.value.filter((c) => c.status === "available").length, "cache", "caches")} · ${formatBytes(totalObserved.value)}`;
+    return `Scanned ${formatWhen(cacheReview.value.createdAt)} · ${cachesOnThisPC(scanCounts.value.onThisPC)} · ${formatBytes(scanCounts.value.bytes)}`;
   }
   return cacheScanError.value ? "Not scanned" : "Not scanned yet";
 });
@@ -368,7 +366,7 @@ const showEmpty = computed(() => !cacheReview.value && !outcome.value && !cleani
 
           <EmptyState v-if="cleanable.length === 0 && sizeOnly.length === 0" icon="developer-tools" :title="candidates.length ? 'Nothing can be cleaned right now.' : 'No supported developer tool was found on this PC.'" />
           <div v-else class="card list">
-            <div class="lhead cache-grid"><span><span class="sr-only">Select</span></span><span>Cache</span><span class="num">Size</span><span class="num">Frees</span><span>Risk</span><span></span></div>
+            <div class="lhead cache-grid"><span><span class="sr-only">Select</span></span><span>Cache</span><span class="num">Size</span><span class="num">Frees</span><span class="risk">Risk</span><span></span></div>
             <p v-if="nothingMatches" class="empty-line">No cache matches "{{ filter.trim() }}".</p>
             <template v-for="group in groups" :key="group.key">
               <div class="ghead">{{ group.heading }} <span class="cap">{{ groupCaption(group.rows) }}</span></div>
@@ -394,7 +392,7 @@ const showEmpty = computed(() => !cacheReview.value && !outcome.value && !cleani
                 <span class="num">{{ formatMeasurement(candidate.observed) }}</span>
                 <span v-if="hasEstimate(candidate)" class="num">{{ formatMeasurement(candidate.estimated) }}</span>
                 <span v-else class="num ter" :title="knownAfterTooltip">Known after</span>
-                <span><span v-if="candidate.risk" class="badge" :class="candidate.risk.toLowerCase()">{{ candidate.risk }}</span></span>
+                <span class="risk"><span v-if="candidate.risk" class="badge" :class="candidate.risk.toLowerCase()">{{ candidate.risk }}</span></span>
                 <button
                   type="button"
                   class="btn subtle icon-only small"
@@ -428,7 +426,7 @@ const showEmpty = computed(() => !cacheReview.value && !outcome.value && !cleani
                 </div>
                 <span class="num">{{ formatMeasurement(candidate.observed) }}</span>
                 <span class="num ter">—</span>
-                <span><span class="badge neutral">Size only</span></span>
+                <span class="risk"><span class="badge neutral">Size only</span></span>
                 <span></span>
               </div>
             </template>
