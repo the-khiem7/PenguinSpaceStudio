@@ -3,7 +3,7 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "introduction"
 status: "active"
-updated: "2026-08-25"
+updated: "2026-12-31"
 code_ref: "uncommitted"
 ---
 
@@ -48,6 +48,16 @@ It is not a generic PC cleaner or merely a GUI for cache-clearing commands. Its 
 - Commit `1f7098c` adds three bounded M2 providers to the existing Bun, npm, conditional pnpm, and uv slices: Yarn Classic 1.x global-cache cleanup, .NET SDK 6+ NuGet HTTP-cache cleanup, and Cypress 13–15 binary-cache pruning. Each uses an inspected backend-owned plan, mandatory confirmation, tool re-detection and path revalidation, tool-native execution, logical remeasurement, history recording, and deterministic fixture coverage. Modern Yarn, NuGet global-packages/temp/plugins caches, and Cypress App Data remain outside these actions. Cargo, Gradle, Maven, and Playwright remain deferred because their official cleanup semantics need an explicit project/workspace scope, which is an M4 dependency; no broad home-cache deletion is authorized.
 - Commands and external-documentation behaviour are time-sensitive and must be verified against current official sources before a provider is implemented.
 
+## Save checkpoint — M7 developer cache cleanup
+
+**Code reference:** working tree based on `1dc3666` on 2026-12-31. M7 is planned in the [roadmap](penguin-space.roadmap.md#milestone-7--developer-cache-cleanup-from-the-app) and its decisions are in the [decision record](penguin-space.hallucination.md#m7-developer-cache-cleanup-decision-record-2026-12-31). This checkpoint supersedes the M5.7 "exact next action" priority (owner decision D2).
+
+- The owner wants to clean developer caches from PenguinSpace. M7 adds pip, both Go caches, three more NuGet kinds, the Cargo registry, sccache, uv 0.11.x, and size-only Gradle/Maven, plus one multi-select review, an in-use process guard, and per-item results with bytes actually freed.
+- The rule against a bulk cleanup selector is superseded for developer caches only (D1). Each selected item still has its own retained plan, action-time revalidation, and verification; nothing is preselected and Danger keeps its separate confirmation.
+- Fixture tests and a real-tool fixture run passed; no real cache on the owner's machine was cleaned.
+- Bun 1.3.13 was installed with the official installer on owner approval (D8): `%USERPROFILE%\.bun\bin\bun.exe`, 117,660,760 bytes, SHA-256 `8DC0CD4351F596DF6BB71C03575168078BB0F9872EF4D5FF1B8579DD9507CF70`, equal to the `bun.exe` inside the release zip whose SHA-256 matched the release `SHASUMS256.txt`; Authenticode status Valid. The installer added `%USERPROFILE%\.bun\bin` to the user PATH and an uninstall entry; uninstall with `powershell -c "& '%USERPROFILE%\.bun\uninstall.ps1'"` (it also removes `%USERPROFILE%\.bun`, including Bun's package cache). A separate winget Bun registration also exists on this PC and was not touched.
+- On owner instruction the 13 old executables in `out/` and the `build/verify` and `build/dev` outputs were deleted: 15 files, 225,238,528 bytes. `v0.1.10`, the M5.7 candidate, is among them; the next build is `v0.2.0` (D7).
+- `.gitattributes` now pins `*.go` to LF so the verify gate's `gofmt -l` passes on this host's CRLF checkout.
 ## Side-phase checkpoint — host-native Wails development migration
 
 **Code reference:** uncommitted working tree based on `13db2ba` on 2026-08-25. H.1–H.5 implementation is present and native verification passed; portable version governance and edit-triggered runtime observation remain open.
@@ -210,7 +220,7 @@ Risk labels are **Safe**, **Review**, and **Danger**. Recovery-cost labels are *
 
 ## Scope at Product Goal
 
-- Tool/cache providers: uv, npm, pnpm, Yarn, Bun, NuGet, Cargo, Gradle, Maven, Cypress, and Playwright.
+- Tool/cache providers: uv, npm, pnpm, Yarn, Bun, NuGet, Cargo, Gradle, Maven, Cypress, and Playwright; M7 adds pip, Go build/module caches, the Cargo registry, and sccache.
 - Containers and virtualization: Docker, Docker Desktop, Rancher Desktop, WSL, and VHDX compaction.
 - Project artifacts: at least `node_modules`, `target`, `.venv`, `.next`, `dist`, `build`, `.gradle`, and `.turbo`.
 - Complete desktop surfaces: Home, Developer Tools, Containers & WSL, Projects, History, Settings, cleanup review/execution, and detail panes.

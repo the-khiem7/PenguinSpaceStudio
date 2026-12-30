@@ -53,8 +53,10 @@ func (p *Provider) Detect(ctx context.Context) (core.ProviderDetection, error) {
 	if err != nil {
 		return core.ProviderDetection{ProviderID: ProviderID, Detected: true, Version: versionOutput, ExecutablePath: executable, Message: "uv was detected, but its version could not be safely classified."}, nil
 	}
-	supported := major == 0 && minor == 12
-	message := "uv 0.12.x is supported for cache inspection and periodic pruning."
+	// 0.11.x and 0.12.x share `cache dir`, preview `cache size` raw bytes, and
+	// `cache prune` semantics (M7.0 research, 2026-12-31).
+	supported := major == 0 && (minor == 11 || minor == 12)
+	message := fmt.Sprintf("uv 0.%d.x is supported for cache inspection and periodic pruning.", minor)
 	if !supported {
 		message = fmt.Sprintf("uv %d.%d.x is detected but not supported; pre-1.0 minor releases are gated independently, so no prune plan will be created.", major, minor)
 	}

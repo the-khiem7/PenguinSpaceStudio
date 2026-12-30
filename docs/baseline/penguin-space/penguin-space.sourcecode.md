@@ -3,7 +3,7 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "sourcecode"
 status: "active"
-updated: "2026-08-25"
+updated: "2026-12-31"
 code_ref: "uncommitted"
 ---
 
@@ -58,6 +58,13 @@ The frontend contract is Vue 3 + TypeScript + Vite, using pinned Bun `1.3.13` as
 
 History remains in schema-versioned SQLite under Local AppData, while user preferences intentionally use the smaller independent schema-versioned JSON document under roaming AppData. This checkpoint does not claim that all product settings, plans, recovery state, or diagnostics have moved into JSON; only the implemented `AppSettings` fields do.
 
+## M7 developer cache cleanup
+
+`cache_cleanup_service.go` adds `ReviewCacheCleanup` and `ExecuteCacheCleanup` to `AppService`. `cacheOrder` lists the host cache providers shown in the review; `sizeOnlyCaches` lists Gradle and Maven observers from `internal/providers/sizeonly`. A review inspects each provider through the existing `core.InspectProvider` (90 s per item, 5 min total), stores its plans under a review ID separate from the card plans, and fills `core.CacheCandidate` rows (`internal/core/cache_batch.go`). Execution holds `cacheMu`, validates the selection against the stored review (unknown, unselectable, size-only, or unconfirmed Danger items reject the whole request before anything runs), consumes the review, records per-volume free space with `GetDiskFreeSpaceEx`, and runs each item with a 15-minute context: in-use re-check, `Execute`, `Verify`, History append.
+
+`internal/processguard` holds the rule evaluator and a Windows Toolhelp lister; `cacheInUseRules` in `cache_cleanup_service.go` maps provider IDs to rules. `ExecuteDeveloperProvider` (card path) applies the same blocking rules and now uses a 15-minute context. `cleanupMu` serializes card and batch cleanups (lock order: `cleanupMu`, `cacheMu`, `providerMu`); a batch run deletes the card plans of its items, and a card run drops a batch review that contains its provider. A batch item is always measured after it runs, even after a failure, and bytes it really freed are reported and recorded.
+
+New providers: `internal/providers/pip` and `internal/providers/golang` use `managedcache`; `internal/providers/nuget` is parameterized over four `locals` kinds and keeps the `nuget.http-cache` ID; `internal/providers/cargoregistry` and `internal/providers/sccache` are custom lifecycles over `common.RemoveExactDirectory`, which re-checks that the target is a regular directory directly below the expected parent and is not a link or reparse point. `internal/providers/providertest` holds the shared fake runner for provider tests.
 ## Persistence and privilege boundaries
 
 Measurements are stored as exact `uint64` byte values with a separate kind: `measured-logical`, `estimated-logical`, `measured-physical`, or `unavailable`. An observed total and an estimated reclaim are distinct fields, so a provider such as pnpm can truthfully show the store size without claiming those bytes are pruneable. Formatting into IEC units is a presentation concern only.

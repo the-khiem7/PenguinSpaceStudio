@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -14,17 +15,23 @@ import (
 	dockerinventory "github.com/the-khiem7/PenguinSpaceStudio/internal/dockerinventory"
 	"github.com/the-khiem7/PenguinSpaceStudio/internal/elevation"
 	"github.com/the-khiem7/PenguinSpaceStudio/internal/history"
+	"github.com/the-khiem7/PenguinSpaceStudio/internal/processguard"
 	projectinventory "github.com/the-khiem7/PenguinSpaceStudio/internal/projectinventory"
 	bunprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/bun"
 	cargoprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/cargo"
+	cargoregistry "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/cargoregistry"
 	"github.com/the-khiem7/PenguinSpaceStudio/internal/providers/common"
 	cypressprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/cypress"
+	goprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/golang"
 	gradleprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/gradle"
 	mavenprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/maven"
 	npmprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/npm"
 	nugetprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/nuget"
+	pipprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/pip"
 	playwrightprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/playwright"
 	pnpmprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/pnpm"
+	sccacheprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/sccache"
+	"github.com/the-khiem7/PenguinSpaceStudio/internal/providers/sizeonly"
 	uvprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/uv"
 	yarnprovider "github.com/the-khiem7/PenguinSpaceStudio/internal/providers/yarn"
 	appsettings "github.com/the-khiem7/PenguinSpaceStudio/internal/settings"
@@ -57,6 +64,12 @@ type AppService struct {
 	providerOrder   []string
 	providerPlans   map[string]issuedProviderPlan
 	workspaceRoot   string
+	processes       processguard.Lister
+	cacheMu         sync.Mutex
+	cleanupMu       sync.Mutex
+	cacheOrder      []string
+	cacheReview     *issuedCacheReview
+	sizeOnlyCaches  []sizeonly.Observer
 }
 
 func NewAppService() (*AppService, error) {
@@ -94,17 +107,25 @@ func NewAppService() (*AppService, error) {
 		wslInspector:    wslinventory.NewSystemInspector(),
 		projectInspect:  projectinventory.NewSystemInspector(),
 		providers: map[string]core.Provider{
-			bunprovider.ProviderID:        bunprovider.NewSystemProvider(),
-			cargoprovider.ProviderID:      cargoprovider.NewSystemProvider(),
-			cypressprovider.ProviderID:    cypressprovider.NewSystemProvider(),
-			gradleprovider.ProviderID:     gradleprovider.NewSystemProvider(),
-			mavenprovider.ProviderID:      mavenprovider.NewSystemProvider(),
-			nugetprovider.ProviderID:      nugetprovider.NewSystemProvider(),
-			npmprovider.ProviderID:        npmprovider.NewSystemProvider(),
-			playwrightprovider.ProviderID: playwrightprovider.NewSystemProvider(),
-			pnpmprovider.ProviderID:       pnpmprovider.NewSystemProvider(),
-			uvprovider.ProviderID:         uvprovider.NewSystemProvider(),
-			yarnprovider.ProviderID:       yarnprovider.NewSystemProvider(),
+			bunprovider.ProviderID:                 bunprovider.NewSystemProvider(),
+			cargoprovider.ProviderID:               cargoprovider.NewSystemProvider(),
+			cypressprovider.ProviderID:             cypressprovider.NewSystemProvider(),
+			gradleprovider.ProviderID:              gradleprovider.NewSystemProvider(),
+			mavenprovider.ProviderID:               mavenprovider.NewSystemProvider(),
+			nugetprovider.ProviderID:               nugetprovider.NewSystemProvider(),
+			npmprovider.ProviderID:                 npmprovider.NewSystemProvider(),
+			playwrightprovider.ProviderID:          playwrightprovider.NewSystemProvider(),
+			pnpmprovider.ProviderID:                pnpmprovider.NewSystemProvider(),
+			uvprovider.ProviderID:                  uvprovider.NewSystemProvider(),
+			yarnprovider.ProviderID:                yarnprovider.NewSystemProvider(),
+			pipprovider.ProviderID:                 pipprovider.NewSystemProvider(),
+			goprovider.BuildCacheProviderID:        goprovider.NewSystemBuildCacheProvider(),
+			goprovider.ModuleCacheProviderID:       goprovider.NewSystemModuleCacheProvider(),
+			nugetprovider.GlobalPackagesProviderID: nugetprovider.NewSystemLocalsProvider(nugetprovider.GlobalPackagesProviderID),
+			nugetprovider.TempProviderID:           nugetprovider.NewSystemLocalsProvider(nugetprovider.TempProviderID),
+			nugetprovider.PluginsCacheProviderID:   nugetprovider.NewSystemLocalsProvider(nugetprovider.PluginsCacheProviderID),
+			cargoregistry.ProviderID:               cargoregistry.NewSystemProvider(),
+			sccacheprovider.ProviderID:             sccacheprovider.NewSystemProvider(),
 		},
 		providerOrder: []string{
 			bunprovider.ProviderID,
@@ -113,6 +134,14 @@ func NewAppService() (*AppService, error) {
 			uvprovider.ProviderID,
 			yarnprovider.ProviderID,
 			nugetprovider.ProviderID,
+			nugetprovider.GlobalPackagesProviderID,
+			nugetprovider.TempProviderID,
+			nugetprovider.PluginsCacheProviderID,
+			pipprovider.ProviderID,
+			goprovider.BuildCacheProviderID,
+			goprovider.ModuleCacheProviderID,
+			cargoregistry.ProviderID,
+			sccacheprovider.ProviderID,
 			cypressprovider.ProviderID,
 			cargoprovider.ProviderID,
 			gradleprovider.ProviderID,
@@ -121,6 +150,15 @@ func NewAppService() (*AppService, error) {
 		},
 		providerPlans: make(map[string]issuedProviderPlan),
 		workspaceRoot: activeWorkspaceRoot,
+		processes:     processguard.SystemLister{},
+		cacheOrder: []string{
+			npmprovider.ProviderID, bunprovider.ProviderID, pnpmprovider.ProviderID, yarnprovider.ProviderID,
+			cargoregistry.ProviderID, sccacheprovider.ProviderID, uvprovider.ProviderID, pipprovider.ProviderID,
+			goprovider.BuildCacheProviderID, goprovider.ModuleCacheProviderID,
+			nugetprovider.ProviderID, nugetprovider.GlobalPackagesProviderID, nugetprovider.TempProviderID, nugetprovider.PluginsCacheProviderID,
+			cypressprovider.ProviderID,
+		},
+		sizeOnlyCaches: cacheSizeOnly(),
 	}, nil
 }
 
@@ -408,6 +446,18 @@ func (s *AppService) ExecuteDeveloperProvider(providerID string, confirmed bool)
 	if err != nil {
 		return core.ProviderCleanupOutcome{}, err
 	}
+	// Card and batch cleanups never run at the same time (lock order:
+	// cleanupMu, cacheMu, providerMu).
+	s.cleanupMu.Lock()
+	defer s.cleanupMu.Unlock()
+	s.cacheMu.Lock()
+	if s.cacheReview != nil {
+		if _, ok := s.cacheReview.plans[providerID]; ok {
+			// Its before-size is stale once this card runs; a new review is needed.
+			s.cacheReview = nil
+		}
+	}
+	s.cacheMu.Unlock()
 	s.providerMu.Lock()
 	issued := s.providerPlans[providerID]
 	delete(s.providerPlans, providerID)
@@ -425,8 +475,11 @@ func (s *AppService) ExecuteDeveloperProvider(providerID string, confirmed bool)
 	}
 	s.providerMu.Unlock()
 
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
+	if inUse := s.cacheInUse(ctx, providerID); inUse.Blocked {
+		return core.ProviderCleanupOutcome{}, fmt.Errorf("cleanup blocked: %s", strings.Join(inUse.Messages, " "))
+	}
 	execution, err := provider.Execute(ctx, issued.plan, true)
 	if err != nil {
 		return core.ProviderCleanupOutcome{}, err

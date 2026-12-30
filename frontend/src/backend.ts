@@ -334,6 +334,88 @@ export type WSLAwareness = {
   message: string;
 };
 
+export type CacheRisk = "Safe" | "Review" | "Danger";
+export type CacheRecoveryCost = "Instant" | "Download" | "Rebuild" | "State Loss";
+
+export type InUseState = {
+  checked: boolean;
+  blocked: boolean;
+  warning: boolean;
+  matches: Array<{ image: string; count: number }> | null;
+  messages: string[] | null;
+};
+
+export type CacheCandidate = {
+  providerId: string;
+  name: string;
+  status: ProviderAvailability["status"];
+  message: string;
+  version?: string;
+  locations: string[] | null;
+  observed: Measurement;
+  estimated: Measurement;
+  risk?: CacheRisk;
+  recoveryCost?: CacheRecoveryCost;
+  consequence?: string;
+  sizeOnly: boolean;
+  selectable: boolean;
+  inUse: InUseState;
+  planId?: string;
+};
+
+export type CacheReview = {
+  id: string;
+  createdAt: string;
+  candidates: CacheCandidate[] | null;
+  knownEstimate: Measurement;
+  unknownEstimateCount: number;
+};
+
+export type CacheItemStatus = "succeeded" | "skipped-in-use" | "failed";
+
+export type CacheItemOutcome = {
+  providerId: string;
+  name: string;
+  status: CacheItemStatus;
+  message: string;
+  before: Measurement;
+  after: Measurement;
+  freed: Measurement;
+  inUse: InUseState;
+  historyRecorded: boolean;
+  attempted: boolean;
+};
+
+export type CacheBatchOutcome = {
+  reviewId: string;
+  startedAt: string;
+  finishedAt: string;
+  items: CacheItemOutcome[] | null;
+  totalFreed: Measurement;
+  unmeasuredItems: number;
+  succeeded: number;
+  skipped: number;
+  failed: number;
+  volumes: Array<{ volume: string; before: Measurement; after: Measurement }> | null;
+};
+
+// IEC units with at most three significant digits. A kind outside the known
+// measurement kinds, or a value that is not a finite non-negative number,
+// renders "Unavailable" so an unknown size is never shown as 0.
+export function formatBytes(bytes: number, kind?: string) {
+  if (kind !== undefined && kind !== "measured-logical" && kind !== "estimated-logical" && kind !== "measured-physical") return "Unavailable";
+  if (!Number.isFinite(bytes) || bytes < 0) return "Unavailable";
+  if (bytes === 0) return "0 B";
+  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  return `${(bytes / 1024 ** exponent).toLocaleString(undefined, { maximumSignificantDigits: 3 })} ${units[exponent]}`;
+}
+
+export function formatMeasurement(measurement: Measurement | null | undefined) {
+  if (!measurement) return "Unavailable";
+  return formatBytes(measurement.bytes, measurement.kind);
+}
+
 export const backend = {
   dashboard: () => AppService.Dashboard(),
   runFixtureScenario: (): Promise<Scenario> => AppService.RunFixtureScenario() as Promise<Scenario>,
@@ -359,4 +441,7 @@ export const backend = {
     AppService.ExecuteProjectArtifactRemoval(planId, true) as Promise<ProjectArtifactRemovalOutcome>,
   inspectDeveloperProvider: (providerId: string): Promise<ProviderInspection> => AppService.InspectDeveloperProvider(providerId) as Promise<ProviderInspection>,
   executeDeveloperProvider: (providerId: string): Promise<ProviderCleanupOutcome> => AppService.ExecuteDeveloperProvider(providerId, true) as Promise<ProviderCleanupOutcome>,
+  reviewCacheCleanup: (): Promise<CacheReview> => AppService.ReviewCacheCleanup() as Promise<CacheReview>,
+  executeCacheCleanup: (reviewId: string, providerIds: string[], dangerConfirmed: boolean): Promise<CacheBatchOutcome> =>
+    AppService.ExecuteCacheCleanup(reviewId, providerIds, true, dangerConfirmed) as Promise<CacheBatchOutcome>,
 };

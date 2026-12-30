@@ -3,7 +3,7 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "useguide"
 status: "draft"
-updated: "2026-08-25"
+updated: "2026-12-31"
 code_ref: "uncommitted"
 ---
 
@@ -27,6 +27,19 @@ At launch, PenguinSpace performs bounded availability checks only; it does not m
 
 After a workspace root is approved, the application checks project markers before showing project provider cards. A root without `Cargo.toml`, Gradle root configuration, `pom.xml`, or `package.json` does not show the corresponding provider. A project built exclusively inside Docker can therefore have no Cargo card: host-provider discovery does not claim to inspect Cargo or build cache that exists only inside containers.
 
+## M7 clean developer caches
+
+The Developer Tools page opens with **Clean developer caches**. **Review caches** inspects every host cache (this can take tens of seconds) and shows one table: checkbox, name, size, what it frees, risk, recovery cost, and in-use state. **Frees** shows **Known after cleanup** for tools that decide what to remove themselves (uv, pnpm, Cypress, pip). Each row opens to show its folders, what happens, the tool version, and in-use messages. Nothing is selected for you.
+
+- A row whose cache a running process uses is **In use**: its checkbox is disabled with the reason, for example uv while any uv or uvx process runs, or sccache and the Cargo registry while cargo or rustc runs. Close those programs and review again. A **Possibly in use** row (for example gopls for the Go caches) can still be selected.
+- Gradle user caches and the Maven local repository are **Measured only**: their size is shown and they have no clean action, because neither tool has an official whole-cache clean command.
+- Tools that are not installed or need setup are in the collapsed **Not available on this PC** group.
+
+The summary bar shows how many items are selected, the total of their known sizes, and how many selected items are known only after cleanup; an unknown size is never counted as zero. **Clean selected** opens a review step that lists exactly those items and what happens to each. **Clean N caches** runs them one after another. A Danger item needs its own separate confirmation. Just before each item runs, the in-use check runs again; an item now in use is skipped, not forced.
+
+**Results** show, per item, Succeeded, Skipped (in use), or Failed with the reason, size before and after, and bytes freed, plus the total freed. These are logical bytes. **Drive free space** shows each drive before and after; it is physical free space and can include changes other programs made at the same time. Each succeeded item is recorded in History. **Review again** starts a new review; a review can run only once.
+
+The single provider cards stay below under **Inspect one tool**.
 ## M3.1 Docker awareness
 
 At launch and on **Refresh Docker**, PenguinSpace performs a bounded read-only daemon inspection. If the daemon is available, **Containers & WSL** shows separate cards for images, stopped containers, BuildKit cache, custom networks, and volumes. Each card distinguishes item-count availability from daemon-reported size and reclaimable-size availability. These values describe daemon storage, not project ownership or physical Windows disk reclaim.

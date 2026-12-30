@@ -122,12 +122,26 @@ func TestUvPruneRequiresConfirmationAndVerifiesActualDifference(t *testing.T) {
 }
 
 func TestUvRejectsOtherMinorMissingBinaryAndChangedPath(t *testing.T) {
-	unsupported, err := core.InspectProvider(context.Background(), NewProvider(&fakeRunner{executable: filepath.Join(t.TempDir(), "uv.exe"), version: "uv 0.11.9", cacheRoot: t.TempDir()}))
+	unsupported, err := core.InspectProvider(context.Background(), NewProvider(&fakeRunner{executable: filepath.Join(t.TempDir(), "uv.exe"), version: "uv 0.13.0", cacheRoot: t.TempDir()}))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !unsupported.Detection.Detected || unsupported.Detection.Supported || unsupported.Plan.ID != "" {
 		t.Fatalf("unexpected unsupported result: %#v", unsupported)
+	}
+	older, err := core.InspectProvider(context.Background(), NewProvider(&fakeRunner{executable: filepath.Join(t.TempDir(), "uv.exe"), version: "uv 0.10.9", cacheRoot: t.TempDir()}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if older.Detection.Supported {
+		t.Fatal("uv 0.10.x must stay unsupported")
+	}
+	widened, err := core.InspectProvider(context.Background(), NewProvider(&fakeRunner{executable: filepath.Join(t.TempDir(), "uv.exe"), version: "uv 0.11.6 (65950801c 2026-04-09 x86_64-pc-windows-msvc)", cacheRoot: t.TempDir()}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !widened.Detection.Supported || widened.Plan.ID == "" {
+		t.Fatalf("uv 0.11.x must be supported: %#v", widened)
 	}
 	missing, err := core.InspectProvider(context.Background(), NewProvider(&fakeRunner{lookErr: exec.ErrNotFound}))
 	if err != nil {

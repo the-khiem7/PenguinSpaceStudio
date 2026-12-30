@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { backend, ElevationProbeMode, type AppSettings, type DockerAwareness, type DockerNetworkRemovalOutcome, type DockerNetworkRemovalPlan, type DockerScopedResource, type ElevationStatus, type HistoryRecord, type Measurement, type MeasurementKind, type ProjectArtifactRemovalOutcome, type ProjectArtifactRemovalPlan, type ProjectDiscovery, type ProjectMeasurement, type ProjectSkipKind, type ProjectSkippedPath, type ProviderAvailability, type ProviderCleanupOutcome, type ProviderInspection, type TimeObservation, type Scenario, type WSLAwareness } from "./backend";
+import { backend, ElevationProbeMode, formatBytes, type AppSettings, type DockerAwareness, type DockerNetworkRemovalOutcome, type DockerNetworkRemovalPlan, type DockerScopedResource, type ElevationStatus, type HistoryRecord, type Measurement, type MeasurementKind, type ProjectArtifactRemovalOutcome, type ProjectArtifactRemovalPlan, type ProjectDiscovery, type ProjectMeasurement, type ProjectSkipKind, type ProjectSkippedPath, type ProviderAvailability, type ProviderCleanupOutcome, type ProviderInspection, type TimeObservation, type Scenario, type WSLAwareness } from "./backend";
 import ProviderCard from "./components/ProviderCard.vue";
+import CacheCleanupPanel from "./components/CacheCleanupPanel.vue";
 
 type ProviderDefinition = {
   id: string;
@@ -317,6 +318,10 @@ async function rememberProviderCleanup(providerID: string, inspection: ProviderI
   await refreshHistory();
 }
 
+async function handleCacheBatchCleaned() {
+  await refreshHistory();
+}
+
 async function refreshDeveloperProviders() {
   discoveryLoading.value = true;
   discoveryError.value = "";
@@ -629,15 +634,6 @@ async function executeDockerNetworkRemoval() {
   } finally {
     dockerNetworkRemoving.value = false;
   }
-}
-
-function formatBytes(bytes: number, kind?: string) {
-  if (kind !== undefined && kind !== "measured-logical" && kind !== "estimated-logical" && kind !== "measured-physical") return "Unavailable";
-  if (!Number.isFinite(bytes) || bytes < 0) return "Unavailable";
-  if (bytes === 0) return "0 B";
-  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
-  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / 1024 ** exponent).toLocaleString(undefined, { maximumSignificantDigits: 3 })} ${units[exponent]}`;
 }
 
 function formatObservedMeasurement(measurement: Measurement, expectedKind: MeasurementKind, evidenceAvailable = true) {
@@ -1284,6 +1280,13 @@ function availabilityMessage(providerID: string) {
           <div>
             <p class="eyebrow">Developer tools</p>
             <h1 id="developer-tools-title" tabindex="-1">Available caches</h1>
+            <p class="muted">Review and clean several developer caches at once, or inspect one tool at a time below.</p>
+          </div>
+        </div>
+        <CacheCleanupPanel @cleaned="handleCacheBatchCleaned" />
+        <div class="provider-category-heading provider-subheading">
+          <div>
+            <h2 id="developer-tools-single-title">Inspect one tool</h2>
             <p class="muted">Discovery checks provider availability only. Storage is measured only after Inspect.</p>
           </div>
           <button class="secondary" :disabled="discoveryLoading" @click="refreshDeveloperProviders">{{ discoveryLoading ? "Checking…" : "Refresh detected tools" }}</button>

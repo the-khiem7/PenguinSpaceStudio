@@ -3,7 +3,7 @@ baseline_schema: "2.0"
 pack: "penguin-space"
 document: "roadmap"
 status: "active"
-updated: "2026-09-06"
+updated: "2026-12-31"
 code_ref: "uncommitted"
 ---
 
@@ -221,6 +221,42 @@ Only after H.1–H.4 pass, switch contributor instructions and runbooks to `wail
 
 **Exact side-phase continuation:** resolve the portable-artifact version conflict before building: `out/penguinspace-v0.1.11.exe` exists while `build/config.yml` and `frontend/package.json` still state `0.1.10`. Do not overwrite it; obtain the next aligned semantic version, update all active version surfaces, then run `.\.tools\bin\wails3.exe task windows:portable` and directly launch the resulting executable. Separately observe one real frontend edit-to-HMR cycle and one Go edit-to-native-relaunch cycle under `.\.tools\bin\wails3.exe task dev`; retain those observations as runtime evidence.
 
+## Milestone 7 — Developer cache cleanup from the app
+
+**Owner goal (2026-12-31):** the owner cleans developer caches on this PC from PenguinSpace instead of asking a bot. **Priority:** before M5.7 (owner decision D2). **Decisions:** D1–D9 in [the M7 decision record](penguin-space.hallucination.md#m7-developer-cache-cleanup-decision-record-2026-12-31).
+
+**Scope:** tool-native cleanup where an official command exists (npm, Bun, pnpm, Yarn Classic, uv prune, pip purge, `go clean -cache`, `go clean -modcache`, four `dotnet nuget locals` kinds, Cypress prune); owner-approved exact-path fallbacks for Cargo `registry/cache` + `registry/src` and sccache contents after `--stop-server`; Gradle user caches and the Maven local repository size only. One multi-select review with per-item bytes freed and a total, an in-use guard, and results with bytes actually freed. The safety model is unchanged: review before removal, exact targets, Safe/Review/Danger, Danger never preselected.
+
+### M7.0 — Research — complete
+
+Official commands were checked against the installed versions (npm 11.8.0, Cargo 1.100.1, sccache 0.21.0, uv 0.11.6, pip 26.0.1, Go 1.26.1, .NET SDK 10.0.103, pnpm 11.3.0). Findings and their effect are in the decision record.
+
+### M7.1 — In-use guard — implemented
+
+`internal/processguard` evaluates per-provider rules from Toolhelp image names only, at review and again before each item. Blocking: uv/uvx for uv; cargo/rustc for sccache and Cargo registry; go for both Go caches; dotnet/MSBuild/VBCSCompiler for NuGet global packages; pip, pnpm, yarn, cypress for their own caches. Warning only: gopls, rust-analyzer, bun, and dotnet/MSBuild for the other NuGet kinds. An unreadable process list blocks.
+
+### M7.2 — New providers — implemented
+
+`pip.cache`, `go.build-cache`, `go.module-cache`, `nuget.global-packages`, `nuget.temp`, `nuget.plugins-cache`, `cargo.registry`, and `sccache.local-cache`; uv widened to 0.11.x; `internal/providers/sizeonly` for Gradle and Maven. They are reached through the multi-select review; the card path (`ExecuteDeveloperProvider`) applies the same in-use blocking rules for the existing cards.
+
+### M7.3 — Multi-select review — implemented; Windows UI not yet seen
+
+`AppService.ReviewCacheCleanup` issues one review of all host caches with in-use state, known-estimate total, and unknown-estimate count. `AppService.ExecuteCacheCleanup(reviewID, providerIDs, confirmed, dangerConfirmed)` validates the selection against that review, consumes it, and runs items one by one.
+
+### M7.4 — Results — implemented; Windows UI not yet seen
+
+Each item reports succeeded / skipped-in-use / failed, before, after, freed (logical), and whether History recorded it. The batch reports total freed, counts, and per-volume free space before and after as physical values that can include other programs' changes.
+
+### M7.5 — Verification — fixture evidence complete; Windows build pending
+
+Unit fixtures and the real-tool fixture run are recorded in the decision record. Native `wails3 task verify` passes with 24 methods, 13 enums, 48 models. `CacheCleanupPanel.vue` sits at the top of Developer Tools; native verify passed with it, but it has not been rendered or used on Windows. Next: `out/penguinspace-v0.2.0.exe`.
+
+### M7.6 — Acceptance — pending
+
+In a Computer Use slot the owner grants: run the app against a fixture profile (tools redirected by environment variables). Then real cleans one item at a time, each only after the owner's yes with what it frees and how to undo it.
+
+**Exit criteria:** every provider's official command confirmed for the installed version and fixture-proven to remove only its target; per-item bytes and a correct total with unknowns never counted as zero; Danger never preselected; uv blocked while uvx runs and sccache/Cargo blocked while a build runs, at review and at run time; results with bytes actually freed, skipped, and failed items, recorded in History; native verify passes; versioned exe built; fixture-profile UI run passes in a granted slot; pack updated in the same commit as the code.
+
 ## Milestone 6 — Production hardening
 
 **Depends on:** Milestones 1–5.
@@ -244,7 +280,9 @@ Cover failure recovery, locked files, permission failures, malformed output, par
 
 ## Exact next action
 
-Restore native Computer Use attachment after restarting the Codex/plugin host, then run M5.7 compact and native-lifecycle acceptance against `out/penguinspace-v0.1.10.exe`: manually resize to 1008×700 and 720×600; inspect all six pages for clipping and focus; then deliberately save background mode in a disposable acceptance profile and verify close-to-tray, tray Show/Hide/Quit, autostart on/off, and hidden `--background` launch. Do not automate or infer registry/state-changing acceptance without explicit operator intent. After restoring the original preferences, run one disposable reviewed cleanup to prove result-to-History continuity and record installed-WSL observation-only evidence. Notifications stay deferred until a real background event exists.
+**Current (2026-12-31):** build `out/penguinspace-v0.2.0.exe`, then M7.6 acceptance in an owner-granted Computer Use slot: fixture profile first, then real cleans one item at a time with the owner's yes. M5.7 follows M7 (owner decision D2) and needs a new build because `v0.1.10` was deleted on owner instruction.
+
+**Previous M5.7 action (deferred):** restore native Computer Use attachment after restarting the Codex/plugin host, then run M5.7 compact and native-lifecycle acceptance against `out/penguinspace-v0.1.10.exe`: manually resize to 1008×700 and 720×600; inspect all six pages for clipping and focus; then deliberately save background mode in a disposable acceptance profile and verify close-to-tray, tray Show/Hide/Quit, autostart on/off, and hidden `--background` launch. Do not automate or infer registry/state-changing acceptance without explicit operator intent. After restoring the original preferences, run one disposable reviewed cleanup to prove result-to-History continuity and record installed-WSL observation-only evidence. Notifications stay deferred until a real background event exists.
 
 ## Save checkpoint — 2026-08-13
 

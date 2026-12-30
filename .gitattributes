@@ -1,0 +1,2 @@
+# Go sources stay LF on checkout so gofmt -l passes on hosts with core.autocrlf=true.
+*.go text eol=lf
