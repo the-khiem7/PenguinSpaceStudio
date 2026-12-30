@@ -145,7 +145,8 @@ func (s *Store) List(ctx context.Context, limit int) ([]core.HistoryRecord, erro
 	}
 	defer rows.Close()
 
-	var records []core.HistoryRecord
+	// Non-nil so an empty history crosses the Wails binding as [] rather than null.
+	records := []core.HistoryRecord{}
 	for rows.Next() {
 		var record core.HistoryRecord
 		var reclaimedKind, createdAt string

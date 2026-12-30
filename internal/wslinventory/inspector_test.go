@@ -345,3 +345,10 @@ func TestInspectRejectsDuplicateVerboseIdentityAndSkipsVHDX(t *testing.T) {
 		t.Fatalf("missing verbose ambiguity warning: %#v", report.Warnings)
 	}
 }
+
+func TestInspectWithoutWSLReturnsEmptyDistributionList(t *testing.T) {
+	report := NewInspector(&fakeRunner{lookPathErr: os.ErrNotExist}, fakeRegistrationSource{}, &fakeAllocationSource{}).Inspect(context.Background())
+	if report.Distributions == nil {
+		t.Fatal("distributions must be [] so the UI never receives null")
+	}
+}

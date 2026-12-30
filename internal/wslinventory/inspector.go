@@ -51,7 +51,8 @@ func NewInspector(runner common.RawCommandRunner, registrations RegistrationSour
 }
 
 func (i *Inspector) Inspect(ctx context.Context) core.WSLAwareness {
-	report := core.WSLAwareness{InspectedAt: nowUTC()}
+	// Non-nil so a report without distributions crosses the binding as [] not null.
+	report := core.WSLAwareness{InspectedAt: nowUTC(), Distributions: []core.WSLDistribution{}}
 	executable, err := i.runner.LookPath("wsl.exe")
 	if err != nil {
 		if errors.Is(err, exec.ErrNotFound) || errors.Is(err, os.ErrNotExist) {

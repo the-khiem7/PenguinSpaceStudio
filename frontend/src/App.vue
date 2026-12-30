@@ -296,7 +296,7 @@ async function refreshHistory() {
   historyLoading.value = true;
   historyError.value = "";
   try {
-    historyRecords.value = await backend.recentHistory() as HistoryRecord[];
+    historyRecords.value = ((await backend.recentHistory()) ?? []) as HistoryRecord[];
   } catch (cause) {
     historyError.value = `History could not be loaded: ${String(cause)}`;
   } finally {
@@ -309,8 +309,9 @@ function rememberProviderInspection(providerID: string, inspection: ProviderInsp
 }
 
 async function handleProviderInspection(providerID: string, inspection: ProviderInspection) {
+  // Do not re-run discovery here: while it runs the card list is replaced by a
+  // loading line, which unmounts every card and drops the inspection it shows.
   rememberProviderInspection(providerID, inspection);
-  await refreshDeveloperProviders();
 }
 
 async function rememberProviderCleanup(providerID: string, inspection: ProviderInspection, _outcome: ProviderCleanupOutcome) {
@@ -326,7 +327,7 @@ async function refreshDeveloperProviders() {
   discoveryLoading.value = true;
   discoveryError.value = "";
   try {
-    providerAvailability.value = await backend.discoverDeveloperProviders();
+    providerAvailability.value = (await backend.discoverDeveloperProviders()) ?? [];
   } catch (cause) {
     discoveryError.value = `Developer tool discovery failed: ${String(cause)}`;
   } finally {

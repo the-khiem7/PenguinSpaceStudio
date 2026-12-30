@@ -128,3 +128,18 @@ func TestStoreRejectsFutureSchemaWithoutDowngrade(t *testing.T) {
 		t.Fatalf("schema version changed to %d, want 99", version)
 	}
 }
+
+func TestListEmptyHistoryIsNonNil(t *testing.T) {
+	store, err := Open(filepath.Join(t.TempDir(), "empty.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	records, err := store.List(context.Background(), 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if records == nil {
+		t.Fatal("an empty history must be [] so the UI never receives null")
+	}
+}
