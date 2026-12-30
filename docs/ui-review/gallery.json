@@ -1,0 +1,1635 @@
+{
+  "title": "PenguinSpace UI gallery",
+  "lede": "Every page and reachable state of the PenguinSpace frontend as it renders today, with the Wails backend replaced by fixed mock data, in light and dark, at 1440 x 900 and compact sizes. Last section: the proposed M7 developer-cache screens.",
+  "base": "http://gallery.invalid",
+  "regenerate": [
+    "Throwaway harness (not committed): vite build of frontend/ with src/backend.ts resolved to a mock; shoot.py patched to answer http://gallery.invalid from that build (no server)",
+    "uvx --from playwright --with pillow python -I <frontdoor-ui-gallery>/scripts/shoot.py render docs/ui-review/gallery.json"
+  ],
+  "storageKey": "penguinspace-ui-gallery",
+  "scale": 1,
+  "quality": 64,
+  "defaults": {
+    "clock": "2026-08-20T10:30:00",
+    "settle": 1500
+  },
+  "views": {
+    "home": {
+      "title": "Home",
+      "short": "Home",
+      "source": "frontend/src/App.vue",
+      "opens": "First page after launch; sidebar Home.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "developer-tools": {
+      "title": "Developer Tools",
+      "short": "Dev tools",
+      "source": "frontend/src/App.vue",
+      "opens": "Sidebar Developer Tools. Cards are frontend/src/components/ProviderCard.vue.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "containers": {
+      "title": "Containers & WSL",
+      "short": "Containers",
+      "source": "frontend/src/App.vue",
+      "opens": "Sidebar Containers & WSL, or View WSL on Home.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "projects": {
+      "title": "Projects",
+      "short": "Projects",
+      "source": "frontend/src/App.vue",
+      "opens": "Sidebar Projects.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "history": {
+      "title": "History",
+      "short": "History",
+      "source": "frontend/src/App.vue",
+      "opens": "Sidebar History.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "settings": {
+      "title": "Settings",
+      "short": "Settings",
+      "source": "frontend/src/App.vue",
+      "opens": "Sidebar Settings, or Open Settings on Projects.",
+      "size": [
+        1440,
+        900
+      ],
+      "url": "/"
+    },
+    "m7": {
+      "title": "M7 proposal (design mock, not the app)",
+      "short": "M7 proposal",
+      "source": "proposal/m7-developer-caches.html",
+      "opens": "Proposed replacement for Developer Tools in M7.",
+      "url": "/__proposal/m7-developer-caches.html",
+      "settle": 400,
+      "size": [
+        1440,
+        900
+      ]
+    }
+  },
+  "states": [
+    {
+      "id": "home-connecting",
+      "view": "home",
+      "state": "connecting",
+      "title": "Connecting",
+      "how": "The first frame while the Dashboard call is still pending.",
+      "note": "Settings have not loaded, so no data-theme is set and the light shot is dark too; the sidebar footer reads Connecting to the local service."
+    },
+    {
+      "id": "home-loading",
+      "view": "home",
+      "state": "loading",
+      "title": "Checking developer tools",
+      "how": "Launch, while developer tool discovery is still running."
+    },
+    {
+      "id": "home-first-run",
+      "view": "home",
+      "state": "first-run",
+      "title": "First run",
+      "how": "No workspace root, no history, Docker and WSL not installed."
+    },
+    {
+      "id": "home-typical",
+      "view": "home",
+      "state": "typical",
+      "title": "Typical launch",
+      "how": "Launch with a workspace root, Docker, WSL and history, before anything is inspected.",
+      "crop": "full",
+      "note": "In light theme the Backend-owned execution status and the empty-state text are rgb(181,195,213) on a near-white surface; the VHDX boundary note stays a dark block."
+    },
+    {
+      "id": "home-filled",
+      "view": "home",
+      "state": "typical",
+      "title": "After inspections",
+      "how": "Four providers inspected and one project measured, then back to Home.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect npm cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect uv cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect NuGet HTTP cache",
+          "wait": 600
+        },
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 600
+        },
+        {
+          "click": "Home",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "home-filled-1008",
+      "view": "home",
+      "state": "typical",
+      "title": "After inspections, 1008 x 700",
+      "how": "Same as After inspections in a compact window.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect npm cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect uv cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect NuGet HTTP cache",
+          "wait": 600
+        },
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 600
+        },
+        {
+          "click": "Home",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "home-filled-720",
+      "view": "home",
+      "state": "typical",
+      "title": "After inspections, 720 x 600",
+      "how": "Same as After inspections in a narrow window.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect npm cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect uv cache",
+          "wait": 600
+        },
+        {
+          "click": "Inspect NuGet HTTP cache",
+          "wait": 600
+        },
+        {
+          "click": "Home",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        720,
+        600
+      ],
+      "note": "Below 760 px the sidebar collapses to icons, but the brand mark becomes a thin pill and the filter field shows only Prc of its placeholder."
+    },
+    {
+      "id": "dev-typical",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Detected tools",
+      "how": "Five available providers, one needing configuration, the rest unavailable.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full",
+      "note": "Every card carries an M2 PROVIDER SLICE eyebrow and its own accent-coloured primary button. In light theme the pnpm notice title is rgb(16,24,40) on rgb(24,43,49), so it is unreadable."
+    },
+    {
+      "id": "dev-loading",
+      "view": "developer-tools",
+      "state": "loading",
+      "title": "Checking tools",
+      "how": "Discovery still running.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "dev-inspect-real",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "After Inspect, unpatched",
+      "how": "Inspect Bun cache pressed and both calls returned, on the real page.",
+      "note": "Identical to Detected tools: the inspection result is never painted. ProviderCard emits inspected, App.vue immediately re-runs discovery, and the v-else-if discoveryLoading branch unmounts every card; the remounted card has no inspection. The size appears only on Home.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 900
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "dev-inspect-refresh",
+      "view": "developer-tools",
+      "state": "dev-refresh-hang",
+      "title": "After Inspect, refresh in flight",
+      "how": "Inspect Bun cache returned; the follow-up provider refresh is still running.",
+      "note": "All provider cards are replaced by one line of text while discovery re-runs.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-inspecting",
+      "view": "developer-tools",
+      "state": "dev-inspecting",
+      "title": "Inspecting Bun",
+      "how": "Inspect Bun cache pressed; the call has not returned.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        }
+      ],
+      "note": "The busy label reads Inspecting. with a full stop instead of an ellipsis."
+    },
+    {
+      "id": "dev-inspected",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Bun inspected",
+      "how": "Inspect Bun cache returned a measured size and a Safe plan. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "dev-review",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Bun cleanup confirmation",
+      "how": "Review Bun cleanup pressed after inspection. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Review Bun cleanup",
+          "wait": 600
+        }
+      ],
+      "crop": "full",
+      "note": "The confirmation repeats the consequence text already shown in Reviewable plan; Confirm and clear uses the same accent as every Inspect button."
+    },
+    {
+      "id": "dev-cleaning",
+      "view": "developer-tools",
+      "state": "dev-cleaning",
+      "title": "Bun cleanup running",
+      "how": "Confirm and clear pressed; the cleanup call has not returned. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Review Bun cleanup",
+          "wait": 600
+        },
+        {
+          "click": "Confirm and clear",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-cleaned",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Bun cleanup verified",
+      "how": "Cleanup returned and the cache was inspected again. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Review Bun cleanup",
+          "wait": 600
+        },
+        {
+          "click": "Confirm and clear",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "id": "dev-cleanup-failed",
+      "view": "developer-tools",
+      "state": "dev-cleanup-failed",
+      "title": "Bun cleanup failed",
+      "how": "The backend rejected cleanup because the cache path changed after review. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        },
+        {
+          "click": "Review Bun cleanup",
+          "wait": 600
+        },
+        {
+          "click": "Confirm and clear",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-inspect-failed",
+      "view": "developer-tools",
+      "state": "dev-inspect-failed",
+      "title": "npm inspection failed",
+      "how": "Measuring the npm cache failed with Access is denied.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect npm cache",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-uv-no-estimate",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "uv inspected, no estimate",
+      "how": "uv reports a cache size but no reclaim estimate. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect uv cache",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-unsupported",
+      "view": "developer-tools",
+      "state": "dev-unsupported",
+      "title": "npm version unsupported",
+      "how": "Inspection of an unsupported npm major returns no item and no plan. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect npm cache",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "dev-unavailable-open",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Unavailable tools expanded",
+      "how": "The Unavailable on this machine disclosure opened.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "selector": ".unavailable-providers summary",
+          "label": "open Unavailable on this machine",
+          "wait": 400
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "dev-empty",
+      "view": "developer-tools",
+      "state": "dev-empty",
+      "title": "No tool ready",
+      "how": "No provider is available on this host.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "dev-filter-empty",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Filter matches nothing",
+      "how": "A filter text that matches no provider.",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "fill": "Filter current lists",
+          "value": "gradle",
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "dev-inspected-1008",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Bun inspected, 1008 x 700",
+      "how": "Bun inspected in a compact window. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "dev-inspected-720",
+      "view": "developer-tools",
+      "state": "typical",
+      "title": "Bun inspected, 720 x 600",
+      "how": "Bun inspected in a narrow window. Harness-patched: the card is kept mounted during the provider refresh, because the unpatched page never paints this result.",
+      "url": "/?keepcards=1",
+      "actions": [
+        {
+          "click": "Developer Tools",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Inspect Bun cache",
+          "wait": 600
+        }
+      ],
+      "size": [
+        720,
+        600
+      ],
+      "note": "At 720 px the three result tiles stack, so one inspected card fills the window."
+    },
+    {
+      "id": "containers-typical",
+      "view": "containers",
+      "state": "typical",
+      "title": "Docker and WSL available",
+      "how": "Daemon reachable, complete ownership snapshot, three WSL distributions.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full",
+      "note": "In light theme the item counts and sizes in the resource tiles and the WSL distribution names are rgb(244,247,251) on white; ownership groups, metric tiles and VHDX paths stay dark blocks."
+    },
+    {
+      "id": "containers-loading",
+      "view": "containers",
+      "state": "docker-loading",
+      "title": "Inspecting Docker",
+      "how": "Docker awareness still running at launch.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "containers-docker-unreachable",
+      "view": "containers",
+      "state": "docker-unreachable",
+      "title": "Docker daemon not running",
+      "how": "Docker CLI found but Docker Desktop is stopped.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "containers-first-run",
+      "view": "containers",
+      "state": "first-run",
+      "title": "Docker and WSL not installed",
+      "how": "Neither the Docker CLI nor WSL is present.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "containers-incomplete",
+      "view": "containers",
+      "state": "docker-incomplete",
+      "title": "Ownership snapshot incomplete",
+      "how": "Some inspect calls failed; warnings are listed.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "containers-network-review",
+      "view": "containers",
+      "state": "typical",
+      "title": "Network removal review",
+      "how": "Review exact removal pressed on the unattached shop-api_default network.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Review exact removal",
+          "wait": 700
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "containers-network-removed",
+      "view": "containers",
+      "state": "typical",
+      "title": "Network removal verified",
+      "how": "Removal confirmed and verified absent.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Review exact removal",
+          "wait": 700
+        },
+        {
+          "click": "Confirm exact network removal",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "id": "containers-network-failed",
+      "view": "containers",
+      "state": "network-failed",
+      "title": "Network removal failed",
+      "how": "The removal command returned an error from the daemon.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Review exact removal",
+          "wait": 700
+        },
+        {
+          "click": "Confirm exact network removal",
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "id": "containers-wsl-empty",
+      "view": "containers",
+      "state": "wsl-empty",
+      "title": "WSL without distributions",
+      "how": "WSL installed with no registered distribution; Docker stopped.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "containers-typical-1008",
+      "view": "containers",
+      "state": "typical",
+      "title": "Docker and WSL, 1008 x 700",
+      "how": "Containers page in a compact window.",
+      "actions": [
+        {
+          "click": "Containers & WSL",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "projects-no-root",
+      "view": "projects",
+      "state": "first-run",
+      "title": "No workspace root",
+      "how": "No approved workspace root yet.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "projects-not-refreshed",
+      "view": "projects",
+      "state": "typical",
+      "title": "Root set, nothing listed",
+      "how": "A root is approved, but the page was opened without pressing Refresh projects.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "note": "With an approved root the page shows only its heading until Refresh projects is pressed: discovery is not run on mount or on navigation."
+    },
+    {
+      "id": "projects-loading",
+      "view": "projects",
+      "state": "projects-loading",
+      "title": "Discovering projects",
+      "how": "Refresh projects pressed; discovery has not returned.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "projects-list",
+      "view": "projects",
+      "state": "typical",
+      "title": "Project list",
+      "how": "Six marker-backed projects below the root.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        }
+      ],
+      "crop": "full",
+      "note": "In light theme every project name (h3) is rgb(244,247,251) on white and cannot be read."
+    },
+    {
+      "id": "projects-empty",
+      "view": "projects",
+      "state": "projects-empty",
+      "title": "No projects found",
+      "how": "Complete discovery with no project.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "projects-incomplete",
+      "view": "projects",
+      "state": "projects-incomplete",
+      "title": "Incomplete snapshot",
+      "how": "Discovery hit a depth bound and an unreadable folder; skipped list opened.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "selector": ".project-skipped summary",
+          "label": "open Recorded and not traversed",
+          "wait": 400
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "projects-error",
+      "view": "projects",
+      "state": "projects-error",
+      "title": "Discovery rejected",
+      "how": "The backend refused discovery because no root is approved on its side.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "projects-detail",
+      "view": "projects",
+      "state": "typical",
+      "title": "Project detail",
+      "how": "View details on shop-web.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        }
+      ],
+      "crop": "full",
+      "note": "The page ends with No project cleanup path and a boundary saying deletion is unavailable, while every artifact row offers Review removal. Size reads Unavailable until Measure is pressed, and the result appears far below the button."
+    },
+    {
+      "id": "projects-measuring",
+      "view": "projects",
+      "state": "measure-running",
+      "title": "Measuring",
+      "how": "Measure logical bytes pressed; the call has not returned.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "projects-measured",
+      "view": "projects",
+      "state": "typical",
+      "title": "Measured, full count",
+      "how": "Measurement returned a complete count.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 900
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "projects-measured-partial",
+      "view": "projects",
+      "state": "measure-partial",
+      "title": "Measured, partial",
+      "how": "Two paths were skipped for safety (a reparse point and a locked file).",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 900
+        },
+        {
+          "selector": "#project-measurement-title",
+          "label": "scroll to the result",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-measured-excluded",
+      "view": "projects",
+      "state": "measure-excluded",
+      "title": "Measured with exclusions",
+      "how": "Two exclusion rules sent; one matched.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 900
+        },
+        {
+          "selector": "#project-measurement-title",
+          "label": "scroll to the result",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-measured-cancelled",
+      "view": "projects",
+      "state": "measure-cancelled",
+      "title": "Measurement cancelled",
+      "how": "The measurement returned a cancelled partial count.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 900
+        },
+        {
+          "selector": "#project-measurement-title",
+          "label": "scroll to the result",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-measure-failed",
+      "view": "projects",
+      "state": "measure-failed",
+      "title": "Measurement failed",
+      "how": "The backend could not confirm the project because discovery was incomplete.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Measure logical bytes",
+          "wait": 900
+        },
+        {
+          "selector": "#project-detail-panel .error",
+          "label": "scroll to the error",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-removal-review",
+      "view": "projects",
+      "state": "typical",
+      "title": "Removal review",
+      "how": "Review removal pressed on node_modules.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Review removal",
+          "wait": 700,
+          "nth": 0
+        },
+        {
+          "selector": "#removal-review-title",
+          "label": "scroll to the review",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-removal-done",
+      "view": "projects",
+      "state": "typical",
+      "title": "Removal verified",
+      "how": "Removal confirmed; the artifact is verified absent.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Review removal",
+          "wait": 700,
+          "nth": 0
+        },
+        {
+          "click": "Confirm exact removal",
+          "wait": 1000
+        },
+        {
+          "selector": ".removal-outcome",
+          "label": "scroll to the outcome",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-removal-failed",
+      "view": "projects",
+      "state": "removal-failed",
+      "title": "Removal failed, file in use",
+      "how": "Filesystem removal returned an error for a locked file.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        },
+        {
+          "click": "Review removal",
+          "wait": 700,
+          "nth": 0
+        },
+        {
+          "click": "Confirm exact removal",
+          "wait": 1000
+        },
+        {
+          "selector": ".removal-outcome",
+          "label": "scroll to the outcome",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "projects-detail-1008",
+      "view": "projects",
+      "state": "typical",
+      "title": "Project detail, 1008 x 700",
+      "how": "Project detail in a compact window.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "projects-detail-720",
+      "view": "projects",
+      "state": "typical",
+      "title": "Project detail, 720 x 600",
+      "how": "Project detail in a narrow window.",
+      "actions": [
+        {
+          "click": "Projects",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Refresh projects",
+          "wait": 600
+        },
+        {
+          "click": "View details",
+          "wait": 900,
+          "nth": 0
+        }
+      ],
+      "size": [
+        720,
+        600
+      ]
+    },
+    {
+      "id": "history-filled",
+      "view": "history",
+      "state": "typical",
+      "title": "History with records",
+      "how": "Six recorded outcomes.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "note": "Provider column shows raw ids (project.artifact-removal, docker.network) and the Measurement column raw kinds (measured-logical); dates use the locale default with seconds."
+    },
+    {
+      "id": "history-empty",
+      "view": "history",
+      "state": "history-empty",
+      "title": "No history",
+      "how": "No cleanup recorded yet.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "history-loading",
+      "view": "history",
+      "state": "history-loading",
+      "title": "Reading history",
+      "how": "The history call has not returned.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "history-error",
+      "view": "history",
+      "state": "history-error",
+      "title": "History failed",
+      "how": "SQLite was busy.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "history-filled-1008",
+      "view": "history",
+      "state": "typical",
+      "title": "History, 1008 x 700",
+      "how": "History in a compact window.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "history-filled-720",
+      "view": "history",
+      "state": "typical",
+      "title": "History, 720 x 600",
+      "how": "History in a narrow window.",
+      "actions": [
+        {
+          "click": "History",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        720,
+        600
+      ]
+    },
+    {
+      "id": "settings-typical",
+      "view": "settings",
+      "state": "typical",
+      "title": "Settings",
+      "how": "Saved settings with a workspace root and one exclusion.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "crop": "full",
+      "note": "Settings is one long panel with its own Save button; nothing marks unsaved changes, and the theme applies only after Save."
+    },
+    {
+      "id": "settings-no-root",
+      "view": "settings",
+      "state": "settings-no-root",
+      "title": "Settings, first run",
+      "how": "No workspace root approved.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "settings-saving",
+      "view": "settings",
+      "state": "settings-saving",
+      "title": "Saving",
+      "how": "Save settings pressed; the call has not returned.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Save settings",
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "settings-saved",
+      "view": "settings",
+      "state": "typical",
+      "title": "Saved",
+      "how": "Save settings returned.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "click": "Save settings",
+          "wait": 1000
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "settings-save-error",
+      "view": "settings",
+      "state": "settings-save-error",
+      "title": "Save rejected",
+      "how": "The backend rejected a workspace root that does not exist.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "selector": "input[placeholder='Absolute project path']",
+          "value": "D:\\work\\missing",
+          "label": "type D:\\work\\missing as the workspace root",
+          "wait": 200
+        },
+        {
+          "click": "Save settings",
+          "wait": 600
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "settings-advanced",
+      "view": "settings",
+      "state": "typical",
+      "title": "Advanced diagnostics open",
+      "how": "The Advanced diagnostics disclosure opened.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        },
+        {
+          "selector": ".advanced-diagnostics summary",
+          "label": "open Advanced diagnostics",
+          "wait": 400
+        }
+      ],
+      "crop": "full"
+    },
+    {
+      "id": "settings-1008",
+      "view": "settings",
+      "state": "typical",
+      "title": "Settings, 1008 x 700",
+      "how": "Settings in a compact window.",
+      "actions": [
+        {
+          "click": "Settings",
+          "within": "nav",
+          "wait": 500
+        }
+      ],
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "m7-select",
+      "view": "m7",
+      "state": "select",
+      "title": "M7: choose caches",
+      "how": "Proposed multi-select list with risk, recovery cost, in-use rows and a running total.",
+      "note": "Design mock with fake data, rendered from docs/ui-review/proposal/m7-developer-caches.html."
+    },
+    {
+      "id": "m7-select-full",
+      "view": "m7",
+      "state": "select",
+      "title": "M7: choose caches, whole list",
+      "how": "The full proposed list, grown until nothing scrolls.",
+      "crop": "full",
+      "scroller": ".scroll"
+    },
+    {
+      "id": "m7-confirm",
+      "view": "m7",
+      "state": "confirm",
+      "title": "M7: confirm",
+      "how": "Proposed confirmation dialog listing exactly what will be cleaned."
+    },
+    {
+      "id": "m7-results",
+      "view": "m7",
+      "state": "results",
+      "title": "M7: results",
+      "how": "Proposed results: bytes freed per cache and in total, plus skipped and failed caches."
+    },
+    {
+      "id": "m7-select-1008",
+      "view": "m7",
+      "state": "select",
+      "title": "M7: choose caches, 1008 x 700",
+      "how": "Proposed list in a compact window; the navigation pane collapses to icons.",
+      "size": [
+        1008,
+        700
+      ]
+    },
+    {
+      "id": "m7-results-1008",
+      "view": "m7",
+      "state": "results",
+      "title": "M7: results, 1008 x 700",
+      "how": "Proposed results in a compact window.",
+      "size": [
+        1008,
+        700
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "view": "developer-tools",
+      "state": "Discovery error",
+      "why": "DiscoverDeveloperProviders returns no error in Go; the error branch is reachable only if the Wails bridge itself fails."
+    },
+    {
+      "view": "developer-tools",
+      "state": "pnpm / not-applicable / workspace-required cards",
+      "why": "The template renders no card or notice for not-applicable and workspace-required providers; pnpm needs-configuration is shown in dev-typical."
+    },
+    {
+      "view": "containers",
+      "state": "Docker or WSL error text",
+      "why": "InspectDockerAwareness and InspectWSLAwareness return no error in Go; failures arrive as daemon or WSL messages, shown in the unreachable and not-installed states."
+    },
+    {
+      "view": "containers",
+      "state": "Network removal busy",
+      "why": "Same layout as the review with the button reading Removing and verifying; covered by the Bun cleanup running state."
+    },
+    {
+      "view": "projects",
+      "state": "Cancelling",
+      "why": "Needs a cancel request while a measurement is in flight; the resulting partial count is shown as Measurement cancelled."
+    },
+    {
+      "view": "projects",
+      "state": "Removal busy",
+      "why": "Same layout as Removal review with the confirm button reading Removing and verifying."
+    },
+    {
+      "view": "settings",
+      "state": "Settings load error",
+      "why": "Settings() returns no error in Go."
+    },
+    {
+      "view": "settings",
+      "state": "Elevation probe states",
+      "why": "Advanced diagnostics only; the UAC probe needs a real elevated helper."
+    }
+  ]
+}
